@@ -114,7 +114,7 @@ html.immersed,html.immersed body{overflow:hidden}
 #folio .skipped:before{content:'FUERA DE LA RUTA';font:600 13px system-ui;color:var(--accent);display:block}
 .kit .tools,.kit form{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 #folio .kit [aria-pressed=true]{background:#e5c789;color:#171c19}
-.kit input:not([type=checkbox]){background:#161c20;color:#fff;border:1px solid #857352;padding:11px;border-radius:9px;min-width:0;width:100%;flex:1 1 130px;font-size:16px}
+.kit input:not([type=checkbox],[type=range],[type=file]){background:#161c20;color:#fff;border:1px solid #857352;padding:11px;border-radius:9px;min-width:0;width:100%;flex:1 1 130px;font-size:16px}
 #folio .kit .hit{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
 .hit small,.hit em{display:block;color:#dcbf87}
 .wild{position:relative;height:clamp(300px,44vh,470px);background:radial-gradient(#344633,#111f1c);border:1px solid #967950;border-radius:13px}
@@ -122,9 +122,9 @@ html.immersed,html.immersed body{overflow:hidden}
 #folio .wild button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,2vw,16px);padding:10px 6px;background:#17201f;color:#f4dfbb;border:1px solid #aa956b}
 #folio .wild button[aria-pressed=true]{color:#111;background:#e5c789}
 .kit textarea{width:100%;margin-top:10px}
-</style></head>
+.desk6 section{border-top:1px solid #aa956b77;padding:14px 0}.desk6 input,.desk6 select{max-width:100%}.desk6 .volume6{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:9px 0}.volume6 input{min-width:55px;flex:1;width:90px;accent-color:#b89253}.volume6 output{min-width:42px;text-align:right}.desk6,.desk6 button{overflow-wrap:anywhere;white-space:normal}.desk6 small{opacity:.82}.desk6 input[type=file]{font-size:16px}.desk6 #msg6{color:var(--accent)}</style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v0.5</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v0.6</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><nav id="sceneNav"></nav></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -457,12 +457,103 @@ function hits(q,marks=false){
  }
  return out.join('')||'Sin resultados.'
 }
-const toolNames={map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
+const channels=['Música','Ambiente','Efectos','Voz · ElevenLabs'];
+const naturalSounds=['Viento entre los árboles','Lluvia del bosque','Trueno lejano','Golpes en la puerta'].map((name,i)=>({name,id:'fx'+i,c:i<2?1:2}));
+let library6=[],mix6={vol:[65,40,40,70,95],fade:2},ctx6,master6,voices6=[],busy6=false;
+function tracks6(c){return [...naturalSounds,...library6].filter(t=>t.c===c&&(!t.scene||t.scene===state.active))}
+function slider6(i,name){return '<label class="volume6">'+name+'<input type="range" min="0" max="'+(i===5?6:100)+'" data-vol="'+i+'" value="'+(i===5?mix6.fade:mix6.vol[i])+'"><output>'+(i===5?mix6.fade+' s':mix6.vol[i]+'%')+'</output></label>'}
+function desk6(){
+ return '<div class="desk6"><div class="tools"><button data-audio="cut">Silencio inmediato</button><button data-audio="fade">Fundir todo</button></div>'+slider6(0,'General')+slider6(5,'Transición')+'<p id="msg6" role="status"></p>'+channels.map((name,c)=>'<section>'+slider6(c+1,name)+'<div class="tools">'+tracks6(c).map(t=>'<button data-track="'+t.id+'">▶ '+esc(t.name)+'</button>').join('')+'</div><div id="live6'+c+'"></div></section>').join('')+
+ '<h3>Añadir audio · Escena '+state.active+'</h3><select aria-label="Canal" id="channel6">'+channels.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select> <select aria-label="Disponibilidad" id="scope6"><option value="here">Esta escena</option><option value="all">Todo el acto</option></select><p><input aria-label="Importar audio" id="import6" type="file" multiple accept="audio/*,.mp3,.m4a,.wav"></p><small>Importa música o voces exportadas de ElevenLabs. Música y ambiente se repiten. La voz baja ambos mientras suena. Los archivos quedan solo en este dispositivo, fuera de la copia de campaña. Conserva los originales.</small><details><summary>Archivos locales ('+library6.length+')</summary>'+library6.map(t=>'<p>'+esc(t.name)+' · '+(t.scene?'Esc. '+t.scene:'Todo el acto')+' <button data-remove6="'+t.id+'">Eliminar</button></p>').join('')+'</details></div>'
+}
+function message6(s){const el=$('#msg6');if(el)el.textContent=s;else toast(s)}
+function refresh6(){
+ const b=$('[data-tool="sound"]');if(b)b.textContent=voices6.length?'♫ Sonando':'♫ Audio';
+ channels.forEach((_,c)=>{
+ const el=$('#live6'+c);if(!el)return;
+ const v=voices6.find(x=>x.t.c===c&&!x.out);
+ el.innerHTML=v?'<strong>'+esc(v.t.name)+'</strong> '+(v.media?'<button data-pause6="'+c+'">'+(v.media.paused?'Reanudar':'Pausa')+'</button>':'')+' <button data-stop6="'+c+'">Parar</button>':tracks6(c).length?'':'<small>Sin pistas. Añádelas abajo.</small>'
+ })
+}
+function balance6(){
+ if(!master6)return;
+ const now=ctx6.currentTime,duck=voices6.some(v=>v.t.c===3&&!v.out&&!v.media?.paused);
+ master6.gain.setTargetAtTime(mix6.vol[0]/100,now,.02);
+ for(const v of voices6)v.level.gain.setTargetAtTime(mix6.vol[v.t.c+1]/100*(duck&&v.t.c<2?.25:1),now,.08)
+}
+function end6(v){
+ if(!voices6.includes(v))return;
+ voices6=voices6.filter(a=>a!==v);clearTimeout(v.timer);
+ if(v.media){v.media.onended=v.media.onerror=null;v.media.pause();URL.revokeObjectURL(v.media.src);v.media.removeAttribute('src')}
+ else{v.src.onended=null;v.src.stop()}
+ v.src.disconnect();v.gate.disconnect();v.level.disconnect();balance6();refresh6()
+}
+function stop6(v,d){
+ if(!d)return end6(v);
+ if(v.out)return;
+ v.out=true;const g=v.gate.gain,n=ctx6.currentTime,val=g.value;g.cancelScheduledValues(n);g.setValueAtTime(val,n);g.linearRampToValueAtTime(0,n+d);
+ v.timer=setTimeout(()=>end6(v),d*1000);refresh6()
+}
+function noise6(id){
+ const i=+id.slice(2),r=ctx6.sampleRate,b=ctx6.createBuffer(1,r*[9,8,5,2][i],r),a=b.getChannelData(0);
+ let low=0,deep=0;
+ for(let k=0;k<a.length;k++){
+ const t=k/r,n=Math.random()*2-1;
+ low+=.032*(n-low);deep+=.022*(low-deep);
+ const f=t%0.42;
+ a[k]=i===0?deep*(1.15+.6*Math.sin(t*2.0944)):i===1?low*.48+n*.055:i===2?(deep*4+low*.55)*Math.exp(-t*.95)*Math.min(t*40,1):t<1.26?(.47*Math.sin(f*536)+.19*Math.sin(f*1106)+low*2)*Math.exp(-f*22):0
+ }
+ const src=ctx6.createBufferSource();src.buffer=b;return src
+}
+async function play6(t){
+ if(!t)return;
+ let v;
+ try{
+ ctx6??=new AudioContext();
+ if(!master6){master6=ctx6.createGain();master6.connect(ctx6.destination)}
+ ctx6.resume().catch(()=>message6('Toca otra vez para activar el sonido.'));
+ const media=t.file?new Audio():null,src=media?ctx6.createMediaElementSource(media):noise6(t.id);
+ const gate=ctx6.createGain(),level=ctx6.createGain(),d=t.c<2?mix6.fade:0;
+ v={t,src,gate,level,media};
+ gate.gain.value=d?0:1;level.gain.value=0;src.connect(gate).connect(level).connect(master6);
+ (media||src).loop=t.c<2;(media||src).onended=()=>end6(v);
+ for(const old of voices6)if(old.t.c===t.c)stop6(old,d);
+ voices6.push(v);
+ if(media){media.src=URL.createObjectURL(t.file);media.onerror=()=>{end6(v);message6('Audio no compatible. Prueba con MP3.')};await media.play()}else src.start();
+ if(!voices6.includes(v)||v.out)return;
+ if(d){gate.gain.setValueAtTime(0,ctx6.currentTime);gate.gain.linearRampToValueAtTime(1,ctx6.currentTime+d)}
+ balance6();refresh6()
+ }catch{if(v)end6(v);message6('No se pudo reproducir. Comprueba el formato y el sonido del dispositivo.')}
+}
+async function files6(next){
+ if(busy6)return message6('Espera a que termine el guardado.');
+ busy6=true;
+ try{await putDB('audio6',next);library6=next;if(document.querySelector('.desk6'))book?.tools('sound');message6('Biblioteca local actualizada.')}
+ catch{message6('No se pudo guardar. Comprueba el espacio disponible.')}finally{busy6=false}
+}
+function change6(n){
+ if(!n.files.length)return;
+ const c=+$('#channel6').value,scene=$('#scope6').value==='here'?state.active:0;
+ const added=Array.from(n.files).filter(f=>f.size&&(/^(audio|video)\//.test(f.type)||/\.(mp3|wav|m4a)$/i.test(f.name))).map(file=>({id:crypto.randomUUID(),file,name:file.name,c,scene}));
+ if(!added.length)return message6('Selecciona un archivo de audio.');
+ files6(library6.concat(added))
+}
+function audioAction6(d){
+ const c=+(d.stop6??d.pause6);
+ if(d.track)play6([...naturalSounds,...library6].find(t=>t.id===d.track));
+ else if(d.audio)voices6.forEach(v=>stop6(v,d.audio==='cut'?0:mix6.fade));
+ else if(d.remove6){if(confirm('¿Eliminar este audio del dispositivo?'))files6(library6.filter(t=>t.id!==d.remove6))}
+ else if(d.stop6!==undefined)voices6.filter(v=>v.t.c===c).forEach(v=>stop6(v,0));
+ else if(d.pause6!==undefined){const m=voices6.find(v=>v.t.c===c&&!v.out)?.media;if(m){if(m.paused)m.play().catch(()=>message6('No se pudo reanudar.'));else m.pause();balance6();refresh6()}}
+ else return false;
+ return true
+}
+const toolNames={sound:'Audio',map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
 function toolbox(tab,r){
  const v=kit(),j=journal(),f=j.flags,id=r.id,s=getScene(id),ref=id+':'+r.key,pin=v.pins[ref];
  const nav='<div class="tools">'+Object.entries(toolNames).map(([k,t])=>'<button data-tool="'+k+'" aria-pressed="'+(k===tab)+'">'+t+'</button>').join('')+'</div>';
  let body='';
- if(tab==='map'){
+ if(tab==='sound')body=desk6();else if(tab==='map'){
  body='<div class="wild"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="trees5" width="36" height="44" patternUnits="userSpaceOnUse"><path d="M18 5L8 22H13L5 33H31L23 22H28Z M18 32V39" fill="#192d27" stroke="#698163" opacity=".45"/></pattern></defs><rect width="400" height="400" fill="url(#trees5)"/><path fill="#26505a" stroke="#719a98" d="M210 0Q180 80 203 123Q262 177 204 202Q150 213 163 156L190 121Q171 82 210 0"/><path d="M292 292L320 188L312 76L192 116L88 148L76 56M88 148L84 288L292 292L184 360M184 360L180 228L88 148" fill="none" stroke="#c3a475" stroke-width="2" stroke-dasharray="4 6"/></svg>'+zones.map(([i,name,x,y])=>'<button style="left:'+x+'%;top:'+y+'%" data-place="'+i+'" aria-pressed="'+(zone(id)[0]===i)+'">'+name+'</button>').join('')+'</div><p>Esquema de Delmos sin escala. En dorado, la zona de lectura. Elige un lugar para ver sus escenas.</p><div id="places">'+places(zone(id)[0])+'</div>'
  }else if(tab==='time'){
  body='<h3>Delmos · '+hours(v.time.reduce((a,t)=>a+t.h,0))+' &nbsp; Exterior · '+hours(v.time.reduce((a,t)=>a+t.h*t.x,0))+'</h3><p>Desde el primer registro · ×'+(f.heart==='Destruido'?1:40)+' fuera. Avanza el tiempo de juego con cada acción.</p><div class="tools">'+periods.map(([name,h],i)=>'<button data-time="'+i+'">'+name+' · +'+h+' h</button>').join('')+'</div><form id="travel"><input name="what" placeholder="Viaje o actividad" maxlength="100" required><input aria-label="Horas" name="hours" placeholder="Horas" type="number" min="1" max="9999" required><button>Sumar</button></form>'+field('heart')+(v.time.length?'<button data-undo5>Deshacer último avance</button>':'')+v.time.slice().reverse().map(t=>'<p>Esc. '+t.id+' · '+esc(t.name)+' · '+hours(t.h)+' → '+hours(t.h*t.x)+'</p>').join('')
@@ -513,7 +604,7 @@ function openBook(id,begin=false){
  if(!rows.length){exitBook();return}
  book.innerHTML='<div id="roll" tabindex="-1"><article>'+html+'<div id="fEnd">✦ Fin de la parte ✦<br><button data-section="road">Elegir ruta según la partida</button><br>'+campaign.chapters.filter(c=>c.id!==scene.chapter.id&&c.scenes.length).map(c=>'<button data-trip="'+c.scenes[0].id+'">'+esc(c.title)+'</button>').join('')+'<button data-f="exit">Volver a la partida</button></div></article></div>'+
  '<div id="fTop"><button data-f="exit">‹ Salir</button><select id="fIndex" aria-label="Ir a escena">'+allScenes().map(s=>'<option value="'+s.id+'">'+s.id+' · '+esc(s.title)+'</option>').join('')+'</select><button data-section="scene">Decisiones</button><button data-f="hide">Ocultar</button></div>'+
- '<div id="fBottom"><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tool="map">Herramientas</button><button data-tab="notes">Notas</button><button data-tab="people">Personajes</button><button data-tab="guide">Guía</button><button data-tab="images">Imágenes</button><button data-f="start" aria-label="Inicio de la escena">Inicio</button><button data-f="prefs">Aa</button></div>'+
+ '<div id="fBottom"><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tool="sound">♫ Audio</button><button data-tool="map">Herramientas</button><button data-tab="notes">Notas</button><button data-tab="people">Personajes</button><button data-tab="guide">Guía</button><button data-tab="images">Imágenes</button><button data-f="start" aria-label="Inicio de la escena">Inicio</button><button data-f="prefs">Aa</button></div>'+
  '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para mostrar u ocultar los controles. También puedes deslizar para leer. Inicio vuelve al primer párrafo de la escena.</p><button data-f="hide">Leer sin controles</button></div><progress aria-label="Avance en la parte"></progress>';
  const roll=$('#roll'),lines=[...roll.querySelectorAll('.verse')],panel=$('#fPrefs'),index=$('#fIndex');
  let pos=-1,timer,auto=false,bar=true;
@@ -569,6 +660,7 @@ function openBook(id,begin=false){
  }
  book.oninput=e=>{
  const n=e.target;
+ if(n.dataset?.vol!==undefined){const i=+n.dataset.vol;if(i===5)mix6.fade=+n.value;else mix6.vol[i]=+n.value;n.nextElementSibling.textContent=n.value+(i===5?' s':'%');balance6();putDB('mix6',mix6).catch(()=>message6('Ajustes temporales'));return}
  if(n.id==='find5')$('#results5').innerHTML=hits(n.value);
  if(n.id==='annotation'){pinChange({note:n.value});$('#pinResults').innerHTML=hits('',true)}
  };
@@ -591,7 +683,7 @@ let section='scene';
  book.decisions=decisions;
  book.onchange=e=>{
  const n=e.target;
- if(n.dataset.held!==undefined){kit().items[+n.dataset.held].held=n.selectedIndex===0;scheduleSave();return}
+ if(n.id==="import6")return change6(n);if(n.dataset.held!==undefined){kit().items[+n.dataset.held].held=n.selectedIndex===0;scheduleSave();return}
  if(n.dataset.flag!==undefined){
  if(n.closest?.('.kit')){choose(n.dataset.flag,n.value);openBook(state.active);book.tools(tool);return}
  if(n.tagName==='INPUT'){choose(n.dataset.flag,n.value.trim());return}
@@ -644,12 +736,12 @@ let section='scene';
  content.push(imgs.map(im=>'<details><summary>'+esc(im.title)+'</summary>'+imgTag(im)+'</details>').join('')||'No hay imágenes.')
  }
  drawer.innerHTML='<div class="dhead"><strong>'+esc(title)+'</strong><button data-f="shut">Cerrar</button></div><div class="dcontent">'+content.join('')+'</div>';
- drawer.scrollTop=0;drawer.querySelector('button').focus({preventScroll:true})
+ if(tab==="kit"&&tool==="sound")refresh6();drawer.scrollTop=0;drawer.querySelector('button').focus({preventScroll:true})
  }
  book.onclick=e=>{
  const btn=e.target.closest('button');
   const d=btn?.dataset||{};
- if(d.tool)return book.tools(d.tool);
+ if(audioAction6(d))return; if(d.tool)return book.tools(d.tool);
  if(d.place){$('#places').innerHTML=places(+d.place);$('#places').scrollIntoView({block:'nearest'});return}
  if(d.read){
  if(d.key){const hit=passages().find(x=>x.s.id===+d.read&&x.key===d.key);
@@ -700,9 +792,9 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  }
  format();roll.focus({preventScroll:true});center(n<0?Math.max(0,rows.findIndex(r=>r.id===scene.id)):n);
  if(!prefs.hint){panel.hidden=false;prefs.hint=true}
- screenLight()
+ screenLight();if(voices6.length)refresh6()
 }
-function exitBook(){
+function exitBook(){voices6.forEach(v=>end6(v));
  if(!book)return;
  const k=book.blockIndex?.()||0;book.remove();book=null;state.folio.open=false;
  document.documentElement.classList.remove('immersed');for(const el of document.querySelectorAll('header,.layout'))el.inert=false;
@@ -765,6 +857,6 @@ async function syncBundle(){
   if(old)toast('Guion actualizado. Tu progreso y notas se conservan.');
  }catch(e){if(!campaign)toast('No se pudo cargar el guion. Comprueba la conexión o importa una copia.')}
 }
-(async()=>{try{db=await openDB();storageOK=true;let saved=await readDB('campaign');if(saved){campaign=normalizeCampaign(saved);state=normalizeState(await readDB('state'))}}catch(e){storageOK=false;status('Sin guardado local',true)}if(!campaign){let seed=$('#privateSeed').textContent.trim();if(seed){try{campaign=normalizeCampaign(JSON.parse(seed));state=DEFAULT();await persist(true)}catch(e){toast('No se pudo abrir la campaña inicial')}}}render();if(storageOK)status('Guardado en este dispositivo');else status('Sin guardado local',true);if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){if(!$('#privateSeed').textContent.trim()&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});await syncBundle()}})();
+(async()=>{try{db=await openDB();storageOK=true;library6=await readDB('audio6')||[];mix6=await readDB('mix6')||mix6;let saved=await readDB('campaign');if(saved){campaign=normalizeCampaign(saved);state=normalizeState(await readDB('state'))}}catch(e){storageOK=false;status('Sin guardado local',true)}if(!campaign){let seed=$('#privateSeed').textContent.trim();if(seed){try{campaign=normalizeCampaign(JSON.parse(seed));state=DEFAULT();await persist(true)}catch(e){toast('No se pudo abrir la campaña inicial')}}}render();if(storageOK)status('Guardado en este dispositivo');else status('Sin guardado local',true);if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){if(!$('#privateSeed').textContent.trim()&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});await syncBundle()}})();
 </script></body></html>
 
