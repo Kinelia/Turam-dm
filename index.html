@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.1.1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.1.2</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -39,7 +39,7 @@ html.immersed,html.immersed body{overflow:hidden}
 #roll h2{text-align:center;font:normal 1.15em Georgia;color:var(--accent);margin:2em 0 1em;text-wrap:balance}
 #roll .verse{position:relative;padding:.6em .8em;border-inline-start:3px solid transparent;color:var(--soft);border-radius:0 10px 10px 0;transition:background .16s;overflow-wrap:anywhere}
 #roll .verse[data-kind=director],#roll .verse[data-kind=rules],#roll .verse[data-kind=secret]{font: .84em/var(--leading) system-ui}
-#roll .verse.current{background:var(--bar);color:var(--ink);border-color:var(--accent)}
+#roll .verse.lit31{background:var(--bar);color:var(--ink);border-color:var(--accent)}
 #roll .verse small{display:block;font:650 .72em/1.35 system-ui;letter-spacing:.075em;color:var(--accent);margin-bottom:.55em}
 #roll .verse[data-kind=dialogue] small{color:#93cadb}
 #roll .verse.private small{color:#ffaaa1}
@@ -215,7 +215,7 @@ main .journey-card h3{font-size:22px;line-height:1.19;margin:9px 0 20px}
 #folio #roll .verse:is([data-kind=director],[data-kind=rules],[data-kind=secret]){font:400 max(17px,calc(var(--size)*.79))/1.55 system-ui}
 #folio #roll .verse summary,#folio #roll .verse .cue summary{color:var(--tag);font:600 max(16px,.76em)/1.5 system-ui}
 #folio #roll .verse button.actor strong,#folio #roll .verse button.actor em{color:var(--tag)}
-#folio #roll .verse.current{outline:2px solid var(--edge);outline-offset:3px;box-shadow:0 8px 28px #0002}
+#folio #roll .verse.lit31{outline:2px solid var(--edge);outline-offset:3px;box-shadow:0 8px 28px #0002}
 #folio[data-tone=negro] #roll .verse[data-kind=narration]:not(.private){--face:#191610;--copy:#fff1d2;--tag:#ebc785}
 #folio #fBottom{padding:6px;gap:5px;flex-wrap:nowrap;box-shadow:0 5px 32px #0006}
 #folio #fBottom button{min-width:44px;padding:8px 13px}
@@ -399,7 +399,7 @@ header #backupTop{font-size:12px;padding:6px}
 #folio #mini23:empty{display:none}
 #folio #mini23 button{margin:0 4px;padding:5px 8px;font-size:13px}
 #folio .auto23 .verse:not(.lit31){opacity:.63}
-#folio .auto23 .verse.current{outline:2px solid var(--accent)}
+#folio .auto23 .verse.lit31{outline:2px solid var(--accent)}
 #folio .verse{-webkit-touch-callout:none;touch-action:pan-y}
 #folio .unit7 .portrait23{display:grid;place-items:center;position:relative}
 #folio .unit7 .portrait23 .pf{width:34px;height:34px;font-size:13px}
@@ -466,7 +466,7 @@ html.immersed,html.immersed body{overscroll-behavior:none}
 @media(max-width:540px){#folio #mini23 span{display:none}#folio #mini23 button{padding-inline:6px}}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.1.1</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.1.2</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -1250,10 +1250,6 @@ function openBook(id,begin=false){
  }
  function mark(n){
  if(n===pos)return;
- if(groups31[pos]!==groups31[n]){
- groups31[pos]?.forEach(el=>el.classList.remove('lit31'));
- groups31[n].forEach(el=>el.classList.add('lit31'))
- }
  lines[pos]?.classList.remove('current');pos=n;lines[n].classList.add('current');
  let r=rows[pos];if(book.last30!==r.id||pos===0&&book.last31!==roll){book.last30=r.id;book.last31=roll;const reminders=Object.entries(x23().mem30||{}).filter(([k])=>k.startsWith(r.id+" · "));if(reminders.length)msg23(x23().guard30?'Hay recordatorios privados · Mesa → Memoria':'Memoria · '+reminders.map(e=>e[1]).join(' · '))}prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
  const xp=x23();if(!xp.start){xp.start=new Date().toLocaleString('es');backup23('Inicio automático')}
@@ -1265,24 +1261,37 @@ function openBook(id,begin=false){
  book.querySelector('progress').value=(n+1)/rows.length;follow14();
  scheduleSave()
  }
- function manual(){
- if(!book||!roll.isConnected||auto||page14.inert)return;
- if(roll.scrollTop<=1){mark(0);return}
- if(roll.scrollHeight-roll.clientHeight-roll.scrollTop<2){mark(lines.length-1);return}
- const mid=Math.max(138,roll.clientHeight*.31);
+ let lit312,frame312=0;
+ function middle312(){return (roll.getBoundingClientRect().bottom+(bar?$('#fTop').getBoundingClientRect().bottom:roll.getBoundingClientRect().top))/2}
+ function focus312(){
+ if(!roll.isConnected)return;
+ const mid=middle312();
  let best=Infinity,n=pos;
  let lo=0,hi=lines.length-1;
  while(lo<=hi){const i=(lo+hi)>>1,r=lines[i].getBoundingClientRect(),d=Math.max(r.top-mid,mid-r.bottom,0);if(d<best){best=d;n=i}if(!d)break;if(r.top>mid)hi=i-1;else lo=i+1}
- mark(n)
+ if(lit312!==groups31[n]){
+ lit312?.forEach(el=>el.classList.remove('lit31'));
+ lit312=groups31[n];lit312.forEach(el=>el.classList.add('lit31'))
  }
+ return n
+ }
+ function manual(){
+ if(!roll.isConnected||auto||page14.inert)return;
+ mark(focus312())
+ }
+ function paint312(){if(!frame312)frame312=requestAnimationFrame(()=>{frame312=0;focus312()})}
+ book.resize312?.disconnect();
+ book.resize312=new ResizeObserver(paint312);
+ book.resize312.observe(roll);book.resize312.observe(roll.querySelector('article'));book.resize312.observe($('#fTop'));
+ roll.addEventListener('scroll',paint312,{passive:true});
  function center(n,smooth=false){
  if(!roll.isConnected)return;
  clearTimeout(timer);auto=true;mark(n);
  const r=lines[n].getBoundingClientRect(),h=roll.clientHeight;
  const inset=bar?$('#fTop').offsetHeight+12:30;
- const top=roll.scrollTop+r.top-(r.height>h-180?inset:Math.max(inset,Math.min((h-r.height)/2,h*.2)));
+ const top=roll.scrollTop+r.top-(Math.max(inset,middle312()-r.height/2));
  roll.scrollTo({top,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
- timer=setTimeout(()=>auto=false,700)
+ paint312();timer=setTimeout(()=>auto=false,700)
  }
  roll.onscroll=()=>{if(auto||!roll.isConnected)return;clearTimeout(timer);timer=setTimeout(manual,95)};
  roll.onpointerdown=roll.onwheel=()=>{auto=false;clearTimeout(timer)};
@@ -1507,7 +1516,7 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
 }
 function exitBook(){if(state.focus){state.focus=false;applyFocus()}if(document.fullscreenElement)document.exitFullscreen?.();clearTimeout(hold23);book?.pause23?.();jump13=null;edit12=null;voices6.forEach(v=>end6(v));
  duck30=false;if(!book)return;
- const origin=book.origin13,bookKey13=book.key13();const k=book.blockIndex?.()||0;book.remove();book=null;state.folio.open=false;clearTimeout(saveTimer);persist();
+ const origin=book.origin13,bookKey13=book.key13();const k=book.blockIndex?.()||0;book.resize312?.disconnect();book.remove();book=null;state.folio.open=false;clearTimeout(saveTimer);persist();
  document.documentElement.classList.remove('immersed');for(const el of document.querySelectorAll('header,.layout'))el.inert=false;
  screenLight();
  if(origin&&origin.id===state.active&&origin.key===bookKey13){
@@ -1628,7 +1637,7 @@ async function safety23(){
  const list=await readDB(path10('snap23')).catch(()=>[])||[];
  const miss=Object.values(x23().cues||{}).concat(...Object.values(x23().music30||{}).map(m=>m.ids)).concat(Object.values(x23().voices||{}),...(x23().sets||[]).map(a=>a.ids),x23().fav||[]).filter(id=>id&&!track23(id));
  let offline=false,images=0;
- try{const c=await caches.open('turam-dm-v311-atril');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
+ try{const c=await caches.open('turam-dm-v312-centro');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
  for(const im of campaign.images)if(im.data.startsWith('data:image/')||await c.match(im.data))images++}catch{}
  pop23('Antes de dirigir','<p>'+esc(getScene(state.active).title)+' · '+esc(book.row23().innerText.slice(0,70))+'</p><p>Audio disponible · '+tracks23().length+' pistas<br>'+esc(state.battle?.team.map(p=>p.name+' '+p.hp+'/'+p.max+' PG').join(' · ')||(x23().lastParty30?'Último combate · '+x23().lastParty30:'Sin combate activo'))+'</p>'+btn23('summary','Diario y sesiones anteriores')+'<p>Última copia · '+esc(list[0]?.label||'Aún sin copia')+'</p><p>Guardado local · '+(storageOK?'activo':'no disponible')+'<br>Guion sin conexión · '+(offline?'preparado':'sin confirmar')+'<br>Imágenes disponibles · '+images+'/'+campaign.images.length+'<br>Audios vinculados sin archivo · '+new Set(miss).size+'</p>'+btn23('lock',x23().locked?'Desbloquear edición':'Bloquear edición del guion')+btn23('backup','Guardar punto de control')+btn23('export','Exportar copia')+'<h3>Restaurar acto y progreso</h3>'+list.map((a,i)=>btn23('restore',a.label,i)).join('')+'<p>Se conservan cuatro puntos en este dispositivo. Los archivos de audio se guardan aparte.</p>')
 }
@@ -1680,11 +1689,11 @@ function auto23wrap(roll,lines,rows,position,center,manual){
  if(!roll.isConnected||document.hidden||pageHidden()){stop();return}
  y+=Math.min(70,now-stamp)*(x23().speed||32)/1000;stamp=now;roll.scrollTop=y;
  if(now-checked<60){frame=requestAnimationFrame(run);return}
- checked=now;manual();
+ checked=now;
  const i=position(),next=lines[i+1],h=roll.clientHeight;
  const barrier=next&&(rows[i].id!==rows[i+1].id||next.dataset.kind!=='narration'||next.querySelector('details,.cue23')||next.classList.contains('private'));
- if((barrier&&next.getBoundingClientRect().top<=h*.44)||(!next&&lines[i].getBoundingClientRect().bottom<h*.64)||roll.scrollTop+h>=roll.scrollHeight-1){stop();msg23('Lectura en pausa');return}
- frame=requestAnimationFrame(run)
+ if((barrier&&next.getBoundingClientRect().top<=(h+($("#fTop").offsetHeight||0))/2+12)||(!next&&lines[i].getBoundingClientRect().bottom<h*.64)||roll.scrollTop+h>=roll.scrollHeight-1){stop();msg23('Lectura en pausa');return}
+ manual();frame=requestAnimationFrame(run)
  };
  const pageHidden=()=>roll.closest('[inert]');
  function cancelTap(){clearTimeout(wait);wait=0;clearTimeout(hold23)}
