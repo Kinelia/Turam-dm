@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v1.3</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v1.4</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -358,9 +358,30 @@ header #backupTop{font-size:12px;padding:6px}
 }
 @media(max-width:359px){#dock13 button,#folio #fBottom button{padding-inline:4px;font-size:13px}#dock13{gap:3px}#folio #fBottom [data-tab=notes]{display:none}}
 @media(prefers-reduced-motion:reduce){#dock13 button,#folio #fBottom button{transition:none}}
+</style><style>
+#page14{position:absolute;inset:0;min-width:0}
+#page14 #roll{overflow-anchor:none}
+#folio.split14{--side14:clamp(354px,32%,510px)}
+#folio.split14 #page14{right:var(--side14)}
+#folio.split14 #fDrawer{width:var(--side14);border-left:1px solid #ae996e73;box-shadow:-4px 0 16px #0001;padding-right:env(safe-area-inset-right);scrollbar-width:thin}
+#folio.split14 #fTop{padding-right:8px}
+#folio.split14 #fBottom{max-width:calc(100% - 14px)}
+#folio.split14 #roll{padding-inline:clamp(16px,2.4vw,48px)}
+#folio.split14 .dcontent{padding:10px 13px calc(38px + env(safe-area-inset-bottom))}
+#folio.split14 .dhead{font-size:15px;line-height:1.3;border-bottom:1px solid #ae996e40;padding-inline:10px}
+#folio.split14 .dhead button{font-size:14px;padding-inline:10px}
+#folio.split14 .kit :is(.change12,.box12){padding:11px}
+#folio.split14 .grid11{grid-template-columns:repeat(2,minmax(0,1fr))}
+#folio.split14 .grid11 button{padding-inline:8px}
+#folio.split14 .kit .row12 button{font-size:14px}
+#folio.split14 #fDrawer :is(input,select,textarea){min-width:0;max-width:100%}
+#folio.split14 #fDrawer .gearRow{gap:4px}
+#folio.split14 #fDrawer .dcontent{overflow-wrap:anywhere}
+#folio.split14 #fDrawer .dhead strong{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){#folio.split14 #fDrawer:not([hidden]){animation:panel14 .18s ease-out}@keyframes panel14{from{opacity:.3;transform:translateX(15px)}}}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v1.3</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v1.4</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -949,7 +970,7 @@ function war7(a,i){
  const before=f?.team.map(p=>p.hp/p.max);
  if(a!=='select')target12=null;
  if(a==='new'){if(f&&!confirm('¿Sustituir el combate guardado?'))return;undo12=null;state.battle=fresh7(+$('#enc7').value)}
- else if(a==='finish'){if(confirm('¿Borrar el combate y regresar a la lectura?')){state.battle=null;scheduleSave();book.shut()}return}
+ else if(a==='finish'){if(confirm('¿Borrar el combate y regresar a la lectura?')){state.battle=null;scheduleSave();book.shut();return}if(!book.classList.contains('split14')||$('#fDrawer').contains(e.target))return}
  else if(a==='select')target12=i;
  else if(a==='remove'){if(f.team.length===1||!confirm('¿Retirar a '+u.name+'?'))return;const old=f.team[f.pos];f.team.splice(f.team.indexOf(u),1);f.pos=old===u?f.pos%f.team.length:f.team.indexOf(old);undo12=null}
  else if(a==='next'||a==='prev')move7(f,a==='next'?1:-1);
@@ -1092,7 +1113,13 @@ function openBook(id,begin=false){
  book.innerHTML='<div id="roll" tabindex="-1"><article>'+html+'<div id="fEnd">✦ Fin de la parte ✦<br><button data-section="road">Elegir ruta según la partida</button><br>'+campaign.chapters.filter(c=>c.id!==scene.chapter.id&&c.scenes.length).map(c=>'<button data-trip="'+c.scenes[0].id+'">'+esc(c.title)+'</button>').join('')+'<button data-f="exit">Volver a la partida</button></div></article></div>'+
  '<div id="fTop"><button data-f="exit">‹ Volver</button><button data-f="return13" hidden>↶ Retomar</button><select id="fIndex" aria-label="Ir a escena">'+allScenes().map(s=>'<option value="'+s.id+'">'+s.id+' · '+esc(s.title)+'</option>').join('')+'</select><button data-section="scene">Decisiones</button><button data-f="hide">Reducir</button></div>'+
  '<div id="fBottom" role="navigation" aria-label="Controles de lectura"><button data-f="exit">‹ Volver</button><button data-f="restore">Menú</button><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tab="notes">Notas</button><button data-tool="sound">♫ Audio</button><button data-tab="desk">Mesa</button><button data-f="prefs" aria-label="Ajustes de lectura" aria-expanded="false">Aa</button></div>'+
- '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para desplegar el menú reducido. Desliza para leer. En Mesa puedes ir al inicio de la escena. Tras saltar a otra escena, pulsa Retomar para regresar al párrafo anterior.</p><button data-f="hide">Reducir barras</button></div><progress aria-label="Avance en la parte"></progress>';
+ '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>En horizontal, abre Mesa para usar una herramienta al lado del guion. Cerrar recupera todo el ancho. Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para desplegar el menú reducido. Desliza para leer. En Mesa puedes ir al inicio de la escena. Tras saltar a otra escena, pulsa Retomar para regresar al párrafo anterior.</p><button data-f="hide">Reducir barras</button></div><progress aria-label="Avance en la parte"></progress>';
+ book.classList.remove('split14');
+ const page14=document.createElement('div');page14.id='page14';
+ const drawer=$('#fDrawer');book.prepend(page14);
+ for(const child of [...book.children])if(child!==page14&&child!==drawer)page14.append(child);
+ const wide14=matchMedia('(min-width:960px) and (orientation:landscape)');
+ let tab14='',key14,active14,anchor14;
  const roll=$('#roll'),lines=[...roll.querySelectorAll('.verse')],panel=$('#fPrefs'),index=$('#fIndex');
  let pos=-1,timer,auto=false,bar=true;
  function prefs13(on){panel.hidden=!on;$('#fBottom [data-f=prefs]').setAttribute('aria-expanded',String(on))}
@@ -1117,11 +1144,11 @@ function openBook(id,begin=false){
  lines[pos]?.classList.remove('current');pos=n;lines[n].classList.add('current');
  let r=rows[pos];prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
  index.value=r.id;$('#fCount').textContent=(n+1)+' / '+rows.length;
- book.querySelector('progress').value=(n+1)/rows.length;
+ book.querySelector('progress').value=(n+1)/rows.length;follow14();
  scheduleSave()
  }
  function manual(){
- if(!book||!roll.isConnected||auto||!drawer.hidden)return;
+ if(!book||!roll.isConnected||auto||page14.inert)return;
  const mid=roll.clientHeight*.31;
  let best=Infinity,n=pos;
  let lo=0,hi=lines.length-1;
@@ -1152,9 +1179,28 @@ function openBook(id,begin=false){
  let input=$(sel);input.value=prefs[k];input.oninput=()=>{prefs[k]=k==='tone'?input.value:+input.value;format()}
  }
  $('#fWake').checked=prefs.awake;$('#fWake').onchange=e=>{prefs.awake=e.target.checked;screenLight();scheduleSave()};
- index.onchange=()=>{remember13();openBook(index.value)};
- const drawer=$('#fDrawer');
-  let tool='map';
+ index.onchange=()=>{remember13();travel14(index.value)};
+ let tool='map';
+ function layout14(){
+ const split=!drawer.hidden&&wide14.matches;
+ const changed=split!==book.classList.contains('split14');
+ book.classList.toggle('split14',split);
+ page14.inert=!drawer.hidden&&!split;
+ if(changed&&pos>=0)center(pos);
+ }
+ function follow14(){
+ if(drawer.hidden||!book.classList.contains('split14'))return;
+ const r=rows[pos];
+ if((tab14==='kit'&&tool==='pins'&&anchor14!==r)||(active14!==r.id&&(['notes','people','guide','decide','images'].includes(tab14)||(tab14==='kit'&&tool==='battle'&&!state.battle))))showTab(tab14,key14,true)
+ }
+ function travel14(id,restore=false){
+ const keep=!drawer.hidden&&book.classList.contains('split14')&&(tab14==='kit'||tab14==='notes'||tab14==='desk'||tab14==='guide');
+ const panelTool=tool;
+ openBook(id);
+ if(restore)book.goKey(restore);
+ if(keep){if(tab14==='kit')book.tools(panelTool);else book.tab14(tab14)}
+ }
+ book.tab14=showTab;
  book.tools=t=>{if(t!=='bag')edit12=null;tool=custom10()&&t==='map'?'pins':t;showTab('kit')};
  function pinChange(patch){
  const r=rows[pos],key=r.id+':'+r.key,pins=kit().pins;
@@ -1224,17 +1270,18 @@ let section='scene';
  };
 
  function shut(){edit12=null;
- drawer.hidden=true;drawer.innerHTML='';roll.inert=false;
+ drawer.hidden=true;drawer.innerHTML='';tab14='';layout14();
  roll.focus({preventScroll:true})
  }
  book.notes13=()=>showTab('notes');
  book.at13=k=>{const i=rows.findIndex(r=>r.id===scene.id&&r.k>=k);if(i>=0)center(i)};
  book.shut=shut;book.desk=()=>showTab('desk');
- function showTab(tab,key){
- prefs13(false);drawer.hidden=false;roll.inert=true;
+ function showTab(tab,key,following=false){
+ tab14=tab;key14=key;active14=state.active;anchor14=rows[pos];
+ prefs13(false);drawer.hidden=false;layout14();
  const id=state.active,part=getScene(id),content=[];
  let title='Escena '+id+' · '+part.title;
- if(tab==='desk'){edit12=null;title='Mesa de juego';content.push(desk11())}else if(tab==='kit'){title='Herramientas · '+toolNames[tool];content.push(toolbox(tool,rows[pos]))}else if(tab==='decide'){title='Decisiones · Escena '+id;content.push(paths(id,section))}else if(tab==='notes'){
+ if(tab==='desk'){edit12=null;title='Mesa de juego';content.push(desk11())}else if(tab==='kit'){title=toolNames[tool];content.push(toolbox(tool,rows[pos]))}else if(tab==='decide'){title='Decisiones · Escena '+id;content.push(paths(id,section))}else if(tab==='notes'){
  content.push('<label for="quickNote">Notas de esta escena</label><textarea class="notes" data-note="'+id+'" id="quickNote" placeholder="Decisiones, nombres, promesas…">'+esc(state.notes[id]||'')+'</textarea><p class="helper">Guardado automático en este dispositivo</p>')
  }else if(tab==='people'){
  title='Personajes · solo dirección';
@@ -1253,7 +1300,7 @@ let section='scene';
  content.push(imgs.map(im=>'<details><summary>'+esc(im.title)+'</summary>'+imgTag(im)+'</details>').join('')||'No hay imágenes.')
  }
  drawer.innerHTML='<div class="dhead">'+(tab==='desk'?'':'<button data-tab="desk">‹ Mesa</button>')+'<strong>'+esc(title)+'</strong><button data-f="shut">Cerrar</button></div><div class="dcontent">'+content.join('')+'</div>';
- if(tab==="kit"&&tool==="sound")refresh6();drawer.scrollTop=0;drawer.querySelector('button').focus({preventScroll:true})
+ if(tab==="kit"&&tool==="sound")refresh6();drawer.scrollTop=0;if(!following)drawer.querySelector('button').focus({preventScroll:true})
  }
  book.onclick=e=>{
  const btn=e.target.closest('button');
@@ -1287,11 +1334,11 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  if(btn?.dataset.person)return showTab('person',btn.dataset.person);
  if(btn?.dataset.tab)return showTab(btn.dataset.tab);
  if(btn?.dataset.f==='shut')return shut();
- if(!drawer.hidden){if(!drawer.contains(e.target)){shut();if(btn?.dataset.f==='exit')exitBook()}return}
+ if(!drawer.hidden&&(!book.classList.contains('split14')||drawer.contains(e.target))){if(!drawer.contains(e.target)){shut();if(btn?.dataset.f==='exit')exitBook()}return}
  if(e.target.closest('summary,.turn details'))return;
  if(btn){if(btn.dataset.trip)return openBook(btn.dataset.trip);
  switch(btn.dataset.f){
- case 'return13':{const j=jump13;if(!j)return;jump13=null;openBook(j.id);book.goKey(j.key);return}
+ case 'return13':{const j=jump13;if(!j)return;jump13=null;travel14(j.id,j.key);return}
  case 'restore':return controls(true);
  case 'exit':return exitBook();
  case 'back':return step(-1);
@@ -1302,11 +1349,11 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  }}
  if(!roll.contains(e.target)||!getSelection().isCollapsed)return;
  if(!panel.hidden){prefs13(false);return}
- const x=e.clientX/book.clientWidth;
+ const x=(e.clientX-roll.getBoundingClientRect().left)/roll.clientWidth;
  if(x<.33)step(-1);else if(x>.67)step(1);else controls(true)
  };
  book.jumpTo=key=>{const idx=rows.findIndex(r=>r.key===key+':0');if(idx>=0)center(idx)};
- book.step=step;book.recenter=()=>{if(drawer.hidden)center(pos)};book.showTools=()=>controls(!bar);book.key13=()=>rows[pos].key;book.blockIndex=()=>rows[pos].k;
+ book.step=step;book.recenter=()=>{layout14();if(!page14.inert)center(pos)};book.showTools=()=>controls(!bar);book.key13=()=>rows[pos].key;book.blockIndex=()=>rows[pos].k;
  let n=begin?-1:rows.findIndex(r=>r.id===scene.id&&(r.key===prefs.marks[scene.id]||(folded(scene.blocks[r.k])&&r.key.split(':')[0]===String(prefs.marks[scene.id]).split(':')[0])));
  if(n<0&&!begin&&prefs.marks[scene.id]){
  const old=scene.blocks.findIndex(b=>b.textId===prefs.marks[scene.id].split(':')[0]);
