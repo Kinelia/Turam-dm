@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v2.3</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v2.4</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -410,9 +410,22 @@ header #backupTop{font-size:12px;padding:6px}
 #folio #fDrawer #persona23{height:130px}
 #fPrefs{z-index:4}
 #folio #page14:has(#fPrefs:not([hidden])) #mini23{display:none}
+</style><style>
+#folio #fDrawer .desk24 h3{margin:10px 0 6px;font-size:15px}
+#folio #fDrawer .desk24 .grid11{margin:0 0 10px;gap:6px}
+#folio #fDrawer .desk24 button{min-height:45px;padding:7px 9px;margin:0;font-size:15px}
+#folio #fDrawer .desk24 .grid11:first-of-type button{background:color-mix(in srgb,var(--accent) 10%,var(--bar));border-color:color-mix(in srgb,var(--accent) 42%,transparent)}
+#folio #fDrawer .desk24 summary{cursor:pointer;min-height:46px;padding:12px 4px;color:var(--accent)}
+#folio #fDrawer .desk24 details{margin:6px 0}
+#folio #fDrawer .desk24 [data-begin11]{width:100%;margin-top:5px}
+#folio #mini23 button{min-height:44px}
+#folio #page14:has(#mini23:not(:empty)) #roll{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+#folio #fDrawer{overscroll-behavior:contain}
+#folio #fDrawer button,#folio #fDrawer select,#folio #fDrawer summary{touch-action:manipulation}
+@media(min-width:700px){#folio #fDrawer button,#folio #fDrawer select,#folio #fDrawer summary,#main button,#main select,header button{min-height:44px!important;min-width:44px}}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v2.3</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v2.4</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -527,7 +540,7 @@ function desk11(){
  const group=(title,body)=>'<h3>'+title+'</h3><div class="grid11">'+body+'</div>';
  const tab=(id,name,icon)=>'<button data-tab="'+id+'">'+ico11(icon)+name+'</button>';
  const tools=keys=>keys.map(k=>'<button data-tool="'+k+'">'+ico11(shapes11[k]?k:'more')+toolNames[k]+'</button>').join('');
- return group('En la mesa',tools(['battle','bag','sound'])+tab('images','Imágenes','gallery'))+group('Consulta',tab('guide','Guía','scene')+tab('notes','Notas','director')+tools(['find','pins'])+(custom10()?'':tab('people','Personajes','dialogue')+'<button data-section="scene">Decisiones</button>'))+(custom10()?'':group('Delmos',tools(['map','time','goals'])))+helpers23()+'<button data-begin11="1">Ir al inicio de la escena</button>'
+ return '<section class="desk24">'+group('En la mesa',tools(['battle','bag','sound'])+tab('images','Imágenes','gallery'))+group('Consulta',tab('guide','Guía','scene')+tab('notes','Notas','director')+tools(['find','pins'])+(custom10()?'':tab('people','Personajes','dialogue')+'<button data-section="scene">Decisiones</button>'))+helpers23()+(custom10()?'':'<details><summary>Delmos · Mapa, reloj y objetivos</summary><div class="grid11">'+tools(['map','time','goals'])+'</div></details>')+'<button data-begin11="1">Ir al inicio de la escena</button></section>'
 }
 function private11(b){return b.type==='secret'||/PRIVADO|SOLO (GRAAKH|AERENDYL)/i.test(b.label)||(!custom10()&&b.textId==='s3b8')}
 function heading11(b){
@@ -877,7 +890,7 @@ function slider6(i,name){return '<label class="volume6">'+name+'<input type="ran
 function message6(s){const el=$('#msg6');if(el)el.textContent=s;else toast(s)}
 function refresh6(){
  const mini=$('#mini23');if(mini)mini.innerHTML=(voices6.some(v=>!v.out)?btn23('cut','■ Fundir')+esc(voices6.filter(v=>!v.out).map(v=>v.t.name).join(' · ').slice(0,21)):'')+(book?.running23?btn23('stop','Ⅱ Pausa'):'');
- const b=$('[data-tool="sound"]');if(b)b.textContent=voices6.length?'♫ Sonando':'♫ Audio';
+ const b=$('#fBottom [data-tool="sound"]');if(b)b.textContent=voices6.length?'♫ Sonando':'♫ Audio';
  channels.forEach((_,c)=>{
  const el=$('#live6'+c);if(!el)return;
  const v=voices6.find(x=>x.t.c===c&&!x.out);
@@ -1243,6 +1256,14 @@ function openBook(id,begin=false){
  }
  function travel14(id,restore=false){
  const keep=!drawer.hidden&&book.classList.contains('split14')&&(tab14==='kit'||tab14==='notes'||tab14==='desk'||tab14==='guide');
+ book.pause23();
+ const saved=restore||prefs.marks[+id];
+ const at=rows.findIndex(r=>r.id===+id&&(!saved||r.key===saved));
+ if(at>=0&&(drawer.hidden||keep)){
+ book.origin13=null;
+ if(restore){const el=lines[at].querySelector('details');if(el)el.open=true}
+ center(at);sync13();return
+ }
  const panelTool=tool;
  openBook(id);
  if(restore)book.goKey(restore);
@@ -1436,10 +1457,11 @@ document.addEventListener('keydown',e=>{
  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown',' '].includes(e.key)){e.preventDefault();book.step(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)}
 },true);
 window.addEventListener('resize',()=>book?.recenter());
-document.addEventListener('visibilitychange',()=>{if(book){if(document.hidden)book.pause23?.();if(document.hidden)persist();screenLight()}});
-window.addEventListener('pagehide',()=>{if(book)persist()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush24();if(book)screenLight()});
+function flush24(){book?.pause23?.();if(campaign&&storageOK&&!changing10){clearTimeout(saveTimer);persist()}}
+window.addEventListener('pagehide',flush24);
 
-function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&!private11(b)&&['narration','dialogue'].includes(b.type)||state.filter==='secret'&&private11(b)||b.type===state.filter);return '<nav id="dock13" aria-label="Atajos de escena"><button data-view="home">Inicio</button><button data-action="exit-focus">‹ Volver</button><button class="primary" data-action="book">Leer</button><button data-action="kit">Mesa</button><button data-action="notes13">Notas</button><button data-action="audio13" aria-label="Audio">♫</button></nav><div class="reader-header"><div class="reader-top"><div class="breadcrumb">'+esc(campaign.act)+' / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="primary small-btn" data-action="book">Leer</button><button data-action="kit" class="small-btn">Mesa</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg></button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Completar')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><select id="filter11" aria-label="Mostrar bloques">'+[['all','Todo'],['read','Leer al grupo'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Privados y secretos'],['rules','Reglas']].map(([k,l])=>'<option value="'+k+'" '+(state.filter===k?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="edit11">Editar</button><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(custom10()?editor10():'')+(blocks.length?script12(blocks,s):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
+function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&!private11(b)&&['narration','dialogue'].includes(b.type)||state.filter==='secret'&&private11(b)||b.type===state.filter);return '<nav id="dock13" aria-label="Atajos de escena"><button data-view="home">Inicio</button><button data-action="exit-focus">‹ Volver</button><button class="primary" data-action="book">Leer</button><button data-action="kit">Mesa</button><button data-action="notes13">Notas</button><button data-action="audio13" aria-label="Audio">♫</button></nav><div class="reader-header"><div class="reader-top"><div class="breadcrumb">'+esc(campaign.act)+' / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg></button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Completar')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><select id="filter11" aria-label="Mostrar bloques">'+[['all','Todo'],['read','Leer al grupo'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Privados y secretos'],['rules','Reglas']].map(([k,l])=>'<option value="'+k+'" '+(state.filter===k?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="edit11">Editar</button><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(custom10()?editor10():'')+(blocks.length?script12(blocks,s):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
 function gallery(){let ims=campaign?.images||[];return '<div class="page-head"><div><div class="overline">Material de partida</div><h1>Galería</h1><span class="subtle">'+ims.length+' imágenes</span></div><button class="primary" data-action="add-image" '+(!campaign?'disabled':'')+'>＋ Añadir imágenes</button></div>'+(ims.length?'<div class="gallery-grid">'+ims.map(im=>'<article class="gallery-card"><button class="image-button" data-image="'+esc(im.id)+'">'+imgTag(im)+'</button><div class="gallery-info"><h3>'+esc(im.title)+'</h3><div class="subtle">'+(im.sceneIds.length?'Escenas '+im.sceneIds.join(', '):'Sin escena vinculada')+'</div><div class="gallery-actions"><button data-link-image="'+esc(im.id)+'">Vincular escenas</button><button data-image="'+esc(im.id)+'">Pantalla completa</button><button class="danger" data-delete-image="'+esc(im.id)+'">Quitar</button></div></div></article>').join('')+'</div>':'<div class="empty">Añade imágenes de tu colección para mostrarlas durante la partida.</div>')}
 function director(){return '<div class="page-head"><div><div class="overline">Solo para el director</div><h1>Cuaderno del director</h1><span class="subtle">Planificación, canon, pistas y producción.</span></div></div>'+(campaign?'<details open><summary>Información del acto</summary><div style="margin-top:12px">'+campaign.overview.map(block).join('')+'</div></details><details style="margin-top:16px"><summary>Reglas, pistas y producción</summary><div style="margin-top:12px">'+campaign.director.map(block).join('')+'</div></details>':'<div class="empty">Importa una campaña primero.</div>')}
 function settings(){return '<div class="page-head"><div><div class="overline">Datos de partida</div><h1>Configuración</h1></div></div><section class="settings-item"><h3>Exportar este acto</h3><p>Incluye historia, imágenes, progreso y notas del acto actual. Los audios locales se guardan aparte. Guarda el archivo en Archivos o iCloud para poder recuperarlo en otro dispositivo.</p><button class="primary" data-action="export" '+(!campaign?'disabled':'')+'>Exportar copia JSON</button></section><section class="settings-item"><h3>Importar campaña o copia de seguridad</h3><p>El archivo permanece en el navegador. La copia se abrirá como un acto independiente.</p><button data-action="import">Seleccionar archivo JSON</button></section><section class="settings-item"><h3>Restablecer partida</h3><p>Elimina el progreso y las notas, sin borrar el guion ni las imágenes.</p><button class="danger" data-action="reset" '+(!campaign?'disabled':'')+'>Restablecer progreso</button></section><section class="settings-item"><h3>Privacidad y almacenamiento</h3><p>El guion y las imágenes incluidas están publicados en GitHub Pages. Las notas, el progreso y las imágenes que añadas se guardan únicamente en este navegador. Las actualizaciones del guion se descargan al abrir la aplicación con conexión. Mantén una copia de seguridad: iPadOS o una limpieza del navegador podrían eliminar el almacenamiento local.</p><p>Estado: '+(storageOK?'almacenamiento local disponible':'almacenamiento no disponible; la sesión podría perderse')+'.</p></section>'}
@@ -1537,7 +1559,7 @@ async function safety23(){
  const list=await readDB(path10('snap23')).catch(()=>[])||[];
  const miss=Object.values(x23().cues||{}).concat(Object.values(x23().voices||{}),...(x23().sets||[]).map(a=>a.ids),x23().fav||[]).filter(id=>id&&!track23(id));
  let offline=false,images=0;
- try{const c=await caches.open('turam-dm-v230-mesa');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
+ try{const c=await caches.open('turam-dm-v240-director');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
  for(const im of campaign.images)if(im.data.startsWith('data:image/')||await c.match(im.data))images++}catch{}
  pop23('Antes de dirigir','<p>Guardado local · '+(storageOK?'activo':'no disponible')+'<br>Guion sin conexión · '+(offline?'preparado':'sin confirmar')+'<br>Imágenes disponibles · '+images+'/'+campaign.images.length+'<br>Audios vinculados sin archivo · '+new Set(miss).size+'</p>'+btn23('lock',x23().locked?'Desbloquear edición':'Bloquear edición del guion')+btn23('backup','Guardar punto de control')+btn23('export','Exportar copia')+'<h3>Restaurar acto y progreso</h3>'+list.map((a,i)=>btn23('restore',a.label,i)).join('')+'<p>Se conservan cuatro puntos en este dispositivo. Los archivos de audio se guardan aparte.</p>')
 }
@@ -1577,22 +1599,28 @@ function auto23wrap(roll,lines,rows,position,center,manual){
  const drawer=$('#fDrawer');
  drawer.ontouchstart=e=>{swipe=e.touches.length===1&&!e.target.closest('button,input,textarea,select,summary')?e.touches[0]:null};
  drawer.ontouchend=e=>{if(!swipe)return;const t=e.changedTouches[0];if(t.clientX-swipe.clientX>95&&Math.abs(t.clientY-swipe.clientY)<40)book.shut();swipe=null};
- let frame=0,stamp=0,y=0,wait=0,gesture,skip=0;
+ let checked=0,frame=0,stamp=0,y=0,wait=0,gesture,skip=0;
  const stop=()=>{cancelAnimationFrame(frame);frame=0;roll.classList.remove('auto23');if(book?.running23){book.running23=false;refresh6()}};
  const run=now=>{
  if(!roll.isConnected||document.hidden||pageHidden()){stop();return}
- y+=Math.min(70,now-stamp)*(x23().speed||32)/1000;stamp=now;roll.scrollTop=y;manual();
+ y+=Math.min(70,now-stamp)*(x23().speed||32)/1000;stamp=now;roll.scrollTop=y;
+ if(now-checked<60){frame=requestAnimationFrame(run);return}
+ checked=now;manual();
  const i=position(),next=lines[i+1],h=roll.clientHeight;
  const barrier=next&&(rows[i].id!==rows[i+1].id||next.dataset.kind!=='narration'||next.querySelector('details,.cue23')||next.classList.contains('private'));
  if((barrier&&next.getBoundingClientRect().top<=h*.44)||(!next&&lines[i].getBoundingClientRect().bottom<h*.64)||roll.scrollTop+h>=roll.scrollHeight-1){stop();msg23('Lectura en pausa');return}
  frame=requestAnimationFrame(run)
  };
  const pageHidden=()=>roll.closest('[inert]');
- book.pause23=stop;book.row23=()=>lines[position()];
+ function cancelTap(){clearTimeout(wait);wait=0;clearTimeout(hold23)}
+ book.pause23=()=>{cancelTap();stop()};
+ roll.addEventListener('wheel',book.pause23,{passive:true});
+ roll.addEventListener('pointercancel',cancelTap);
+ roll.addEventListener('pointermove',e=>{if(touch&&Math.hypot(e.clientX-touch[0],e.clientY-touch[1])>9)cancelTap()});book.row23=()=>lines[position()];
  book.start23=()=>{stop();clearTimeout(wait);wait=0;roll.dispatchEvent(new Event('wheel'));stamp=performance.now();y=roll.scrollTop;roll.classList.add('auto23');book.running23=true;refresh6();frame=requestAnimationFrame(run)};
  book.select23=i=>center(i);
- book.onclickCapture23=e=>{if(frame&&roll.contains(e.target)){stop();e.stopImmediatePropagation();e.preventDefault();return}if(e.target.closest('button,summary,input,select,textarea'))return;
- if(Date.now()<skip){e.stopImmediatePropagation();return}
+ book.onclickCapture23=e=>{if(frame&&roll.contains(e.target)){stop();e.stopImmediatePropagation();e.preventDefault();return}if(Date.now()<skip){e.stopImmediatePropagation();e.preventDefault();return}
+ if(e.target.closest('button,summary,input,select,textarea')){cancelTap();return}
  const l=e.target.closest('.verse');if(!l)return;
  const i=lines.indexOf(l);
  if((wait&&gesture===i)||e.detail===2){getSelection().removeAllRanges();clearTimeout(wait);wait=0;center(i);pinStar23();e.stopImmediatePropagation();return}
@@ -1601,7 +1629,7 @@ function auto23wrap(roll,lines,rows,position,center,manual){
  book.tap23=(e,fn)=>{if(!e.target.closest('.verse'))return fn();clearTimeout(wait);gesture=lines.indexOf(e.target.closest('.verse'));wait=setTimeout(()=>{wait=0;if(roll.isConnected)fn()},280)};
  let touch,dist=0,size=0;
  roll.onpointerdown23=e=>{
- if(frame)return;const l=e.target.closest('.verse');if(!l||e.target.closest('button,summary'))return;
+ if(frame){stop();skip=Date.now()+450;return}const l=e.target.closest('.verse');if(!l||e.target.closest('button,summary'))return;
  clearTimeout(hold23);touch=[e.clientX,e.clientY];hold23=setTimeout(()=>{if(!roll.isConnected)return;skip=Date.now()+650;getSelection().removeAllRanges();center(lines.indexOf(l));showCue23(rows[position()].key)},550)
  };
  roll.addEventListener('pointerdown',roll.onpointerdown23);
