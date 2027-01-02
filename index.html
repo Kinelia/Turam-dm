@@ -122,9 +122,29 @@ html.immersed,html.immersed body{overflow:hidden}
 #folio .wild button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,2vw,16px);padding:10px 6px;background:#17201f;color:#f4dfbb;border:1px solid #aa956b}
 #folio .wild button[aria-pressed=true]{color:#111;background:#e5c789}
 .kit textarea{width:100%;margin-top:10px}
-.desk6 section{border-top:1px solid #aa956b77;padding:14px 0}.desk6 input,.desk6 select{max-width:100%}.desk6 .volume6{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:9px 0}.volume6 input{min-width:55px;flex:1;width:90px;accent-color:#b89253}.volume6 output{min-width:42px;text-align:right}.desk6,.desk6 button{overflow-wrap:anywhere;white-space:normal}.desk6 small{opacity:.82}.desk6 input[type=file]{font-size:16px}.desk6 #msg6{color:var(--accent)}#folio .unit7{display:block;width:100%;margin:5px 0;text-align:left;overflow-wrap:anywhere}.unit7 meter{display:block;width:100%;height:12px}.grid7,.gallery8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.gallery8{grid-template-columns:1fr 1fr}.gallery8 button{overflow-wrap:anywhere}.gallery8 img{height:92px;object-fit:contain;width:100%}.show8 input{max-width:100%}#preview8{height:215px;background:black;margin-bottom:12px}.kit .war7 #amount7{flex:0 1 74px}.war7 label{display:block;margin:5px 0}.war7 p{white-space:pre-line}#folio #fBottom{flex-wrap:wrap;justify-content:center}#folio #fBottom button{padding:7px 9px}#folio #fBottom button[data-tool=battle]{color:var(--accent)}</style></head>
+.desk6 section{border-top:1px solid #aa956b77;padding:14px 0}.desk6 input,.desk6 select{max-width:100%}.desk6 .volume6{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:9px 0}.volume6 input{min-width:55px;flex:1;width:90px;accent-color:#b89253}.volume6 output{min-width:42px;text-align:right}.desk6,.desk6 button{overflow-wrap:anywhere;white-space:normal}.desk6 small{opacity:.82}.desk6 input[type=file]{font-size:16px}.desk6 #msg6{color:var(--accent)}#folio .unit7{display:block;width:100%;margin:5px 0;text-align:left;overflow-wrap:anywhere}.unit7 meter{display:block;width:100%;height:12px}.grid7,.gallery8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.gallery8{grid-template-columns:1fr 1fr}.gallery8 button{overflow-wrap:anywhere}.gallery8 img{height:92px;object-fit:contain;width:100%}.show8 input{max-width:100%}#preview8{height:215px;background:black;margin-bottom:12px}.kit .war7 #amount7{flex:0 1 74px}.war7 label{display:block;margin:5px 0}.war7 p{white-space:pre-line}#folio #fBottom{flex-wrap:wrap;justify-content:center}#folio #fBottom button{padding:7px 9px}#folio #fBottom button[data-tool=battle]{color:var(--accent)}:root{--bg:#101714;--side:#151f1c;--panel:#1b2824;--line:#34443c;--gold:#d8b67e;--gold2:#f3d9a7;--muted:#b3beb3}
+body{background:radial-gradient(ellipse at 42% 0%,#1d3028,transparent 58vh),var(--bg)}
+header{background:#121c19;border-color:#374438}
+main .hero{border-radius:18px;border:1px solid #aa956b66;background:linear-gradient(115deg,#18251f,#274237)}
+.hero-content{overflow-wrap:anywhere}
+main .journey-card,.world10{background:linear-gradient(135deg,#20302a,#18221f);border:1px solid var(--line);border-radius:14px}
+main .journey-card:hover,.quick10 button:hover{border-color:var(--gold)}
+.world10{padding:20px;margin:18px 0;overflow-wrap:anywhere;scroll-margin-top:85px}
+.world10 h2{color:var(--gold2);font:30px Georgia,serif;margin:5px 0 15px}
+.world10 label{display:block;color:var(--muted);margin:12px 0}
+.world10 input,.world10 select,.world10 textarea{display:block;width:100%;margin:6px 0;padding:12px;color:var(--text);background:#101915;border:1px solid #46584c;border-radius:8px;font-size:16px}
+.world10 textarea{min-height:145px}
+.world10 button{margin:4px 0;min-height:44px}
+.act10{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;margin-bottom:12px;background:#111b17}
+.act10 small{color:var(--gold);white-space:nowrap}
+.quick10{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px;margin:15px 0 24px}
+.quick10 button{background:var(--panel);padding:11px 3px;border-radius:10px;font-size:13px}
+.quick10 span{display:block;color:var(--gold2);font-size:20px}
+.free10 [data-section],.free10 [data-action=decide],.free10 [data-tab=people]{display:none!important}
+@media(max-width:600px){.world10{padding:14px}.quick10{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v0.8</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v1.0</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><nav id="sceneNav"></nav></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -144,8 +164,96 @@ const esc=escapeHtml;
 const TYPES={narration:['Narración','▤','#d2ae66'],dialogue:['Diálogo','❝','#7eaec9'],director:['Dirección','◆','#a6a69c'],secret:['Secreto','◈','#ce827f'],rules:['Mecánicas','◇','#94b17f']};
 const DEFAULT=()=>({active:1,done:[],notes:{},font:17,filter:'all',expanded:[1],view:'home',focus:false});
 let campaign=null,state=DEFAULT(),db=null,storageOK=false,uploadScene=null,toastTimer,saveTimer,revision=0;
-function allScenes(){return (campaign?.chapters||[]).flatMap(c=>c.scenes.map(s=>({...s,chapter:c})))}
-function getScene(id){return allScenes().find(s=>s.id===Number(id))}
+const root10={id:'delmos',world:'Turám',title:'La sombra del último rey',act:'Acto II · El Paso de Delmos'};
+let shelf10=[root10],slot10='delmos',changing10=false;
+const here10=()=>shelf10.find(x=>x.id===slot10)||root10;
+const custom10=()=>slot10!=='delmos'&&!here10().delmos;
+const path10=(k,id=slot10)=>id==='delmos'?k:id+':'+k;
+function commit10(entries){
+ return new Promise((ok,fail)=>{
+ const tx=db.transaction('kv','readwrite');tx.oncomplete=ok;tx.onabort=tx.onerror=fail;
+ try{for(const [k,v] of entries)tx.objectStore('kv').put(v,k)}catch(e){tx.abort();fail(e)}
+ })
+}
+function library10(){
+ let html='<div class="overline">Biblioteca personal</div><h1>Mundos y campañas</h1><p class="muted">Cada acto conserva su propia partida en este dispositivo.</p>';
+ for(const world of new Set(shelf10.map(x=>x.world))){
+ const group=shelf10.filter(x=>x.world===world);
+ html+='<section class="world10"><div class="overline">Mundo</div><h2>'+esc(world)+'</h2>';
+ for(const title of new Set(group.map(x=>x.title))){
+ const list=group.filter(x=>x.title===title);
+ html+='<h3>'+esc(title)+'</h3>'+list.map(x=>'<button class="act10" data-slot="'+x.id+'"><span>'+esc(x.act)+'</span><small>'+(slot10===x.id?'En curso':'Abrir')+' →</small></button>').join('')+'<button data-base="'+list[0].id+'">＋ Nuevo acto</button> <button data-world="'+list[0].id+'">＋ Campaña en este mundo</button>'
+ }
+ html+='</section>'
+ }
+ return html+'<form class="world10" id="create10"><h2>Crear aventura</h2>'+['Mundo','Campaña','Acto','Primera parte','Primera escena'].map((t,i)=>'<label>'+t+'<input required maxlength="120" name="p'+i+'" placeholder="'+['Nombre del mundo','Título de la aventura','Acto I','El comienzo','La llegada'][i]+'"></label>').join('')+'<label>Texto de apertura<textarea required name="intro" placeholder="Lo que vas a leer a los jugadores"></textarea></label><button class="primary">Crear y abrir</button> <button type="button" data-action="import">Importar copia</button></form>'
+}
+function new10(world,title,act,part,name,body){
+ return {version:1,world,title,act,images:[],overview:[],director:[],chapters:[{id:1,title:part,notes:[],scenes:[{id:1,title:name,blocks:[{type:'narration',label:'Lectura',body,textId:'a1'}]}]}]}
+}
+async function load10(id,c=null,s=null){
+ if(changing10||busy6||editing)return toast('Espera al guardado antes de cambiar.');
+ if(!storageOK)return toast('Hace falta almacenamiento local.');
+ changing10=true;
+ try{
+ clearTimeout(saveTimer);
+ if(campaign&&!await persist())throw Error();
+ const writes=[];
+ if(c){
+ id=crypto.randomUUID();const entry={id,world:c.world||'Mis mundos',title:c.title,act:c.act||'Acto I',delmos:!!(c.bundleId&&c.bundleId===campaign?.bundleId&&!custom10()||c.title===root10.title&&c.act===root10.act)};
+ const list=await readDB('shelf10')||[root10];
+ writes.push(['shelf10',list.concat(entry)],[path10('campaign',id),c],[path10('state',id),s||DEFAULT()])
+ }else if(!shelf10.some(x=>x.id===id)||!await readDB(path10('campaign',id)))throw Error();
+ await commit10([...writes,['active10',id]]);location.reload()
+ }catch{toast('No se pudo abrir el acto. Comprueba el espacio disponible.');changing10=false}
+}
+function editor10(){
+ return '<details class="world10"><summary>＋ Escribir en este acto</summary><form id="write10"><label>Destino<select name="dest"><option value="block">Añadir bloque a esta escena</option><option value="scene">Nueva escena en esta parte</option><option value="chapter">Nueva parte con escena</option><option value="director">Cuaderno del director</option></select></label><label>Parte nueva<input name="part" placeholder="Solo al crear una parte"></label><label>Escena nueva<input name="scene" placeholder="Solo al crear una escena"></label><label>Tipo<select name="kind">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')+'</select></label><label>Etiqueta o personaje<input name="label"></label><textarea name="body" placeholder="Texto del bloque" required></textarea><button class="primary">Guardar texto</button></form></details>'
+}
+function append10(c,id,v){
+ let chapter=c.chapters.find(p=>p.scenes.some(x=>x.id===id)),target=chapter.scenes.find(x=>x.id===id);
+ const block={textId:crypto.randomUUID(),type:v.kind,label:v.label||TYPES[v.kind][0],body:v.body};
+ if(v.dest==='director'){c.director.push(block);return id}
+ if(v.dest==='chapter'){chapter={id:Math.max(...c.chapters.map(p=>p.id))+1,title:v.part,scenes:[],notes:[]};c.chapters.push(chapter)}
+ if(v.dest!=='block'){target={id:Math.max(...c.chapters.flatMap(p=>p.scenes.map(x=>x.id)))+1,title:v.scene,blocks:[]};chapter.scenes.push(target)}
+ target.blocks.push(block);return target.id
+}
+document.addEventListener('submit',async e=>{
+ const form=e.target;if(!['create10','write10'].includes(form.id))return;
+ e.preventDefault();
+ const v=Object.fromEntries([...new FormData(form)].map(([k,t])=>[k,t.trim()]));
+ if(form.id==='create10'){
+ if(Object.values(v).some(x=>!x))return toast('Completa los campos.');
+ if(shelf10.some(x=>x.world===v.p0&&x.title===v.p1&&x.act===v.p2))return toast('Ya existe ese acto. Elige otro nombre.');
+ return load10(null,new10(v.p0,v.p1,v.p2,v.p3,v.p4,v.intro))
+ }
+ if(!custom10()||!v.body||v.dest==='chapter'&&!v.part||['scene','chapter'].includes(v.dest)&&!v.scene)return toast('Revisa el texto y los títulos nuevos.');
+ if(changing10)return;changing10=true;
+ try{
+ const c=structuredClone(campaign),id=append10(c,state.active,v);await putDB(path10('campaign'),c);
+ campaign=c;go(v.dest==='director'?'director':'scene',id);toast('Texto guardado')
+ }catch{toast('No se pudo guardar el texto.')}finally{changing10=false}
+});
+document.addEventListener('click',e=>{
+ const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.slot)return d.slot===slot10?go('home'):load10(d.slot);
+ if(d.base||d.world){
+ const x=shelf10.find(r=>r.id===(d.base||d.world)),form=$('#create10');
+ form.elements.p0.value=x.world;form.elements.p1.value=d.base?x.title:'';
+ form.scrollIntoView({block:'start'});form.elements[d.base?'p2':'p1'].focus()
+ }
+ if(d.quick){openBook(state.active);book?.tools(d.quick)}
+});
+function shortcuts10(){
+ return '<div class="quick10">'+[['battle','⚔','Combate'],['sound','♫','Audio'],['screen','▣','Proyectar'],['pins','☆','Marcadores'],['find','⌕','Buscar']].map(([k,i,t])=>'<button data-quick="'+k+'"><span>'+i+'</span>'+t+'</button>').join('')+'</div>'
+}
+
+let cache10=null,rows10=[],by10=new Map(),indexed10;
+function allScenes(){
+ if(cache10!==campaign){cache10=campaign;rows10=(campaign?.chapters||[]).flatMap(c=>c.scenes.map(s=>({...s,chapter:c})));by10=new Map(rows10.map(s=>[s.id,s]))}
+ return rows10
+}
+function getScene(id){allScenes();return by10.get(Number(id))}
 function validCampaign(c){return c&&c.version===1&&typeof c.title==='string'&&Array.isArray(c.chapters)&&c.chapters.length>0&&c.chapters.every(ch=>Number.isInteger(ch.id)&&typeof ch.title==='string'&&Array.isArray(ch.scenes)&&ch.scenes.every(s=>Number.isInteger(s.id)&&typeof s.title==='string'&&Array.isArray(s.blocks)&&s.blocks.every(b=>typeof b.body==='string'&&typeof b.label==='string'&&TYPES[b.type])))}
 function normalizeCampaign(c){if(!validCampaign(c))throw Error('El archivo no contiene una campaña válida.');c.images=Array.isArray(c.images)?c.images.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&/^data:image\/(jpeg|png|webp|gif|avif);base64,/i.test(x.data||'')).map(x=>({...x,sceneIds:Array.isArray(x.sceneIds)?x.sceneIds.filter(Number.isInteger):[]})):[];c.overview=Array.isArray(c.overview)?c.overview.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];c.director=Array.isArray(c.director)?c.director.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];return c}
 function normalizeState(s){let a=DEFAULT();if(!s||typeof s!=='object')return a;a.active=getScene(s.active)?.id||allScenes()[0]?.id||1;a.done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>getScene(i)))]:[];a.notes={};for(let id of allScenes().map(s=>s.id)){if(typeof s.notes?.[id]==='string')a.notes[id]=s.notes[id]}a.font=Math.max(15,Math.min(25,Number(s.font)||17));a.filter=['all','read','narration','dialogue','director','secret','rules'].includes(s.filter)?s.filter:'all';a.expanded=Array.isArray(s.expanded)?s.expanded.filter(Number.isInteger):[1];a.view=['home','scene','gallery','director','settings'].includes(s.view)?s.view:'home';a.battle=valid7(s.battle);a.kit=cleanKit(s.kit);a.story=chronicle(s.story);a.folio=readingPrefs(s);a.focus=a.view==='scene'&&s.focus===true;return a}
@@ -153,7 +261,7 @@ function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('tu
 function readDB(key){return new Promise((resolve,reject)=>{let r=db.transaction('kv').objectStore('kv').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function putDB(key,value){return new Promise((resolve,reject)=>{let t=db.transaction('kv','readwrite');t.objectStore('kv').put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
 function status(s,w=false){$('#saveStatus').textContent=s;$('#saveStatus').classList.toggle('warn',w)}
-async function persist(full=false){let rev=++revision;if(!storageOK){status('Sin guardado local',true);return false}try{if(full)await putDB('campaign',campaign);await putDB('state',state);if(rev===revision)status('Guardado en este dispositivo');return true}catch(e){status('No se pudo guardar',true);toast('El almacenamiento no está disponible. Exporta una copia.');return false}}
+async function persist(full=false){let rev=++revision;if(!storageOK){status('Sin guardado local',true);return false}try{if(full)await commit10([[path10('campaign'),campaign],[path10('state'),state]]);else await putDB(path10('state'),state);if(rev===revision)status('Guardado en este dispositivo');return true}catch(e){status('No se pudo guardar',true);toast('El almacenamiento no está disponible. Exporta una copia.');return false}}
 function scheduleSave(){clearTimeout(saveTimer);status('Guardando…');saveTimer=setTimeout(()=>persist(),180)}
 function toast(t){let el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3100)}
 function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)\*([^*\n]+)\*/g,'$1<em>$2</em>')}
@@ -217,7 +325,7 @@ async function saveText(restore){
   Object.assign(target,values);
   if(JSON.stringify(original)===JSON.stringify(values))delete target.originalText;
   else target.originalText=original;
-  await putDB('campaign',next);campaign=next;
+  await putDB(path10('campaign'),next);campaign=next;
  }catch(e){$('#editError').textContent='No se ha podido guardar. Comprueba el espacio disponible y vuelve a intentarlo.';return}
  finally{savingText=false;$('#saveText').disabled=false}
  const opened=[...document.querySelectorAll('#main details')].map(d=>d.open),y=window.scrollY;
@@ -231,10 +339,10 @@ function block(b){let type=TYPES[b.type]?b.type:'director';return '<section clas
 function progress(){let n=allScenes().length,d=state.done.length;return {n,d,p:n?Math.round(d/n*100):0}}
 function closeMenu(){$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show')}
 function go(view,id){state.view=view;if(view!=='scene')state.focus=false;if(id){state.active=Number(id);let s=getScene(id);if(s&&!state.expanded.includes(s.chapter.id))state.expanded.push(s.chapter.id)}if(view==='scene'&&!getScene(state.active))state.view='home';closeMenu();render();scheduleSave();window.scrollTo(0,0)}
-function nav(){let defs=[['home','⌂','Inicio'],['scene','▤','Modo partida'],['gallery','▧','Galería'],['director','◆','Cuaderno del director'],['settings','⚙','Configuración']];$('#navMain').innerHTML=defs.map(([v,i,t])=>'<button data-view="'+v+'" class="'+(state.view===v?'active':'')+'"><span class="nav-symbol">'+i+'</span>'+t+'</button>').join('');let q=$('#search').value.toLowerCase().trim();$('#sceneNav').innerHTML=!campaign?'<p class="subtle" style="padding:10px">Importa el archivo de la campaña.</p>':campaign.chapters.map(ch=>{let matched=ch.scenes.filter(s=>!q||s.title.toLowerCase().includes(q)||String(s.id).includes(q));if(q&&!matched.length)return '';let open=q||state.expanded.includes(ch.id);return '<div class="chapter-item"><button class="chapter-head" data-chapter="'+ch.id+'" aria-expanded="'+Boolean(open)+'"><span class="ch-no">'+String(ch.id).padStart(2,'0')+'</span><span class="ch-title">'+esc(ch.title)+'</span><span class="nav-count">'+ch.scenes.filter(s=>state.done.includes(s.id)).length+'/'+ch.scenes.length+'</span><span class="chev">'+(open?'⌃':'⌄')+'</span></button>'+(open?'<div class="chapter-scenes">'+matched.map(s=>'<button data-scene="'+s.id+'" class="scene-link '+(state.active===s.id&&state.view==='scene'?'active ':'')+(state.done.includes(s.id)?'done':'')+'"><span class="num">'+(state.done.includes(s.id)?'✓':String(s.id).padStart(2,'0'))+'</span><span>'+esc(s.title)+'</span></button>').join('')+'</div>':'')+'</div>'}).join('')}
+function nav(){let defs=[['home','⌂','Inicio'],['library','◈','Mundos y campañas'],['scene','▤','Modo partida'],['gallery','▧','Galería'],['director','◆','Cuaderno del director'],['settings','⚙','Configuración']];$('#navMain').innerHTML=defs.map(([v,i,t])=>'<button data-view="'+v+'" class="'+(state.view===v?'active':'')+'"><span class="nav-symbol">'+i+'</span>'+t+'</button>').join('');let q=$('#search').value.toLowerCase().trim();$('#sceneNav').innerHTML=!campaign?'<p class="subtle" style="padding:10px">Importa el archivo de la campaña.</p>':campaign.chapters.map(ch=>{let matched=ch.scenes.filter(s=>!q||s.title.toLowerCase().includes(q)||String(s.id).includes(q));if(q&&!matched.length)return '';let open=q||state.expanded.includes(ch.id);return '<div class="chapter-item"><button class="chapter-head" data-chapter="'+ch.id+'" aria-expanded="'+Boolean(open)+'"><span class="ch-no">'+String(ch.id).padStart(2,'0')+'</span><span class="ch-title">'+esc(ch.title)+'</span><span class="nav-count">'+ch.scenes.filter(s=>state.done.includes(s.id)).length+'/'+ch.scenes.length+'</span><span class="chev">'+(open?'⌃':'⌄')+'</span></button>'+(open?'<div class="chapter-scenes">'+matched.map(s=>'<button data-scene="'+s.id+'" class="scene-link '+(state.active===s.id&&state.view==='scene'?'active ':'')+(state.done.includes(s.id)?'done':'')+'"><span class="num">'+(state.done.includes(s.id)?'✓':String(s.id).padStart(2,'0'))+'</span><span>'+esc(s.title)+'</span></button>').join('')+'</div>':'')+'</div>'}).join('')}
 function imgTag(im,cls=''){return '<img class="'+cls+'" src="'+esc(im.data)+'" alt="'+esc(im.title)+'" loading="lazy">'}
 function railContent(){let {n,d,p}=progress(),s=getScene(state.active),media=campaign?.images.filter(im=>im.sceneIds.includes(state.active))||[];return '<section class="rail-section"><div class="rail-heading"><h3>Progreso del acto</h3></div><div class="progress-number"><strong>'+d+'</strong><span class="muted">/ '+n+' escenas</span></div><div class="progress-track"><div class="progress-fill" style="width:'+p+'%"></div></div><span class="subtle">'+p+' % completado</span></section>'+(state.view==='scene'&&s?'<section class="rail-section"><div class="rail-heading"><h3>Notas de esta escena</h3></div><textarea class="notes" data-note="'+s.id+'" placeholder="Decisiones, consecuencias, recordatorios…">'+esc(state.notes[s.id]||'')+'</textarea><p class="subtle">Las notas se guardan automáticamente.</p></section><section class="rail-section"><div class="rail-heading"><h3>Imágenes de referencia</h3><button class="small-btn" data-action="add-image">＋</button></div>'+(media.length?media.map(im=>'<button class="thumb" data-image="'+esc(im.id)+'">'+imgTag(im)+'<span>'+esc(im.title)+'</span></button>').join(''):'<div class="empty-img">Todavía no hay imágenes vinculadas a esta escena.</div>')+'<button class="wide small-btn" style="margin-top:10px" data-view="gallery">Ver galería</button></section>':'')+'<section class="rail-section"><div class="rail-heading"><h3>Código de lectura</h3></div><div class="legend">'+Object.values(TYPES).map(a=>'<p><i style="background:'+a[2]+'"></i>'+a[0]+'</p>').join('')+'</div></section>'}
-function home(){if(!campaign)return '<div class="hero"><div class="hero-content"><div class="overline">Tu mesa de juego</div><h1>Tu campaña empieza aquí</h1><p>Cargando el Acto II. Si estás sin conexión y todavía no has abierto la campaña, puedes importar una copia de seguridad.</p><button class="primary" data-action="import">Importar campaña</button></div></div>';let {d,n}=progress(),current=getScene(state.active)||allScenes()[0],im=campaign.images.find(i=>i.id==='ref4');return '<section class="hero">'+(im?imgTag(im):'')+'<div class="hero-content"><div class="overline">Cuaderno del director · Acto II</div><h1>'+esc(campaign.title)+'</h1><p>'+esc(campaign.act)+' · '+n+' escenas, '+d+' completadas</p><button class="primary" data-scene="'+current.id+'">▶ '+(d||state.active!==1?'Continuar partida':'Comenzar partida')+'</button> <button data-action="resume">'+(state.folio?.last?'Retomar lectura · '+state.folio.last:'Lectura inmersiva')+'</button><p class="subtle">Escena '+current.id+' · '+esc(current.title)+'</p></div></section><div class="page-head"><div><h2>Partes de la aventura</h2><span class="subtle">Exploración libre; elige el camino de los jugadores.</span></div></div><div class="journey-grid">'+campaign.chapters.map(c=>{let d=c.scenes.filter(s=>state.done.includes(s.id)).length;return '<button class="journey-card" data-scene="'+(c.scenes.find(s=>!state.done.includes(s.id))||c.scenes[0]).id+'"><span class="overline">Parte '+String(c.id).padStart(2,'0')+'</span><h3>'+esc(c.title)+'</h3><span class="subtle">'+d+' de '+c.scenes.length+' escenas</span><div class="small-progress"><i style="width:'+Math.round(d/c.scenes.length*100)+'%"></i></div></button>'}).join('')+'</div><p class="subtle" style="margin-top:18px">Ilustración de portada: la taberna del Acto I, usada como referencia visual.</p>'}
+function home(){if(!campaign)return '<div class="hero"><div class="hero-content"><div class="overline">Tu mesa de juego</div><h1>Tu campaña empieza aquí</h1><p>Cargando el Acto II. Si estás sin conexión y todavía no has abierto la campaña, puedes importar una copia de seguridad.</p><button class="primary" data-action="import">Importar campaña</button></div></div>';let {d,n}=progress(),current=getScene(state.active)||allScenes()[0],im=campaign.images.find(i=>i.id==='ref4')||campaign.images[0];return '<div class="page-head"><button data-view="library">◈ Mundos y campañas</button><span class="subtle">Mesa de juego · 1.0</span></div><section class="hero">'+(im?imgTag(im):'')+'<div class="hero-content"><div class="overline">'+esc(here10().world)+' · Cuaderno del director</div><h1>'+esc(campaign.title)+'</h1><p>'+esc(campaign.act)+' · '+n+' escenas, '+d+' completadas</p><button class="primary" data-scene="'+current.id+'">▶ '+(d||state.active!==1?'Continuar partida':'Comenzar partida')+'</button> <button data-action="resume">'+(state.folio?.last?'Retomar lectura · '+state.folio.last:'Lectura inmersiva')+'</button><p class="subtle">Escena '+current.id+' · '+esc(current.title)+'</p></div></section>'+shortcuts10()+'<div class="page-head"><div><h2>Partes de la aventura</h2><span class="subtle">Exploración libre; elige el camino de los jugadores.</span></div></div><div class="journey-grid">'+campaign.chapters.map(c=>{let d=c.scenes.filter(s=>state.done.includes(s.id)).length;return '<button class="journey-card" data-scene="'+(c.scenes.find(s=>!state.done.includes(s.id))||c.scenes[0]).id+'"><span class="overline">Parte '+String(c.id).padStart(2,'0')+'</span><h3>'+esc(c.title)+'</h3><span class="subtle">'+d+' de '+c.scenes.length+' escenas</span><div class="small-progress"><i style="width:'+Math.round(d/c.scenes.length*100)+'%"></i></div></button>'}).join('')+'</div>'}
 const cast=Object.fromEntries(`Isara|a8c788|0|Erudita del refugio|Habla deprisa cuando encuentra una pista. Baja la voz al hablar de casa.|Ha estudiado la puerta. La muerte de Ágramon es una hipótesis. Quiere averiguar qué fue de su familia.
 Darian|96bce2|1|Guerrero de la expedición XXV|Frases cortas. Suaviza el tono con Isara.|Tras tres años de guardia quiere salir a buscar a quienes quedaron fuera.
 Dórum|f2ad64|2|Guerrero enano · fundador del refugio|Voz cálida y algo ronca. Deja respirar las bromas.|Entró con Edric. Conserva las cucharas de los muertos para devolverlas a sus familias.
@@ -264,7 +372,7 @@ function badge(key){
  const c=cast[key];if(!c)return '';
  return '<span class="pf" aria-hidden="true" style="--inkpin:#'+c.color+';'+(c.face==='-'?'':'background-image:var(--faces);background-position:'+Number(c.face)*12.5+'% center')+'">'+(c.face==='-'?esc(c.name[0]):'')+'</span>'
 }
-function actorKey(b){const k=b.label.split(' · ')[0].trim().toUpperCase();return b.type==='dialogue'&&Object.hasOwn(cast,k)?k:''}
+function actorKey(b){if(custom10())return '';const k=b.label.split(' · ')[0].trim().toUpperCase();return b.type==='dialogue'&&Object.hasOwn(cast,k)?k:''}
 function actorChip(k,b){
  const c=cast[k];return '<button class="actor" data-person="'+esc(k)+'" style="--inkpin:#'+c.color+'">'+badge(k)+'<span><strong>'+esc(c.name)+'</strong><em>'+esc(b?delivery[b.textId]||c.voice.split('. ')[0]:c.role)+'</em></span></button>'
 }
@@ -311,7 +419,7 @@ function choose(k,v){
  logPath(pathFlags[k][0]+' · '+(old||'Sin registrar')+' → '+(v||'Sin registrar'))
 }
 function available(k,f){return !['Muerto','Se queda atrás'].includes(f[k])}
-function allowed(b,scene,f=journal().flags){
+function allowed(b,scene,f=journal().flags){if(custom10())return true;
  const key=b.textId||'',who=actorKey(b);
  if(who&&f[who]==='Muerto')return false;
  if(scene>3&&companions.includes(who)&&!available(who,f)&&!(who==='BIMBO'&&scene<=8)&&!(who==='THALIR'&&scene<=24)&&!(who==='DÓRUM'&&scene===29&&f.back==='Sí'))return false;
@@ -447,7 +555,7 @@ function passages(){
 function hits(q,marks=false){
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const term=norm(q.trim()),out=[];
- if(!term&&!marks)return 'Busca en las 30 escenas, incluidos diálogos, secretos y notas.';
+ if(!term&&!marks)return 'Busca en todas las escenas, incluidos diálogos, secretos y notas.';
  for(const {s,b,key,p,pin} of passages()){
  const note=[pin?.note,key.endsWith(':0')&&s.blocks[0]===b?state.notes[s.id]:''].filter(Boolean).join(' · ');
  const ix=norm(p).indexOf(term);
@@ -528,7 +636,7 @@ async function play6(t){
 async function files6(next){
  if(busy6)return message6('Espera a que termine el guardado.');
  busy6=true;
- try{await putDB('audio6',next);library6=next;if(document.querySelector('.desk6'))book?.tools('sound');message6('Biblioteca local actualizada.')}
+ try{await putDB(path10('audio6'),next);library6=next;if(document.querySelector('.desk6'))book?.tools('sound');message6('Biblioteca local actualizada.')}
  catch{message6('No se pudo guardar. Comprueba el espacio disponible.')}finally{busy6=false}
 }
 function change6(n){
@@ -552,7 +660,7 @@ const foes7={6:['Araña',19,13,2,2],13:['Niña',22,12,0,1],14:['Patrullero',11,1
 function unit7(name,max,ca=0,mod=0){return {name,max,hp:max,ca,mod,init:0,ec:0,temp:0,status:'',ability:'',used:false}}
 function fresh7(id){
  const variant=id;id=({171:17,201:20,221:22})[id]||id;
- const team=[unit7('Graakh',32),unit7('Aerendyl',22)],spec=foes7[id];
+ if(custom10())return {team:[unit7('Participante',10)],id:0,round:1,pos:0,rolls:[]};const team=[unit7('Graakh',32),unit7('Aerendyl',22)],spec=foes7[id];
  if(spec){const [name,hp,ca,mod,n]=spec;for(let i=1;i<=n;i++)team.push(unit7(name+(n>1?' '+i:''),hp,ca,mod))}
  if(variant===171)team[2].hp=team[2].max=28;
  if(variant===201)team.pop();
@@ -571,18 +679,18 @@ function move7(f,dir){
  if(f.pos===f.team.length){f.round++;f.pos=0}
  if(f.pos<0){f.round--;f.pos=f.team.length-1}
 }
-function picker7(){
+function picker7(){if(custom10())return '<input type="hidden" id="enc7" value="0"><button data-war="new">Preparar combate libre</button>';
  return '<select aria-label="Encuentro" id="enc7">'+[0,...Object.keys(foes7)].map(i=>'<option value="'+i+'" '+(+i===state.active?'selected':'')+'>'+(+i?i+' · '+foes7[i][0]:'Libre')+'</option>').join('')+'<option value="171">17 · Drogath (28 PG)</option><option value="201">20 · Un esqueleto</option><option value="221">22 · Thalir (42 PG)</option></select> <button data-war="new">Preparar encuentro</button>'
 }
 function battle7(){
  const f=state.battle;
- if(!f)return '<h3>Preparar combate</h3>'+picker7()+'<p>Graakh y Aerendyl empiezan con los PG máximos de nivel 3. Ajusta PG, CA, EC e iniciativa antes de comenzar. Los valores desconocidos parten de cero.</p>';
+ if(!f&&custom10())return picker7();if(!f)return '<h3>Preparar combate</h3>'+picker7()+'<p>Graakh y Aerendyl empiezan con los PG máximos de nivel 3. Ajusta PG, CA, EC e iniciativa antes de comenzar. Los valores desconocidos parten de cero.</p>';
  const u=f.team[f.pos],s=getScene(f.id);
  const num=(key,label,min=0)=>'<label>'+label+'<input type="number" min="'+min+'" max="9999" data-stat="'+key+'" value="'+u[key]+'"></label>';
  return '<div class="war7">'+(f.id===22&&(f.round>=3||f.team.some(p=>p.name==='Thalir'&&p.hp<=25))?'<p>Revisa la caída del pilar y los despertares si aún no han ocurrido.</p>':'')+'<h3>Ronda '+f.round+' · '+esc(u.name)+'</h3><div class="tools"><button data-war="prev">← Atrás</button><button data-war="next">Turno siguiente →</button><button data-f="shut">Volver a leer</button></div>'+
  f.team.map((p,i)=>'<button class="unit7" data-war="select" data-i="'+i+'" aria-pressed="'+(i===f.pos)+'">'+p.init+' · '+esc(p.name)+' · '+p.hp+'/'+p.max+' PG'+(p.temp?' +'+p.temp:'')+' '+esc(p.hp?p.status:'A 0 PG')+'<meter min="0" max="'+p.max+'" value="'+p.hp+'"></meter></button>').join('')+
  '<div class="tools"><input type="number" aria-label="Cantidad" id="amount7" min="1" value="1"><button data-war="damage">Daño</button><button data-war="heal">Curar</button></div>'+
- '<div class="grid7">'+num('hp','PG')+num('max','Máximo',1)+num('temp','Temporal')+num('ca','CA')+num('ec','EC')+num('mod','Mod. ini.',-99)+num('init','Iniciativa',-99)+'</div>'+
+ '<div class="grid7">'+'<label>Nombre<input data-stat="name" value="'+esc(u.name)+'"></label>'+num('hp','PG')+num('max','Máximo',1)+num('temp','Temporal')+num('ca','CA')+num('ec','EC')+num('mod','Mod. ini.',-99)+num('init','Iniciativa',-99)+'</div>'+
  '<label>Estados<input data-stat="status" value="'+esc(u.status)+'" placeholder="Apresado, tumbado…"></label><label>Habilidad o recurso<input data-stat="ability" value="'+esc(u.ability)+'"></label><label><input type="checkbox" data-stat="used" '+(u.used?'checked':'')+'> Gastado</label>'+
  '<div class="tools"><button data-war="roll">Tirar iniciativa de todos</button><button data-war="sort">Ordenar iniciativa</button></div>'+
  '<h3>Dados</h3><div class="grid7"><label>Número<input type="number" id="qty7" value="1" min="1" max="30"></label><label>Modificador<input type="number" id="plus7" value="0"></label></div><div class="tools">'+[4,6,8,10,12,20,100].map(n=>'<button data-war="dice" data-i="'+n+'">d'+n+'</button>').join('')+'</div><div id="rolls7">'+f.rolls.map(esc).join('<br>')+'</div>'+
@@ -657,7 +765,7 @@ window.addEventListener('pagehide',()=>{if(ready8()){clear8();screen8.close()}})
 const toolNames={battle:'Combate',screen:'Proyectar',sound:'Audio',map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
 function toolbox(tab,r){
  const v=kit(),j=journal(),f=j.flags,id=r.id,s=getScene(id),ref=id+':'+r.key,pin=v.pins[ref];
- const nav='<div class="tools">'+Object.entries(toolNames).map(([k,t])=>'<button data-tool="'+k+'" aria-pressed="'+(k===tab)+'">'+t+'</button>').join('')+'</div>';
+ const nav='<div class="tools">'+Object.entries(toolNames).filter(([k])=>!custom10()||!['map','time','bag','goals'].includes(k)).map(([k,t])=>'<button data-tool="'+k+'" aria-pressed="'+(k===tab)+'">'+t+'</button>').join('')+'</div>';
  let body='';
  if(tab==='battle')body=battle7();else if(tab==='screen')body=panel8();else if(tab==='sound')body=desk6();else if(tab==='map'){
  body='<div class="wild"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="trees5" width="36" height="44" patternUnits="userSpaceOnUse"><path d="M18 5L8 22H13L5 33H31L23 22H28Z M18 32V39" fill="#192d27" stroke="#698163" opacity=".45"/></pattern></defs><rect width="400" height="400" fill="url(#trees5)"/><path fill="#26505a" stroke="#719a98" d="M210 0Q180 80 203 123Q262 177 204 202Q150 213 163 156L190 121Q171 82 210 0"/><path d="M292 292L320 188L312 76L192 116L88 148L76 56M88 148L84 288L292 292L184 360M184 360L180 228L88 148" fill="none" stroke="#c3a475" stroke-width="2" stroke-dasharray="4 6"/></svg>'+zones.map(([i,name,x,y])=>'<button style="left:'+x+'%;top:'+y+'%" data-place="'+i+'" aria-pressed="'+(zone(id)[0]===i)+'">'+name+'</button>').join('')+'</div><p>Esquema de Delmos sin escala. En dorado, la zona de lectura. Elige un lugar para ver sus escenas.</p><div id="places">'+places(zone(id)[0])+'</div>'
@@ -669,7 +777,7 @@ function toolbox(tab,r){
  body='<h3>Runas pendientes</h3>'+(stones.filter(k=>f[k]!=='Sí').map(k=>pathFlags[k][0]).join(' · ')||'Las cinco están reunidas.')+'<h3>Objetivos de la partida</h3><form id="goal5"><input name="what" required maxlength="160" placeholder="Nuevo objetivo"><button>Añadir</button></form>'+j.tasks.map((t,i)=>'<label class="choice"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+'> '+esc(t.name)+' · Esc. '+t.id+'</label>').join('')+'<h3>Continuidad</h3>'+leads(f).map(t=>'<p>'+esc(t)+'</p>').join('')+routes(id)
  }else if(tab==='pins'){
  body='<h3>'+esc(s.blocks[r.k].label||s.title)+'</h3><p>'+esc(passages().find(x=>x.ref===ref)?.p.slice(0,130))+'</p><button data-star5>'+(pin?.star?'★ Quitar marcador':'☆ Marcar este párrafo')+'</button><textarea id="annotation" class="notes" placeholder="Nota privada de este párrafo…">'+esc(pin?.note||'')+'</textarea><h3>Marcadores y anotaciones</h3><div id="pinResults">'+hits('',true)+'</div>'
- }else body='<input id="find5" type="search" placeholder="Buscar en el acto II…" aria-label="Buscar en el acto II"><div id="results5">'+hits('')+'</div>';
+ }else body='<input id="find5" type="search" placeholder="Buscar en este acto…" aria-label="Buscar en este acto"><div id="results5">'+hits('')+'</div>';
  return '<div class="kit">'+nav+body+'</div>'
 }
 function places(i){return allScenes().filter(s=>zone(s.id)[0]===i).map(s=>'<button class="hit" data-read="'+s.id+'">'+s.id+' · '+esc(s.title)+'</button>').join('')}
@@ -686,7 +794,7 @@ function openBook(id,begin=false){
  for(const part of scene.chapter.scenes){
  html+='<h2>✧ &nbsp; '+part.id+' · '+esc(part.title)+'</h2>';
  const start=rows.length;
- if(part.id===28&&['Pacto','Pasaron sin luchar'].includes(story.flags.guard)&&!story.all&&(story.flags.powerG!=='Sí'||story.flags.powerA!=='Sí')){
+ if(!custom10()&&part.id===28&&['Pacto','Pasaron sin luchar'].includes(story.flags.guard)&&!story.all&&(story.flags.powerG!=='Sí'||story.flags.powerA!=='Sí')){
  html+='<details class="turn"><summary>Despertares pendientes · Primera ronda</summary>'+(getScene(23)?.blocks||[]).filter(b=>allowed(b,23)).map(b=>'<p>'+esc(b.label)+'</p>'+renderBody(b.body)).join('')+'</details>'
  }
  part.blocks.forEach((b,k)=>{
@@ -705,7 +813,7 @@ function openBook(id,begin=false){
  rows.push({id:part.id,key:'omit',k:0});
  html+='<div class="verse" data-kind="director">Este tramo queda fuera de las decisiones actuales. Puedes revisarlo en Decisiones → Corregir.</div>'
  }
- if(moments[part.id]?.length)html+='<div class="turn"><button data-moment="'+part.id+'">◇ Decisiones · '+part.id+'</button></div>'
+ if(!custom10()&&moments[part.id]?.length)html+='<div class="turn"><button data-moment="'+part.id+'">◇ Decisiones · '+part.id+'</button></div>'
  }
  if(!rows.length){exitBook();return}
  book.innerHTML='<div id="roll" tabindex="-1"><article>'+html+'<div id="fEnd">✦ Fin de la parte ✦<br><button data-section="road">Elegir ruta según la partida</button><br>'+campaign.chapters.filter(c=>c.id!==scene.chapter.id&&c.scenes.length).map(c=>'<button data-trip="'+c.scenes[0].id+'">'+esc(c.title)+'</button>').join('')+'<button data-f="exit">Volver a la partida</button></div></article></div>'+
@@ -757,7 +865,7 @@ function openBook(id,begin=false){
  index.onchange=()=>openBook(index.value);
  const drawer=$('#fDrawer');
   let tool='map';
- book.tools=t=>{tool=t;showTab('kit')};
+ book.tools=t=>{tool=custom10()&&t==='map'?'pins':t;showTab('kit')};
  function pinChange(patch){
  const r=rows[pos],key=r.id+':'+r.key,pins=kit().pins;
  const p={star:false,note:'',...pins[key],...patch};
@@ -767,8 +875,8 @@ function openBook(id,begin=false){
  book.oninput=e=>{
  const n=e.target;
  if(n.id==='draft8')draft8=n.value;
- if(n.dataset?.vol!==undefined){const i=+n.dataset.vol;if(i===5)mix6.fade=+n.value;else mix6.vol[i]=+n.value;n.nextElementSibling.textContent=n.value+(i===5?' s':'%');balance6();putDB('mix6',mix6).catch(()=>message6('Ajustes temporales'));return}
- if(n.id==='find5')$('#results5').innerHTML=hits(n.value);
+ if(n.dataset?.vol!==undefined){const i=+n.dataset.vol;if(i===5)mix6.fade=+n.value;else mix6.vol[i]=+n.value;n.nextElementSibling.textContent=n.value+(i===5?' s':'%');balance6();putDB(path10('mix6'),mix6).catch(()=>message6('Ajustes temporales'));return}
+ if(n.id==='find5'){clearTimeout(n.delay);n.delay=setTimeout(()=>{if(n.isConnected)$('#results5').innerHTML=hits(n.value)},130)}
  if(n.id==='annotation'){pinChange({note:n.value});$('#pinResults').innerHTML=hits('',true)}
  };
  book.goKey=key=>{
@@ -933,15 +1041,15 @@ window.addEventListener('resize',()=>book?.recenter());
 document.addEventListener('visibilitychange',()=>{if(book){if(document.hidden)persist();screenLight()}});
 window.addEventListener('pagehide',()=>{if(book)persist()});
 
-function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&['narration','dialogue'].includes(b.type)||b.type===state.filter);return '<div class="reader-header"><div class="reader-top"><div class="breadcrumb">Acto II / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="primary small-btn" data-action="book">Lectura inmersiva</button><button data-action="kit" class="small-btn">Herramientas</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg>Pantalla completa</button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Marcar completada')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><div class="filters">'+[['all','Todo'],['read','Lectura'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Secretos'],['rules','Reglas']].map(([k,l])=>'<button class="filter '+(state.filter===k?'active':'')+'" data-filter="'+k+'">'+l+'</button>').join('')+'</div><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(blocks.length?blocks.map(block).join(''):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
+function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&['narration','dialogue'].includes(b.type)||b.type===state.filter);return '<div class="reader-header"><div class="reader-top"><div class="breadcrumb">'+esc(campaign.act)+' / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="primary small-btn" data-action="book">Lectura inmersiva</button><button data-action="kit" class="small-btn">Herramientas</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg>Pantalla completa</button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Marcar completada')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><div class="filters">'+[['all','Todo'],['read','Lectura'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Secretos'],['rules','Reglas']].map(([k,l])=>'<button class="filter '+(state.filter===k?'active':'')+'" data-filter="'+k+'">'+l+'</button>').join('')+'</div><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(custom10()?editor10():'')+(blocks.length?blocks.map(block).join(''):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
 function gallery(){let ims=campaign?.images||[];return '<div class="page-head"><div><div class="overline">Material de partida</div><h1>Galería</h1><span class="subtle">'+ims.length+' imágenes</span></div><button class="primary" data-action="add-image" '+(!campaign?'disabled':'')+'>＋ Añadir imágenes</button></div>'+(ims.length?'<div class="gallery-grid">'+ims.map(im=>'<article class="gallery-card"><button class="image-button" data-image="'+esc(im.id)+'">'+imgTag(im)+'</button><div class="gallery-info"><h3>'+esc(im.title)+'</h3><div class="subtle">'+(im.sceneIds.length?'Escenas '+im.sceneIds.join(', '):'Sin escena vinculada')+'</div><div class="gallery-actions"><button data-link-image="'+esc(im.id)+'">Vincular escenas</button><button data-image="'+esc(im.id)+'">Pantalla completa</button><button class="danger" data-delete-image="'+esc(im.id)+'">Quitar</button></div></div></article>').join('')+'</div>':'<div class="empty">Añade imágenes de tu colección para mostrarlas durante la partida.</div>')}
 function director(){return '<div class="page-head"><div><div class="overline">Solo para el director</div><h1>Cuaderno del director</h1><span class="subtle">Planificación, canon, pistas y producción.</span></div></div>'+(campaign?'<details open><summary>Información del acto</summary><div style="margin-top:12px">'+campaign.overview.map(block).join('')+'</div></details><details style="margin-top:16px"><summary>Reglas, pistas y producción</summary><div style="margin-top:12px">'+campaign.director.map(block).join('')+'</div></details>':'<div class="empty">Importa una campaña primero.</div>')}
-function settings(){return '<div class="page-head"><div><div class="overline">Datos de partida</div><h1>Configuración</h1></div></div><section class="settings-item"><h3>Exportar copia completa</h3><p>Incluye historia, imágenes, progreso y notas. Guarda el archivo en Archivos o iCloud para poder recuperarlo en otro dispositivo.</p><button class="primary" data-action="export" '+(!campaign?'disabled':'')+'>Exportar copia JSON</button></section><section class="settings-item"><h3>Importar campaña o copia de seguridad</h3><p>El archivo permanece en el navegador. Importar sustituye la campaña local actual.</p><button data-action="import">Seleccionar archivo JSON</button></section><section class="settings-item"><h3>Restablecer partida</h3><p>Elimina el progreso y las notas, sin borrar el guion ni las imágenes.</p><button class="danger" data-action="reset" '+(!campaign?'disabled':'')+'>Restablecer progreso</button></section><section class="settings-item"><h3>Privacidad y almacenamiento</h3><p>El guion y las imágenes incluidas están publicados en GitHub Pages. Las notas, el progreso y las imágenes que añadas se guardan únicamente en este navegador. Las actualizaciones del guion se descargan al abrir la aplicación con conexión. Mantén una copia de seguridad: iPadOS o una limpieza del navegador podrían eliminar el almacenamiento local.</p><p>Estado: '+(storageOK?'almacenamiento local disponible':'almacenamiento no disponible; la sesión podría perderse')+'.</p></section>'}
+function settings(){return '<div class="page-head"><div><div class="overline">Datos de partida</div><h1>Configuración</h1></div></div><section class="settings-item"><h3>Exportar este acto</h3><p>Incluye historia, imágenes, progreso y notas del acto actual. Los audios locales se guardan aparte. Guarda el archivo en Archivos o iCloud para poder recuperarlo en otro dispositivo.</p><button class="primary" data-action="export" '+(!campaign?'disabled':'')+'>Exportar copia JSON</button></section><section class="settings-item"><h3>Importar campaña o copia de seguridad</h3><p>El archivo permanece en el navegador. La copia se abrirá como un acto independiente.</p><button data-action="import">Seleccionar archivo JSON</button></section><section class="settings-item"><h3>Restablecer partida</h3><p>Elimina el progreso y las notas, sin borrar el guion ni las imágenes.</p><button class="danger" data-action="reset" '+(!campaign?'disabled':'')+'>Restablecer progreso</button></section><section class="settings-item"><h3>Privacidad y almacenamiento</h3><p>El guion y las imágenes incluidas están publicados en GitHub Pages. Las notas, el progreso y las imágenes que añadas se guardan únicamente en este navegador. Las actualizaciones del guion se descargan al abrir la aplicación con conexión. Mantén una copia de seguridad: iPadOS o una limpieza del navegador podrían eliminar el almacenamiento local.</p><p>Estado: '+(storageOK?'almacenamiento local disponible':'almacenamiento no disponible; la sesión podría perderse')+'.</p></section>'}
 function applyFocus(){document.documentElement.classList.toggle('focus-mode',state.view==='scene'&&state.focus===true)}
 function setFocus(on){if(state.view!=='scene')return;state.focus=on;closeMenu();applyFocus();scheduleSave();let target=on?$('#exitFocus'):$('[data-action=focus]');target?.focus?.({preventScroll:true})}
-function render(){if(campaign)for(const [key,item] of textMap(campaign))Object.defineProperty(item,"textKey",{value:key,configurable:true,enumerable:false});applyFocus();document.documentElement.style.setProperty('--reader-size',state.font+'px');$('#brandName').textContent=campaign?campaign.title.toUpperCase():'CUADERNO DEL DIRECTOR';nav();$('#main').innerHTML=state.view==='scene'?reader():state.view==='gallery'?gallery():state.view==='director'?director():state.view==='settings'?settings():home();$('#rail').innerHTML=railContent();if(state.folio?.open&&state.view==='scene')openBook(state.active)}
+function render(){document.documentElement.classList.toggle("free10",custom10());if(campaign&&indexed10!==campaign)for(const [key,item] of textMap(campaign))Object.defineProperty(item,"textKey",{value:key,configurable:true,enumerable:false});indexed10=campaign;applyFocus();document.documentElement.style.setProperty('--reader-size',state.font+'px');$('#brandName').textContent=campaign?campaign.title.toUpperCase():'CUADERNO DEL DIRECTOR';nav();$('#main').innerHTML=state.view==='library'?library10():state.view==='scene'?reader():state.view==='gallery'?gallery():state.view==='director'?director():state.view==='settings'?settings():home();$('#rail').innerHTML=railContent();if(state.folio?.open&&state.view==='scene')openBook(state.active)}
 function toggleDone(next=false){let s=getScene(state.active);if(!s)return;let was=state.done.includes(s.id);if(next||!was){if(!was)state.done.push(s.id)}else state.done=state.done.filter(i=>i!==s.id);if(next){let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id);if(seq[ix+1])go('scene',seq[ix+1].id);else go('home')}else{render();scheduleSave()}toast(next||!was?'Escena completada':'Escena pendiente')}
-function exportBackup(){if(!campaign)return;let b=new Blob([JSON.stringify({format:'turam-backup-v1',campaign,state})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Turam-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Copia preparada')}
+function exportBackup(){if(!campaign)return;let b=new Blob([JSON.stringify({format:'turam-backup-v1',campaign:{...campaign,world:here10().world},state})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=campaign.title+'-'+campaign.act+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Copia preparada')}
 function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML=''}
 function showImage(id){let im=campaign?.images.find(x=>x.id===id);if(!im)return;$('#modal').innerHTML='<div class="visual-modal"><button class="close" data-action="close-modal" aria-label="Cerrar">×</button>'+imgTag(im)+'<p>'+esc(im.title)+'</p></div>';$('#modal').hidden=false}
 function linkImage(id){let im=campaign.images.find(x=>x.id===id);if(!im)return;$('#modal').innerHTML='<div class="modal-box"><h2>Vincular imagen</h2><p class="muted">'+esc(im.title)+'</p><div class="field"><label>Nombre</label><input id="imageName" value="'+esc(im.title)+'"></div><div class="field"><label>Escenas (mantén pulsado o selecciona varias)</label><select id="sceneSelect" multiple size="9">'+allScenes().map(s=>'<option value="'+s.id+'" '+(im.sceneIds.includes(s.id)?'selected':'')+'>'+s.id+' · '+esc(s.title)+'</option>').join('')+'</select></div><div class="modal-buttons"><button data-action="close-modal">Cancelar</button><button class="primary" data-save-image="'+esc(id)+'">Guardar</button></div></div>';$('#modal').hidden=false}
@@ -950,7 +1058,7 @@ function fileData(file){return new Promise((res,rej)=>{let r=new FileReader();r.
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.edit)return editText(b.dataset.edit);if(b.dataset.view)return go(b.dataset.view);if(b.dataset.scene)return go('scene',b.dataset.scene);if(b.dataset.chapter){let k=Number(b.dataset.chapter);state.expanded=state.expanded.includes(k)?state.expanded.filter(c=>c!==k):[...state.expanded,k];nav();scheduleSave();return}if(b.dataset.filter){state.filter=b.dataset.filter;render();scheduleSave();return}if(b.dataset.image)return showImage(b.dataset.image);if(b.dataset.linkImage)return linkImage(b.dataset.linkImage);if(b.dataset.deleteImage){if(confirm('¿Quitar esta imagen de la galería?')){campaign.images=campaign.images.filter(x=>x.id!==b.dataset.deleteImage);render();await persist(true)}return}if(b.dataset.saveImage){let im=campaign.images.find(x=>x.id===b.dataset.saveImage);im.title=$('#imageName').value.trim()||im.title;im.sceneIds=[...$('#sceneSelect').selectedOptions].map(x=>Number(x.value));closeModal();render();await persist(true);return}switch(b.dataset.action){case'kit':openBook(state.active);book?.tools('map');return;case'decide':openBook(state.active);book?.decisions();return;case'book':return openBook(state.active);case'resume':return openBook(state.folio?.last||state.active);case'focus':setFocus(true);break;case'exit-focus':setFocus(false);break;case'done':toggleDone();break;case'done-next':toggleDone(true);break;case'font-minus':case'font-plus':state.font=Math.min(25,Math.max(15,state.font+(b.dataset.action==='font-plus'?1:-1)));document.documentElement.style.setProperty('--reader-size',state.font+'px');scheduleSave();break;case'import':$('#importInput').click();break;case'export':exportBackup();break;case'add-image':pickImages();break;case'close-modal':closeModal();break;case'reset':if(confirm('¿Borrar todo el progreso y las notas?')){let keep=state.font;state=DEFAULT();state.font=keep;go('home');toast('Progreso restablecido')}break;}});
 document.addEventListener('input',e=>{if(e.target.id==='search')return nav();if(e.target.dataset.note){state.notes[e.target.dataset.note]=e.target.value;scheduleSave()}});
 $('#menuToggle').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=closeMenu;$('#backupTop').onclick=()=>go('settings');$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(editing)return;if(!$('#modal').hidden){closeModal();return}if(state.focus&&state.view==='scene'){setFocus(false);return}closeMenu()}});
-$('#importInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>150*1024*1024)throw Error('Archivo demasiado grande.');let raw=JSON.parse(await f.text());let newC=normalizeCampaign(raw.format==='turam-backup-v1'?raw.campaign:raw);if(campaign&&!confirm('¿Sustituir la campaña y los datos de partida actuales?'))return;campaign=newC;state=normalizeState(raw.format==='turam-backup-v1'?raw.state:DEFAULT());render();await persist(true);toast('Campaña importada: '+allScenes().length+' escenas')}catch(err){toast(err.message||'No se pudo importar el archivo')}};
+$('#importInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>150*1024*1024)throw Error('Archivo demasiado grande.');let raw=JSON.parse(await f.text());let newC=normalizeCampaign(raw.format==='turam-backup-v1'?raw.campaign:raw);if(newC.chapters.some(p=>!p.scenes.length||p.scenes.some(x=>!x.blocks.length)))throw Error('Hay partes o escenas vacías.');for(const p of newC.chapters)p.notes??=[];await load10(null,newC,raw.format==='turam-backup-v1'?raw.state:DEFAULT())}catch(err){toast(err.message||'No se pudo importar el archivo')}};
 $('#imageInput').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(!campaign||!files.length)return;let added=0;for(let f of files){try{if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(f.type)||f.size>15*1024*1024)continue;let data=await fileData(f);campaign.images.push({id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:f.name.replace(/\.[^.]+$/,''),data,sceneIds:uploadScene?[uploadScene]:[]});added++}catch{}}render();await persist(true);toast(added+' imágenes añadidas'+(added<files.length?' · Algunos archivos no son compatibles':''))};
 async function mergeBundle(bundle,old){
  if(!validCampaign(bundle)||bundle.bundleId!=='turam-act2'||!bundle.bundleRevision)throw Error('Campaña publicada no válida');
@@ -969,7 +1077,7 @@ async function mergeBundle(bundle,old){
  const ids=(bundle.images||[]).map(im=>im.id);
  return normalizeCampaign({...bundle,images:[...images,...oldImages.filter(im=>!ids.includes(im.id)&&!previousIds.includes(im.id))],bundleImageIds:ids});
 }
-async function syncBundle(){
+async function syncBundle(){if(slot10!==root10.id)return;
  try{
   const response=await fetch('./campaign.json',{cache:'no-store'});if(!response.ok)throw Error('No disponible');
   const bundle=await response.json(), old=campaign, next=await mergeBundle(bundle,old);
@@ -978,6 +1086,6 @@ async function syncBundle(){
   if(old)toast('Guion actualizado. Tu progreso y notas se conservan.');
  }catch(e){if(!campaign)toast('No se pudo cargar el guion. Comprueba la conexión o importa una copia.')}
 }
-(async()=>{try{db=await openDB();storageOK=true;library6=await readDB('audio6')||[];mix6=await readDB('mix6')||mix6;let saved=await readDB('campaign');if(saved){campaign=normalizeCampaign(saved);state=normalizeState(await readDB('state'))}}catch(e){storageOK=false;status('Sin guardado local',true)}if(!campaign){let seed=$('#privateSeed').textContent.trim();if(seed){try{campaign=normalizeCampaign(JSON.parse(seed));state=DEFAULT();await persist(true)}catch(e){toast('No se pudo abrir la campaña inicial')}}}render();if(storageOK)status('Guardado en este dispositivo');else status('Sin guardado local',true);if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){if(!$('#privateSeed').textContent.trim()&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});await syncBundle()}})();
+(async()=>{try{db=await openDB();storageOK=true;shelf10=await readDB('shelf10')||[root10];const last10=await readDB('active10');if(shelf10.some(x=>x.id===last10))slot10=last10;library6=await readDB(path10('audio6'))||[];mix6=await readDB(path10('mix6'))||mix6;let saved=await readDB(path10('campaign'));if(saved){campaign=normalizeCampaign(saved);state=normalizeState(await readDB(path10('state')))}}catch(e){storageOK=false;status('Sin guardado local',true)}if(!campaign){let seed=$('#privateSeed').textContent.trim();if(seed){try{campaign=normalizeCampaign(JSON.parse(seed));state=DEFAULT();await persist(true)}catch(e){toast('No se pudo abrir la campaña inicial')}}}render();if(storageOK)status('Guardado en este dispositivo');else status('Sin guardado local',true);if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){if(!$('#privateSeed').textContent.trim()&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});await syncBundle()}})();
 </script></body></html>
 
