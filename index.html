@@ -122,9 +122,9 @@ html.immersed,html.immersed body{overflow:hidden}
 #folio .wild button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,2vw,16px);padding:10px 6px;background:#17201f;color:#f4dfbb;border:1px solid #aa956b}
 #folio .wild button[aria-pressed=true]{color:#111;background:#e5c789}
 .kit textarea{width:100%;margin-top:10px}
-.desk6 section{border-top:1px solid #aa956b77;padding:14px 0}.desk6 input,.desk6 select{max-width:100%}.desk6 .volume6{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:9px 0}.volume6 input{min-width:55px;flex:1;width:90px;accent-color:#b89253}.volume6 output{min-width:42px;text-align:right}.desk6,.desk6 button{overflow-wrap:anywhere;white-space:normal}.desk6 small{opacity:.82}.desk6 input[type=file]{font-size:16px}.desk6 #msg6{color:var(--accent)}</style></head>
+.desk6 section{border-top:1px solid #aa956b77;padding:14px 0}.desk6 input,.desk6 select{max-width:100%}.desk6 .volume6{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:9px 0}.volume6 input{min-width:55px;flex:1;width:90px;accent-color:#b89253}.volume6 output{min-width:42px;text-align:right}.desk6,.desk6 button{overflow-wrap:anywhere;white-space:normal}.desk6 small{opacity:.82}.desk6 input[type=file]{font-size:16px}.desk6 #msg6{color:var(--accent)}#folio .unit7{display:block;width:100%;margin:5px 0;text-align:left;overflow-wrap:anywhere}.unit7 meter{display:block;width:100%;height:12px}.grid7,.gallery8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.gallery8{grid-template-columns:1fr 1fr}.gallery8 button{overflow-wrap:anywhere}.gallery8 img{height:92px;object-fit:contain;width:100%}.show8 input{max-width:100%}#preview8{height:215px;background:black;margin-bottom:12px}.kit .war7 #amount7{flex:0 1 74px}.war7 label{display:block;margin:5px 0}.war7 p{white-space:pre-line}#folio #fBottom{flex-wrap:wrap;justify-content:center}#folio #fBottom button{padding:7px 9px}#folio #fBottom button[data-tool=battle]{color:var(--accent)}</style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v0.6</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true">♜</div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>La campaña · v0.8</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Copia de seguridad</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><nav id="sceneNav"></nav></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -148,7 +148,7 @@ function allScenes(){return (campaign?.chapters||[]).flatMap(c=>c.scenes.map(s=>
 function getScene(id){return allScenes().find(s=>s.id===Number(id))}
 function validCampaign(c){return c&&c.version===1&&typeof c.title==='string'&&Array.isArray(c.chapters)&&c.chapters.length>0&&c.chapters.every(ch=>Number.isInteger(ch.id)&&typeof ch.title==='string'&&Array.isArray(ch.scenes)&&ch.scenes.every(s=>Number.isInteger(s.id)&&typeof s.title==='string'&&Array.isArray(s.blocks)&&s.blocks.every(b=>typeof b.body==='string'&&typeof b.label==='string'&&TYPES[b.type])))}
 function normalizeCampaign(c){if(!validCampaign(c))throw Error('El archivo no contiene una campaña válida.');c.images=Array.isArray(c.images)?c.images.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&/^data:image\/(jpeg|png|webp|gif|avif);base64,/i.test(x.data||'')).map(x=>({...x,sceneIds:Array.isArray(x.sceneIds)?x.sceneIds.filter(Number.isInteger):[]})):[];c.overview=Array.isArray(c.overview)?c.overview.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];c.director=Array.isArray(c.director)?c.director.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];return c}
-function normalizeState(s){let a=DEFAULT();if(!s||typeof s!=='object')return a;a.active=getScene(s.active)?.id||allScenes()[0]?.id||1;a.done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>getScene(i)))]:[];a.notes={};for(let id of allScenes().map(s=>s.id)){if(typeof s.notes?.[id]==='string')a.notes[id]=s.notes[id]}a.font=Math.max(15,Math.min(25,Number(s.font)||17));a.filter=['all','read','narration','dialogue','director','secret','rules'].includes(s.filter)?s.filter:'all';a.expanded=Array.isArray(s.expanded)?s.expanded.filter(Number.isInteger):[1];a.view=['home','scene','gallery','director','settings'].includes(s.view)?s.view:'home';a.kit=cleanKit(s.kit);a.story=chronicle(s.story);a.folio=readingPrefs(s);a.focus=a.view==='scene'&&s.focus===true;return a}
+function normalizeState(s){let a=DEFAULT();if(!s||typeof s!=='object')return a;a.active=getScene(s.active)?.id||allScenes()[0]?.id||1;a.done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>getScene(i)))]:[];a.notes={};for(let id of allScenes().map(s=>s.id)){if(typeof s.notes?.[id]==='string')a.notes[id]=s.notes[id]}a.font=Math.max(15,Math.min(25,Number(s.font)||17));a.filter=['all','read','narration','dialogue','director','secret','rules'].includes(s.filter)?s.filter:'all';a.expanded=Array.isArray(s.expanded)?s.expanded.filter(Number.isInteger):[1];a.view=['home','scene','gallery','director','settings'].includes(s.view)?s.view:'home';a.battle=valid7(s.battle);a.kit=cleanKit(s.kit);a.story=chronicle(s.story);a.folio=readingPrefs(s);a.focus=a.view==='scene'&&s.focus===true;return a}
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('turam-private-v01',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function readDB(key){return new Promise((resolve,reject)=>{let r=db.transaction('kv').objectStore('kv').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function putDB(key,value){return new Promise((resolve,reject)=>{let t=db.transaction('kv','readwrite');t.objectStore('kv').put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
@@ -548,12 +548,118 @@ function audioAction6(d){
  else return false;
  return true
 }
-const toolNames={sound:'Audio',map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
+const foes7={6:['Araña',19,13,2,2],13:['Niña',22,12,0,1],14:['Patrullero',11,12,0,2],17:['Drogath',38,14,1,1],20:['Esqueleto',13,12,0,2],22:['Thalir',49,14,3,1],28:['Abrazadera',8,11,0,3]};
+function unit7(name,max,ca=0,mod=0){return {name,max,hp:max,ca,mod,init:0,ec:0,temp:0,status:'',ability:'',used:false}}
+function fresh7(id){
+ const variant=id;id=({171:17,201:20,221:22})[id]||id;
+ const team=[unit7('Graakh',32),unit7('Aerendyl',22)],spec=foes7[id];
+ if(spec){const [name,hp,ca,mod,n]=spec;for(let i=1;i<=n;i++)team.push(unit7(name+(n>1?' '+i:''),hp,ca,mod))}
+ if(variant===171)team[2].hp=team[2].max=28;
+ if(variant===201)team.pop();
+ if(variant===221)team[2].hp=team[2].max=42;
+ return {team,id,round:1,pos:0,rolls:[]}
+}
+function valid7(f){return f&&Array.isArray(f.team)&&f.team.length&&f.team.every(u=>u&&typeof u.name==='string'&&Number.isInteger(u.max)&&u.max>0&&Number.isInteger(u.hp))&&Number.isInteger(f.pos)&&f.team[f.pos]&&Array.isArray(f.rolls)&&Number.isInteger(f.round)?f:null}
+function die7(n){return 1+Math.floor(Math.random()*n)}
+function hit7(u,n){
+ if(n>0){const t=Math.min(u.temp,n);n-=t;u.temp-=t}
+ u.hp=Math.min(u.max,Math.max(0,u.hp-n))
+}
+function move7(f,dir){
+ if(dir<0&&!f.pos&&f.round===1)return;
+ f.pos+=dir;
+ if(f.pos===f.team.length){f.round++;f.pos=0}
+ if(f.pos<0){f.round--;f.pos=f.team.length-1}
+}
+function picker7(){
+ return '<select aria-label="Encuentro" id="enc7">'+[0,...Object.keys(foes7)].map(i=>'<option value="'+i+'" '+(+i===state.active?'selected':'')+'>'+(+i?i+' · '+foes7[i][0]:'Libre')+'</option>').join('')+'<option value="171">17 · Drogath (28 PG)</option><option value="201">20 · Un esqueleto</option><option value="221">22 · Thalir (42 PG)</option></select> <button data-war="new">Preparar encuentro</button>'
+}
+function battle7(){
+ const f=state.battle;
+ if(!f)return '<h3>Preparar combate</h3>'+picker7()+'<p>Graakh y Aerendyl empiezan con los PG máximos de nivel 3. Ajusta PG, CA, EC e iniciativa antes de comenzar. Los valores desconocidos parten de cero.</p>';
+ const u=f.team[f.pos],s=getScene(f.id);
+ const num=(key,label,min=0)=>'<label>'+label+'<input type="number" min="'+min+'" max="9999" data-stat="'+key+'" value="'+u[key]+'"></label>';
+ return '<div class="war7">'+(f.id===22&&(f.round>=3||f.team.some(p=>p.name==='Thalir'&&p.hp<=25))?'<p>Revisa la caída del pilar y los despertares si aún no han ocurrido.</p>':'')+'<h3>Ronda '+f.round+' · '+esc(u.name)+'</h3><div class="tools"><button data-war="prev">← Atrás</button><button data-war="next">Turno siguiente →</button><button data-f="shut">Volver a leer</button></div>'+
+ f.team.map((p,i)=>'<button class="unit7" data-war="select" data-i="'+i+'" aria-pressed="'+(i===f.pos)+'">'+p.init+' · '+esc(p.name)+' · '+p.hp+'/'+p.max+' PG'+(p.temp?' +'+p.temp:'')+' '+esc(p.hp?p.status:'A 0 PG')+'<meter min="0" max="'+p.max+'" value="'+p.hp+'"></meter></button>').join('')+
+ '<div class="tools"><input type="number" aria-label="Cantidad" id="amount7" min="1" value="1"><button data-war="damage">Daño</button><button data-war="heal">Curar</button></div>'+
+ '<div class="grid7">'+num('hp','PG')+num('max','Máximo',1)+num('temp','Temporal')+num('ca','CA')+num('ec','EC')+num('mod','Mod. ini.',-99)+num('init','Iniciativa',-99)+'</div>'+
+ '<label>Estados<input data-stat="status" value="'+esc(u.status)+'" placeholder="Apresado, tumbado…"></label><label>Habilidad o recurso<input data-stat="ability" value="'+esc(u.ability)+'"></label><label><input type="checkbox" data-stat="used" '+(u.used?'checked':'')+'> Gastado</label>'+
+ '<div class="tools"><button data-war="roll">Tirar iniciativa de todos</button><button data-war="sort">Ordenar iniciativa</button></div>'+
+ '<h3>Dados</h3><div class="grid7"><label>Número<input type="number" id="qty7" value="1" min="1" max="30"></label><label>Modificador<input type="number" id="plus7" value="0"></label></div><div class="tools">'+[4,6,8,10,12,20,100].map(n=>'<button data-war="dice" data-i="'+n+'">d'+n+'</button>').join('')+'</div><div id="rolls7">'+f.rolls.map(esc).join('<br>')+'</div>'+
+ (s?'<h3>Reglas · Escena '+s.id+'</h3>'+s.blocks.filter(b=>b.type==='rules'||['THALIR','DOS ARAÑAS','DUELO','SI LA ATACAN','SI ATACAN','ESQUELETOS','CAÍDA DEL PILAR'].includes(b.label)).map(b=>'<details><summary>'+esc(b.label)+'</summary><p>'+esc(b.body)+'</p></details>').join(''):'')+
+ '<h3>Participantes</h3><form id="add7"><input name="who" required placeholder="Nombre" maxlength="60"><input name="life" type="number" required min="1" max="9999" placeholder="PG"><button>Añadir</button></form><button data-war="remove">Retirar a '+esc(u.name)+'</button><p>'+picker7()+'</p><button data-war="finish">Finalizar combate</button></div>'
+}
+function render7(top=false){
+ const el=$('#fDrawer'),y=el.scrollTop;scheduleSave();book.tools('battle');el.scrollTop=top?0:y
+}
+function war7(a,i){
+ const f=state.battle,u=f?.team[f.pos];
+ if(a==='new'){if(f&&!confirm('¿Sustituir el combate guardado?'))return;state.battle=fresh7(+$('#enc7').value)}
+ else if(a==='finish'){if(confirm('¿Borrar el combate y regresar a la lectura?')){state.battle=null;scheduleSave();book.shut()}return}
+ else if(a==='select')f.pos=i;
+ else if(a==='remove'){if(f.team.length===1||!confirm('¿Retirar a '+u.name+'?'))return;f.team.splice(f.pos,1);f.pos%=f.team.length}
+ else if(a==='next'||a==='prev')move7(f,a==='next'?1:-1);
+ else if(a==='roll'||a==='sort'){
+ if(a==='roll')f.team.forEach(p=>p.init=die7(20)+p.mod);
+ f.team.sort((p,q)=>q.init-p.init);f.pos=0
+ }else if(a==='dice'){
+ const n=Math.min(30,Math.max(1,Math.floor(+$('#qty7').value||1))),m=Math.trunc(+$('#plus7').value||0),r=Array.from({length:n},()=>die7(i));
+ f.rolls.unshift(n+'d'+i+(m>=0?' +':' ')+m+' = '+(r.reduce((x,y)=>x+y,0)+m)+' · '+r.join(', '));f.rolls.length=Math.min(5,f.rolls.length);$('#rolls7').innerHTML=f.rolls.map(esc).join('<br>');scheduleSave();return
+ }else hit7(u,(a==='damage'?1:-1)*Math.max(0,Math.floor(+$('#amount7').value)));
+ render7(['new','roll','sort','remove'].includes(a))
+}
+let screen8=null,stage8=null,local8=null,draft8='',live8=null;
+function ready8(){try{return !!(screen8&&!screen8.closed&&stage8&&screen8.document.body.contains(stage8))}catch{return false}}
+function panel8(){
+ return '<div class="show8"><h3>Pantalla de jugadores</h3><p>Usa una pantalla extendida. Si duplicas el escritorio también se verá tu guion. Mueve la ventana negra a la otra pantalla y haz doble clic en ella para ampliarla.</p><div class="tools"><button data-show="open">'+(ready8()?'Enfocar ventana':'Abrir ventana')+'</button><button data-show="black">Poner en negro</button><button data-show="close">Cerrar proyección</button></div><p role="status" id="status8">'+(ready8()?'Ventana abierta':'Sin ventana')+'</p>'+
+ '<h3>Imágenes de la campaña</h3><div class="gallery8">'+campaign.images.map((im,i)=>'<button data-show="image" data-i="'+i+'">'+imgTag(im)+esc(im.title)+'</button>').join('')+'</div>'+
+ '<h3>Mapa, documento o cinemática</h3><input id="file8" aria-label="Archivo para proyectar" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf"><p>Solo para esta sesión. El PDF se muestra completo.</p><h3>Texto o acertijo</h3><textarea id="draft8" placeholder="Escribe solo lo que puedan leer…">'+esc(draft8)+'</textarea><button data-show="text">Preparar texto</button><h3>Vista previa</h3><div id="preview8"></div><button data-show="send">Proyectar vista previa</button> <button data-show="play">Pausa / seguir vídeo</button></div>'
+}
+function media8(doc,o,preview){
+ const node=doc.createElement(o.type);
+ node.style.cssText='display:block;width:100%;height:100%;object-fit:contain;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;border:none';
+ if(o.type==='div'){node.style.cssText+=';color:#f4deb2;text-align:center;padding:6%;font: '+(preview?'18px':'clamp(24px,4vw,70px)')+' Georgia';node.textContent=o.text}
+ else{node.src=o.src;if(o.type==='video'){node.controls=true;node.playsInline=true;node.preload='metadata'}}
+ return node
+}
+function preview8(){const p=$('#preview8');if(p&&local8)p.replaceChildren(media8(document,local8,true))}
+function prepare8(o){
+ if(local8?.file&&local8!==live8)URL.revokeObjectURL(local8.src);
+ local8=o;preview8();$('#status8').textContent='Preparado. Pulsa Proyectar para mostrarlo.'
+}
+function clear8(){
+ if(ready8())stage8.replaceChildren();
+ if(live8?.file&&live8!==local8)URL.revokeObjectURL(live8.src);
+ live8=null
+}
+function show8(a,i){
+ const msg=$('#status8');
+ if(a==='image')return prepare8({type:'img',src:campaign.images[i].data});
+ if(a==='text'){draft8=$('#draft8').value;if(draft8.trim())prepare8({type:'div',text:draft8});return}
+ if(a==='open'){
+ if(ready8()){screen8.focus();return}
+ screen8=window.open('','_blank','popup,width=1000,height=700');
+ if(!screen8){msg.textContent='Permite ventanas emergentes para abrir la proyección.';return}
+ screen8.opener=null;const doc=screen8.document;doc.title='Turám';doc.body.style.cssText='margin:0;background:#000;overflow:hidden';stage8=doc.createElement('main');stage8.style.cssText='height:100vh;width:100vw;background:#000';doc.body.append(stage8);
+ stage8.ondblclick=()=>{if(doc.fullscreenElement)doc.exitFullscreen();else stage8.requestFullscreen?.()};
+ msg.textContent='Ventana abierta en negro.';return
+ }
+ if(!ready8()){msg.textContent='Abre la ventana de jugadores primero.';return}
+ if(a==='play'){const v=stage8.querySelector('video');if(v){if(v.paused)v.play().catch(()=>msg.textContent='Pulsa reproducir en la otra ventana.');else v.pause()}return}
+ if(a==='send'){
+ if(!local8){msg.textContent='Selecciona una imagen, un archivo o un texto.';return}
+ $('#preview8 video')?.pause();clear8();live8=local8;const node=media8(screen8.document,live8,false);stage8.append(node);msg.textContent='Proyectando.';
+ if(live8.type==='video')node.play().catch(()=>msg.textContent='Pulsa reproducir en la otra ventana.');return
+ }
+ clear8();if(a==='close')screen8.close();msg.textContent=a==='close'?'Ventana cerrada.':'Pantalla en negro.'
+}
+window.addEventListener('pagehide',()=>{if(ready8()){clear8();screen8.close()}})
+const toolNames={battle:'Combate',screen:'Proyectar',sound:'Audio',map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
 function toolbox(tab,r){
  const v=kit(),j=journal(),f=j.flags,id=r.id,s=getScene(id),ref=id+':'+r.key,pin=v.pins[ref];
  const nav='<div class="tools">'+Object.entries(toolNames).map(([k,t])=>'<button data-tool="'+k+'" aria-pressed="'+(k===tab)+'">'+t+'</button>').join('')+'</div>';
  let body='';
- if(tab==='sound')body=desk6();else if(tab==='map'){
+ if(tab==='battle')body=battle7();else if(tab==='screen')body=panel8();else if(tab==='sound')body=desk6();else if(tab==='map'){
  body='<div class="wild"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="trees5" width="36" height="44" patternUnits="userSpaceOnUse"><path d="M18 5L8 22H13L5 33H31L23 22H28Z M18 32V39" fill="#192d27" stroke="#698163" opacity=".45"/></pattern></defs><rect width="400" height="400" fill="url(#trees5)"/><path fill="#26505a" stroke="#719a98" d="M210 0Q180 80 203 123Q262 177 204 202Q150 213 163 156L190 121Q171 82 210 0"/><path d="M292 292L320 188L312 76L192 116L88 148L76 56M88 148L84 288L292 292L184 360M184 360L180 228L88 148" fill="none" stroke="#c3a475" stroke-width="2" stroke-dasharray="4 6"/></svg>'+zones.map(([i,name,x,y])=>'<button style="left:'+x+'%;top:'+y+'%" data-place="'+i+'" aria-pressed="'+(zone(id)[0]===i)+'">'+name+'</button>').join('')+'</div><p>Esquema de Delmos sin escala. En dorado, la zona de lectura. Elige un lugar para ver sus escenas.</p><div id="places">'+places(zone(id)[0])+'</div>'
  }else if(tab==='time'){
  body='<h3>Delmos · '+hours(v.time.reduce((a,t)=>a+t.h,0))+' &nbsp; Exterior · '+hours(v.time.reduce((a,t)=>a+t.h*t.x,0))+'</h3><p>Desde el primer registro · ×'+(f.heart==='Destruido'?1:40)+' fuera. Avanza el tiempo de juego con cada acción.</p><div class="tools">'+periods.map(([name,h],i)=>'<button data-time="'+i+'">'+name+' · +'+h+' h</button>').join('')+'</div><form id="travel"><input name="what" placeholder="Viaje o actividad" maxlength="100" required><input aria-label="Horas" name="hours" placeholder="Horas" type="number" min="1" max="9999" required><button>Sumar</button></form>'+field('heart')+(v.time.length?'<button data-undo5>Deshacer último avance</button>':'')+v.time.slice().reverse().map(t=>'<p>Esc. '+t.id+' · '+esc(t.name)+' · '+hours(t.h)+' → '+hours(t.h*t.x)+'</p>').join('')
@@ -604,7 +710,7 @@ function openBook(id,begin=false){
  if(!rows.length){exitBook();return}
  book.innerHTML='<div id="roll" tabindex="-1"><article>'+html+'<div id="fEnd">✦ Fin de la parte ✦<br><button data-section="road">Elegir ruta según la partida</button><br>'+campaign.chapters.filter(c=>c.id!==scene.chapter.id&&c.scenes.length).map(c=>'<button data-trip="'+c.scenes[0].id+'">'+esc(c.title)+'</button>').join('')+'<button data-f="exit">Volver a la partida</button></div></article></div>'+
  '<div id="fTop"><button data-f="exit">‹ Salir</button><select id="fIndex" aria-label="Ir a escena">'+allScenes().map(s=>'<option value="'+s.id+'">'+s.id+' · '+esc(s.title)+'</option>').join('')+'</select><button data-section="scene">Decisiones</button><button data-f="hide">Ocultar</button></div>'+
- '<div id="fBottom"><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tool="sound">♫ Audio</button><button data-tool="map">Herramientas</button><button data-tab="notes">Notas</button><button data-tab="people">Personajes</button><button data-tab="guide">Guía</button><button data-tab="images">Imágenes</button><button data-f="start" aria-label="Inicio de la escena">Inicio</button><button data-f="prefs">Aa</button></div>'+
+ '<div id="fBottom"><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tool="battle">Combate</button><button data-tool="screen">Proyectar</button><button data-tool="sound">♫ Audio</button><button data-tool="map">Herramientas</button><button data-tab="notes">Notas</button><button data-tab="people">Personajes</button><button data-tab="guide">Guía</button><button data-tab="images">Imágenes</button><button data-f="start" aria-label="Inicio de la escena">Inicio</button><button data-f="prefs">Aa</button></div>'+
  '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para mostrar u ocultar los controles. También puedes deslizar para leer. Inicio vuelve al primer párrafo de la escena.</p><button data-f="hide">Leer sin controles</button></div><progress aria-label="Avance en la parte"></progress>';
  const roll=$('#roll'),lines=[...roll.querySelectorAll('.verse')],panel=$('#fPrefs'),index=$('#fIndex');
  let pos=-1,timer,auto=false,bar=true;
@@ -660,6 +766,7 @@ function openBook(id,begin=false){
  }
  book.oninput=e=>{
  const n=e.target;
+ if(n.id==='draft8')draft8=n.value;
  if(n.dataset?.vol!==undefined){const i=+n.dataset.vol;if(i===5)mix6.fade=+n.value;else mix6.vol[i]=+n.value;n.nextElementSibling.textContent=n.value+(i===5?' s':'%');balance6();putDB('mix6',mix6).catch(()=>message6('Ajustes temporales'));return}
  if(n.id==='find5')$('#results5').innerHTML=hits(n.value);
  if(n.id==='annotation'){pinChange({note:n.value});$('#pinResults').innerHTML=hits('',true)}
@@ -683,6 +790,17 @@ let section='scene';
  book.decisions=decisions;
  book.onchange=e=>{
  const n=e.target;
+ if(n.id==='file8'){
+ const file=n.files[0];if(!file)return;
+ const type=/^image\/(jpeg|png|webp|gif)$/.test(file.type)?'img':/^video\/(mp4|webm|quicktime)$/.test(file.type)?'video':file.type==='application/pdf'?'iframe':'';
+ if(type)prepare8({type,file,src:URL.createObjectURL(file)});else $('#status8').textContent='Formato no compatible.';return
+ }
+ if(n.dataset.stat){
+ const f=state.battle,u=f.team[f.pos],key=n.dataset.stat;
+ u[key]=n.type==='checkbox'?n.checked:n.type==='number'?Math.max(+n.min,Math.min(9999,Math.trunc(+n.value))):n.value;
+ u.hp=Math.min(u.hp,u.max);if(n.type==='number'){n.value=u[key];drawer.querySelector('[data-stat=hp]').value=u.hp}
+ const tmp=document.createElement('div');tmp.innerHTML=battle7();drawer.querySelector('.unit7[aria-pressed=true]').replaceWith(tmp.querySelector('.unit7[aria-pressed=true]'));scheduleSave();return
+ }
  if(n.id==="import6")return change6(n);if(n.dataset.held!==undefined){kit().items[+n.dataset.held].held=n.selectedIndex===0;scheduleSave();return}
  if(n.dataset.flag!==undefined){
  if(n.closest?.('.kit')){choose(n.dataset.flag,n.value);openBook(state.active);book.tools(tool);return}
@@ -696,6 +814,7 @@ let section='scene';
  }
  };
  book.onsubmit=e=>{
+ if(e.target.id==='add7'){e.preventDefault();const x=e.target.elements;if(x.who.value.trim()){state.battle.team.push(unit7(x.who.value.trim(),+x.life.value));render7(true)}return}
  if(['item5','goal5','travel'].includes(e.target.id)){
  e.preventDefault();const el=e.target.elements,name=el.what.value.trim();if(!name)return;
  if(e.target.id==='travel')passTime(name,+el.hours.value);
@@ -736,11 +855,13 @@ let section='scene';
  content.push(imgs.map(im=>'<details><summary>'+esc(im.title)+'</summary>'+imgTag(im)+'</details>').join('')||'No hay imágenes.')
  }
  drawer.innerHTML='<div class="dhead"><strong>'+esc(title)+'</strong><button data-f="shut">Cerrar</button></div><div class="dcontent">'+content.join('')+'</div>';
- if(tab==="kit"&&tool==="sound")refresh6();drawer.scrollTop=0;drawer.querySelector('button').focus({preventScroll:true})
+ if(tab==="kit"&&tool==="screen")preview8();if(tab==="kit"&&tool==="sound")refresh6();drawer.scrollTop=0;drawer.querySelector('button').focus({preventScroll:true})
  }
  book.onclick=e=>{
  const btn=e.target.closest('button');
   const d=btn?.dataset||{};
+ if(d.war)return war7(d.war,+d.i);
+ if(d.show)return show8(d.show,+d.i);
  if(audioAction6(d))return; if(d.tool)return book.tools(d.tool);
  if(d.place){$('#places').innerHTML=places(+d.place);$('#places').scrollIntoView({block:'nearest'});return}
  if(d.read){
@@ -794,7 +915,7 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  if(!prefs.hint){panel.hidden=false;prefs.hint=true}
  screenLight();if(voices6.length)refresh6()
 }
-function exitBook(){voices6.forEach(v=>end6(v));
+function exitBook(){clear8();voices6.forEach(v=>end6(v));
  if(!book)return;
  const k=book.blockIndex?.()||0;book.remove();book=null;state.folio.open=false;
  document.documentElement.classList.remove('immersed');for(const el of document.querySelectorAll('header,.layout'))el.inert=false;
