@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.1.1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -278,7 +278,7 @@ header #backupTop{font-size:12px;padding:6px}
 .scene-block.more12,#folio #roll .verse.more12{margin-top:0;border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:8px}
 .scene-block.more12 .block-label,#folio #roll .verse.more12>small,#folio #roll .verse.more12>.actor{display:none}
 .edit11 .scene-block.more12 .block-label{display:flex}
-#folio #roll .verse.more12.current,#folio #roll .verse.current:has(+.more12){outline:0;box-shadow:inset 5px 0 var(--edge);background:color-mix(in srgb,var(--face),var(--edge) 11%)}
+#folio #roll .verse.more12.lit31,#folio #roll .verse.lit31:has(+.more12){outline:0;box-shadow:inset 5px 0 var(--edge);background:color-mix(in srgb,var(--face),var(--edge) 11%)}
 #folio #fDrawer:has(.kit){width:min(505px,100%)}
 .kit .box12,.kit .change12{border:1px solid #879ac74a;background:var(--bar);padding:16px;border-radius:16px;margin:12px 0;overflow-wrap:anywhere}
 .kit h4,.round12{font:650 12px/1.5 system-ui;color:var(--accent);letter-spacing:.075em;text-transform:uppercase;margin:16px 0 8px}
@@ -398,7 +398,7 @@ header #backupTop{font-size:12px;padding:6px}
 #folio #mini23{width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #folio #mini23:empty{display:none}
 #folio #mini23 button{margin:0 4px;padding:5px 8px;font-size:13px}
-#folio .auto23 .verse:not(.current){opacity:.63}
+#folio .auto23 .verse:not(.lit31){opacity:.63}
 #folio .auto23 .verse.current{outline:2px solid var(--accent)}
 #folio .verse{-webkit-touch-callout:none;touch-action:pan-y}
 #folio .unit7 .portrait23{display:grid;place-items:center;position:relative}
@@ -433,7 +433,7 @@ html.immersed,html.immersed body{overscroll-behavior:none}
 #folio.compact13 #page14 #roll{padding-top:calc(18px + env(safe-area-inset-top))}
 #roll article>h2:first-child{margin-top:12px}
 #folio #fBottom [data-tab=notes]{display:none}
-#folio.atril30 #roll .verse:not(.current){opacity:.64}
+#folio.atril30 #roll .verse:not(.lit31){opacity:.64}
 #folio.atril30 #roll article{max-width:56ch}
 #folio.protect30 #roll .verse:is(.private,[data-kind=secret]):not(.seen30)>*{visibility:hidden}
 #folio.protect30 #roll .verse:is(.private,[data-kind=secret]):not(.seen30){color:transparent!important;user-select:none;overflow:hidden}
@@ -466,7 +466,7 @@ html.immersed,html.immersed body{overscroll-behavior:none}
 @media(max-width:540px){#folio #mini23 span{display:none}#folio #mini23 button{padding-inline:6px}}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.1</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.1.1</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -1243,8 +1243,17 @@ function openBook(id,begin=false){
  }
  sync13();
  book.expand13=()=>{if(!panel.hidden){prefs13(false);return true}if(!bar){controls(true);return true}return false};
+ const groups31=[];
+ for(const line of lines){
+ const group=line.matches('.more12')&&groups31.length?groups31.at(-1):[];
+ group.push(line);groups31.push(group)
+ }
  function mark(n){
  if(n===pos)return;
+ if(groups31[pos]!==groups31[n]){
+ groups31[pos]?.forEach(el=>el.classList.remove('lit31'));
+ groups31[n].forEach(el=>el.classList.add('lit31'))
+ }
  lines[pos]?.classList.remove('current');pos=n;lines[n].classList.add('current');
  let r=rows[pos];if(book.last30!==r.id||pos===0&&book.last31!==roll){book.last30=r.id;book.last31=roll;const reminders=Object.entries(x23().mem30||{}).filter(([k])=>k.startsWith(r.id+" · "));if(reminders.length)msg23(x23().guard30?'Hay recordatorios privados · Mesa → Memoria':'Memoria · '+reminders.map(e=>e[1]).join(' · '))}prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
  const xp=x23();if(!xp.start){xp.start=new Date().toLocaleString('es');backup23('Inicio automático')}
@@ -1619,7 +1628,7 @@ async function safety23(){
  const list=await readDB(path10('snap23')).catch(()=>[])||[];
  const miss=Object.values(x23().cues||{}).concat(...Object.values(x23().music30||{}).map(m=>m.ids)).concat(Object.values(x23().voices||{}),...(x23().sets||[]).map(a=>a.ids),x23().fav||[]).filter(id=>id&&!track23(id));
  let offline=false,images=0;
- try{const c=await caches.open('turam-dm-v310-mesa');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
+ try{const c=await caches.open('turam-dm-v311-atril');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
  for(const im of campaign.images)if(im.data.startsWith('data:image/')||await c.match(im.data))images++}catch{}
  pop23('Antes de dirigir','<p>'+esc(getScene(state.active).title)+' · '+esc(book.row23().innerText.slice(0,70))+'</p><p>Audio disponible · '+tracks23().length+' pistas<br>'+esc(state.battle?.team.map(p=>p.name+' '+p.hp+'/'+p.max+' PG').join(' · ')||(x23().lastParty30?'Último combate · '+x23().lastParty30:'Sin combate activo'))+'</p>'+btn23('summary','Diario y sesiones anteriores')+'<p>Última copia · '+esc(list[0]?.label||'Aún sin copia')+'</p><p>Guardado local · '+(storageOK?'activo':'no disponible')+'<br>Guion sin conexión · '+(offline?'preparado':'sin confirmar')+'<br>Imágenes disponibles · '+images+'/'+campaign.images.length+'<br>Audios vinculados sin archivo · '+new Set(miss).size+'</p>'+btn23('lock',x23().locked?'Desbloquear edición':'Bloquear edición del guion')+btn23('backup','Guardar punto de control')+btn23('export','Exportar copia')+'<h3>Restaurar acto y progreso</h3>'+list.map((a,i)=>btn23('restore',a.label,i)).join('')+'<p>Se conservan cuatro puntos en este dispositivo. Los archivos de audio se guardan aparte.</p>')
 }
@@ -1737,6 +1746,7 @@ function summary23(){
 }
 let duck30=false;
 function appearance30(){
+ x23().atril??=true;
  book.classList.toggle('atril30',!!x23().atril);book.classList.toggle('protect30',!!x23().guard30)
 }
 function context30(b,id,p,j,priv){
