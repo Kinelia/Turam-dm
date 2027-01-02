@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.0</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v3.1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -451,9 +451,22 @@ html.immersed,html.immersed body{overscroll-behavior:none}
 @media(max-width:900px){#folio #peek30,#folio #fBottom #fCount{display:none}}
 @media(max-width:600px){#folio #fTop [data-section]{display:none}#folio #fBottom button{padding-inline:6px}}
 @media(prefers-reduced-motion:no-preference){#folio #roll .verse{transition:opacity .2s,box-shadow .2s}}
+</style><style>
+#folio #mini23:not(:empty){display:flex;align-items:center;gap:4px;padding:4px 6px}
+#folio #mini23 span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#folio #mini23 button{flex:none;margin:0}
+#folio #mini23:not(:empty) ~ #msg23{bottom:calc(145px + env(safe-area-inset-bottom))}
+#folio #msg23{overflow-wrap:anywhere;max-height:24%;overflow:hidden}
+#folio #fDrawer input:not([type=range]),#folio #fDrawer textarea,#pop23 input,#pop23 textarea{font-size:16px}
+#folio #fDrawer .desk24 .grid11:first-of-type button:last-child:nth-child(odd){grid-column:span 2}
+#folio #fDrawer .desk24 [data-do23=back30]{color:var(--accent)}
+#folio #roll .verse{scroll-margin-block:12px}
+#folio #fDrawer .kit textarea:focus{outline:2px solid var(--accent)}
+#folio #fDrawer .kit .player12:empty{display:none}
+@media(max-width:540px){#folio #mini23 span{display:none}#folio #mini23 button{padding-inline:6px}}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.0</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v3.1</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -917,7 +930,8 @@ function tracks6(c){return [...naturalSounds,...library6].filter(t=>t.c===c&&(!t
 function slider6(i,name){return '<label class="volume6">'+name+'<input type="range" min="0" max="'+(i===5?6:100)+'" data-vol="'+i+'" value="'+(i===5?mix6.fade:mix6.vol[i])+'"><output>'+(i===5?mix6.fade+' s':mix6.vol[i]+'%')+'</output></label>'}
 function message6(s){const el=$('#msg6');if(el)el.textContent=s;else toast(s)}
 function refresh6(){
- const mini=$('#mini23');if(mini)mini.innerHTML=(voices6.some(v=>!v.out)?btn23('duck30',duck30?'Subir':'Narrar')+btn23('cut','Silencio')+esc(voices6.filter(v=>!v.out).map(v=>v.t.name).join(' · ').slice(0,21)):'')+(book?.running23?btn23('stop','Ⅱ Pausa'):'');
+ const mini=$('#mini23');if(mini)mini.innerHTML=(voices6.some(v=>!v.out)?btn23('duck30',duck30?'Subir':'Narrar')+btn23('cut','Silencio')+'<span>'+esc(voices6.filter(v=>!v.out).map(v=>v.t.name).join(' · ').slice(0,30))+'</span>':'')+(book?.running23?btn23('stop','Ⅱ Pausa'):'');
+ const button31=$('#fDrawer [data-do23=duck30]');if(button31)button31.textContent=duck30?'Restaurar volumen':'Bajar para narrar';
  const b=$('#fBottom [data-tool="sound"]');if(b)b.textContent=voices6.length?'♫ Sonando':'♫ Audio';
  channels.forEach((_,c)=>{
  const el=$('#live6'+c);if(!el)return;
@@ -991,7 +1005,7 @@ function change6(n){
 function audioAction6(d){
  const c=+(d.stop6??d.pause6);
  if(d.track){const v=voices6.find(v=>v.t.id===d.track&&!v.out);if(v)stop6(v,0);else play6([...naturalSounds,...library6].find(t=>t.id===d.track))}
- else if(d.audio)voices6.forEach(v=>stop6(v,d.audio==='cut'?0:mix6.fade));
+ else if(d.audio){duck30=false;voices6.forEach(v=>stop6(v,d.audio==='cut'?0:mix6.fade));refresh6()}
  else if(d.remove6){if(confirm('¿Eliminar este audio del dispositivo?'))files6(library6.filter(t=>t.id!==d.remove6))}
  else if(d.stop6!==undefined)voices6.filter(v=>v.t.c===c).forEach(v=>stop6(v,0));
  else if(d.pause6!==undefined){const m=voices6.find(v=>v.t.c===c&&!v.out)?.media;if(m){if(m.paused)m.play().catch(()=>message6('No se pudo reanudar.'));else m.pause();balance6();refresh6()}}
@@ -1043,13 +1057,13 @@ function render7(top=false){
 function war7(a,i){
  const f=state.battle,u=f?.team[target12??f.pos]||f?.team[f.pos];
  const before=f?.team.map(p=>p.hp/p.max);
- if(f&&['damage','heal','prev','next','roll','sort','remove'].includes(a))before23();
+ if(f&&['damage','heal','prev','next','roll','sort'].includes(a))before23();
  if(a!=='select')target12=null;
  if(a==='new'){if(f&&!confirm('¿Sustituir el combate guardado?'))return;undo12=null;undo23=[];state.battle=fresh7(+$('#enc7').value);start30();log23('Inicio de combate · '+state.battle.team.map(u=>u.name).join(', '))}
  else if(a==='finish'){if(confirm('¿Finalizar el combate y regresar a la lectura?')){log23('Fin de combate · '+f.round+' rondas · A 0 PG: '+(f.team.filter(u=>!u.hp).map(u=>u.name).join(', ')||'nadie'));const report=f.round+' rondas · '+f.team.map(p=>p.name+' '+p.hp+'/'+p.max).join(' · ');
  log23(report);x23().lastParty30=f.team.filter(p=>['Graakh','Aerendyl'].includes(p.name)).map(p=>p.name+' '+p.hp+'/'+p.max+' PG').join(' · ');state.battle=null;undo23=[];scheduleSave();book.shut();if(f.pos30)book.return30(f.pos30);if(f.audio30)restore30(f.audio30);pop23('Fin del combate','<p>'+esc(report)+'</p>')}return}
  else if(a==='select')target12=i;
- else if(a==='remove'){if(f.team.length===1||!confirm('¿Retirar a '+u.name+'?'))return;const old=f.team[f.pos];f.team.splice(f.team.indexOf(u),1);f.pos=old===u?f.pos%f.team.length:f.team.indexOf(old);undo12=null}
+ else if(a==='remove'){if(f.team.length===1||!confirm('¿Retirar a '+u.name+'?'))return;before23();const old=f.team[f.pos];f.team.splice(f.team.indexOf(u),1);f.pos=old===u?f.pos%f.team.length:f.team.indexOf(old);undo12=null}
  else if(a==='next'||a==='prev')move7(f,a==='next'?1:-1);
  else if(a==='roll'||a==='sort'){
  if(a==='roll')f.team.forEach(p=>p.init=die7(20)+p.mod);
@@ -1232,17 +1246,20 @@ function openBook(id,begin=false){
  function mark(n){
  if(n===pos)return;
  lines[pos]?.classList.remove('current');pos=n;lines[n].classList.add('current');
- let r=rows[pos];if(book.last30!==r.id){book.last30=r.id;const reminders=Object.entries(x23().mem30||{}).filter(([k])=>k.startsWith(r.id+" · "));if(reminders.length)msg23("Memoria · "+reminders.map(e=>e[1]).join(" · "))}prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
+ let r=rows[pos];if(book.last30!==r.id||pos===0&&book.last31!==roll){book.last30=r.id;book.last31=roll;const reminders=Object.entries(x23().mem30||{}).filter(([k])=>k.startsWith(r.id+" · "));if(reminders.length)msg23(x23().guard30?'Hay recordatorios privados · Mesa → Memoria':'Memoria · '+reminders.map(e=>e[1]).join(' · '))}prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
  const xp=x23();if(!xp.start){xp.start=new Date().toLocaleString('es');backup23('Inicio automático')}
  (xp.visits??=[]);if(!xp.visits.includes(r.id))xp.visits.push(r.id);
  index.value=r.id;
- const next=lines[n+1];$('#peek30').textContent=!x23().atril?'':!next?'Fin de parte':('Luego · '+(next.classList.contains('private')?'Privado':next.querySelector('[data-do23=fight]')?'Combate':({director:'Dirección',secret:'Secreto',dialogue:'Diálogo',rules:'Reglas',narration:'Lectura'}[next.dataset.kind]||'Decisión')));
- if(x23().guard30)book.querySelectorAll('.seen30:not(.current)').forEach(e=>e.classList.remove('seen30'));$('#fCount').textContent=(n+1)+' / '+rows.length;
+ preview31(n);
+ function preview31(n){const next=lines[n+1];$('#peek30').textContent=!x23().atril?'':!next?'Fin de parte':('Luego · '+(next.classList.contains('private')?'Privado':next.querySelector('[data-do23=fight]')?'Combate':({director:'Dirección',secret:'Secreto',dialogue:'Diálogo',rules:'Reglas',narration:'Lectura'}[next.dataset.kind]||'Decisión')));
+ }book.preview31=()=>preview31(pos);if(x23().guard30)book.querySelectorAll('.seen30:not(.current)').forEach(e=>e.classList.remove('seen30'));$('#fCount').textContent=(n+1)+' / '+rows.length;
  book.querySelector('progress').value=(n+1)/rows.length;follow14();
  scheduleSave()
  }
  function manual(){
  if(!book||!roll.isConnected||auto||page14.inert)return;
+ if(roll.scrollTop<=1){mark(0);return}
+ if(roll.scrollHeight-roll.clientHeight-roll.scrollTop<2){mark(lines.length-1);return}
  const mid=Math.max(138,roll.clientHeight*.31);
  let best=Infinity,n=pos;
  let lo=0,hi=lines.length-1;
@@ -1262,7 +1279,10 @@ function openBook(id,begin=false){
  roll.onpointerdown=roll.onwheel=()=>{auto=false;clearTimeout(timer)};
  function step(dir){
  const rect=lines[pos].getBoundingClientRect(),h=roll.clientHeight;
- if(rect.height>h-180&&(dir>0?rect.bottom>h-83:rect.top<60)){roll.scrollBy({top:dir*h*.55,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}
+ const top31=bar?$('#fTop').offsetHeight+9:16;
+ const extra=dir>0?rect.bottom-h+10:top31-rect.top;
+ if(rect.height>h-top31-12&&extra>2&&(dir>0?roll.scrollTop+h<roll.scrollHeight-1:roll.scrollTop>1)){
+ clearTimeout(timer);auto=true;roll.scrollBy({top:dir*Math.min(extra,h*.62),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});timer=setTimeout(()=>auto=false,550);return}
  if(pos+dir>=rows.length){controls(true);auto=true;$('#fEnd').scrollIntoView({block:'center'});return}
  center(Math.max(0,pos+dir),true)
  }
@@ -1286,7 +1306,7 @@ function openBook(id,begin=false){
  function follow14(){
  if(drawer.hidden||!book.classList.contains('split14'))return;
  const r=rows[pos];
- if((tab14==='kit'&&tool==='pins'&&anchor14!==r)||(active14!==r.id&&(['notes','people','guide','decide','images'].includes(tab14)||(tab14==='kit'&&tool==='battle'&&!state.battle))))showTab(tab14,key14,true)
+ if((tab14==='kit'&&tool==='pins'&&anchor14!==r)||(active14!==r.id&&(['notes','people','guide','decide','images'].includes(tab14)||(tab14==='kit'&&(tool==='sound'||tool==='battle'&&!state.battle)))))showTab(tab14,key14,true)
  }
  function travel14(id,restore=false){
  const keep=!drawer.hidden&&book.classList.contains('split14')&&(tab14==='kit'||tab14==='notes'||tab14==='desk'||tab14==='guide');
@@ -1295,7 +1315,7 @@ function openBook(id,begin=false){
  const at=rows.findIndex(r=>r.id===+id&&(!saved||r.key===saved));
  if(at>=0&&(drawer.hidden||keep)){
  book.origin13=null;
- if(restore){const el=lines[at].querySelector('details');if(el)el.open=true}
+ if(restore&&!(x23().guard30&&lines[at].matches('.private,[data-kind=secret]'))){const el=lines[at].querySelector('details');if(el)el.open=true}
  center(at);sync13();return
  }
  const panelTool=tool;
@@ -1374,7 +1394,7 @@ let section='scene';
  };
 
  let bookmark30;
- function shut(){refresh23();edit12=null;
+ function shut(){edit12=null;
  drawer.hidden=true;drawer.innerHTML='';tab14='';layout14();
  if(bookmark30&&bookmark30.pos===pos&&bookmark30.w===roll.clientWidth&&bookmark30.h===roll.clientHeight)roll.scrollTop=bookmark30.y;
  bookmark30=null;
@@ -1385,7 +1405,7 @@ let section='scene';
  book.shut=shut;book.desk=()=>showTab('desk');
  function showTab(tab,key,following=false){if(!following)book.pause23?.();
  tab14=tab;key14=key;active14=state.active;anchor14=rows[pos];
- if(drawer.hidden)bookmark30={pos,w:roll.clientWidth,h:roll.clientHeight,y:roll.scrollTop};
+ if(!following&&x23().guard30)book.querySelectorAll('.seen30').forEach(e=>e.classList.remove('seen30'));if(drawer.hidden)bookmark30={pos,w:roll.clientWidth,h:roll.clientHeight,y:roll.scrollTop};
  prefs13(false);drawer.hidden=false;layout14();
  const id=state.active,part=getScene(id),content=[];
  let title='Escena '+id+' · '+part.title;
@@ -1497,7 +1517,7 @@ document.addEventListener('keydown',e=>{
 },true);
 window.addEventListener('resize',()=>book?.recenter());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush24();if(book)screenLight()});
-function flush24(){book?.pause23?.();if(campaign&&storageOK&&!changing10){clearTimeout(saveTimer);persist()}}
+function flush24(){book?.pause23?.();book?.querySelectorAll('.seen30').forEach(el=>el.classList.remove('seen30'));if(campaign&&storageOK&&!changing10){clearTimeout(saveTimer);persist()}}
 window.addEventListener('pagehide',flush24);
 
 function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&!private11(b)&&['narration','dialogue'].includes(b.type)||state.filter==='secret'&&private11(b)||b.type===state.filter);return '<nav id="dock13" aria-label="Atajos de escena"><button data-view="home">Inicio</button><button data-action="exit-focus">‹ Volver</button><button class="primary" data-action="book">Leer</button><button data-action="kit">Mesa</button><button data-action="notes13">Notas</button><button data-action="audio13" aria-label="Audio">♫</button></nav><div class="reader-header"><div class="reader-top"><div class="breadcrumb">'+esc(campaign.act)+' / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg></button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Completar')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><select id="filter11" aria-label="Mostrar bloques">'+[['all','Todo'],['read','Leer al grupo'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Privados y secretos'],['rules','Reglas']].map(([k,l])=>'<option value="'+k+'" '+(state.filter===k?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="edit11">Editar</button><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(custom10()?editor10():'')+(blocks.length?script12(blocks,s):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
@@ -1560,7 +1580,7 @@ function msg23(s){
  let el=$('#msg23');if(modal23.open){let m=modal23.querySelector('.notice23');if(!m){m=document.createElement('p');m.className='notice23';modal23.querySelector('section').prepend(m)}m.textContent=s;return}if(!el)return;el.textContent=s;el.hidden=false;clearTimeout(timer23);timer23=setTimeout(()=>el.hidden=true,3200)
 }
 function log23(s){
- const x=x23();if(x.closed){x.closed=false;x.start=new Date().toLocaleString('es')}x.events=[s,...(x.events||[])].slice(0,500);scheduleSave()
+ const x=x23();if(x.closed){x.visits=[state.active];x.closed=false;x.start=new Date().toLocaleString('es')}x.events=[s,...(x.events||[])].slice(0,500);scheduleSave()
 }
 function cues23(k){
  const ref=k;k=k.replace(/:0$/,'');const a=custom10()?null:rewards23[k],f=!custom10()&&fights23[k],id=x23().cues?.[ref]??(!custom10()?sounds23[k]:'');
@@ -1570,7 +1590,7 @@ function cues23(k){
 }
 function refresh23(){
  if(!book)return;
- book.querySelectorAll('[data-ref23]').forEach(el=>{el.innerHTML=cues23(el.dataset.ref23)});
+ book.querySelectorAll('[data-ref23]').forEach(el=>{const html=cues23(el.dataset.ref23);if(el.innerHTML!==html)el.innerHTML=html});
 }
 function showCue23(k){
  const x=x23(),id=x.cues?.[k]??(!custom10()?sounds23[k.replace(/:0$/,'')]:'');
@@ -1599,7 +1619,7 @@ async function safety23(){
  const list=await readDB(path10('snap23')).catch(()=>[])||[];
  const miss=Object.values(x23().cues||{}).concat(...Object.values(x23().music30||{}).map(m=>m.ids)).concat(Object.values(x23().voices||{}),...(x23().sets||[]).map(a=>a.ids),x23().fav||[]).filter(id=>id&&!track23(id));
  let offline=false,images=0;
- try{const c=await caches.open('turam-dm-v300-atril');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
+ try{const c=await caches.open('turam-dm-v310-mesa');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
  for(const im of campaign.images)if(im.data.startsWith('data:image/')||await c.match(im.data))images++}catch{}
  pop23('Antes de dirigir','<p>'+esc(getScene(state.active).title)+' · '+esc(book.row23().innerText.slice(0,70))+'</p><p>Audio disponible · '+tracks23().length+' pistas<br>'+esc(state.battle?.team.map(p=>p.name+' '+p.hp+'/'+p.max+' PG').join(' · ')||(x23().lastParty30?'Último combate · '+x23().lastParty30:'Sin combate activo'))+'</p>'+btn23('summary','Diario y sesiones anteriores')+'<p>Última copia · '+esc(list[0]?.label||'Aún sin copia')+'</p><p>Guardado local · '+(storageOK?'activo':'no disponible')+'<br>Guion sin conexión · '+(offline?'preparado':'sin confirmar')+'<br>Imágenes disponibles · '+images+'/'+campaign.images.length+'<br>Audios vinculados sin archivo · '+new Set(miss).size+'</p>'+btn23('lock',x23().locked?'Desbloquear edición':'Bloquear edición del guion')+btn23('backup','Guardar punto de control')+btn23('export','Exportar copia')+'<h3>Restaurar acto y progreso</h3>'+list.map((a,i)=>btn23('restore',a.label,i)).join('')+'<p>Se conservan cuatro puntos en este dispositivo. Los archivos de audio se guardan aparte.</p>')
 }
@@ -1667,7 +1687,7 @@ function auto23wrap(roll,lines,rows,position,center,manual){
  book.select23=i=>center(i);
  book.onclickCapture23=e=>{
  const secret=e.target.closest('.protect30 .verse:is(.private,[data-kind=secret]):not(.seen30)');
- if(secret){cancelTap();stop();secret.classList.add('seen30');e.stopImmediatePropagation();return}
+ if(secret){cancelTap();stop();secret.classList.add('seen30');const detail=secret.querySelector('details');if(detail)detail.open=true;e.preventDefault();e.stopImmediatePropagation();return}
  if(frame&&roll.contains(e.target)){stop();e.stopImmediatePropagation();e.preventDefault();return}if(Date.now()<skip){e.stopImmediatePropagation();e.preventDefault();return}
  if(e.target.closest('button,summary,input,select,textarea')){cancelTap();return}
  const l=e.target.closest('.verse');if(!l)return;
@@ -1693,17 +1713,24 @@ function auto23wrap(roll,lines,rows,position,center,manual){
 }
 function music23(){
  const x=x23();
- return btn23('duck30',duck30?'Restaurar volumen':'Bajar para narrar')+btn23('scene30','Guardar para esta escena')+(x23().music30?.[state.active]?btn23('play30','▶ Mezcla de escena'):'')+'<details><summary>Favoritos y mezclas</summary>'+pick23('fav23',all23())+btn23('fav','★ Añadir o quitar')+'<p>'+(x.fav||[]).filter(track23).map(id=>btn23('play','★ '+track23(id).name,id)).join('')+'</p>'+btn23('mix','Guardar música y ambiente actuales')+(x.sets||[]).map((s,i)=>'<p>'+btn23('recall','▶ '+s.name,i)+btn23('forget','Quitar',i)+'</p>').join('')+'</details>'
+ return btn23('duck30',duck30?'Restaurar volumen':'Bajar para narrar')+btn23('scene30','Guardar para esta escena')+(x23().music30?.[state.active]?btn23('play30','▶ Escena '+state.active)+btn23('clearMix31','Desvincular mezcla'):'')+'<details><summary>Favoritos y mezclas</summary>'+pick23('fav23',all23())+btn23('fav','★ Añadir o quitar')+'<p>'+(x.fav||[]).filter(track23).map(id=>btn23('play','★ '+track23(id).name,id)).join('')+'</p>'+btn23('mix','Guardar música y ambiente actuales')+(x.sets||[]).map((s,i)=>'<p>'+btn23('recall','▶ '+s.name,i)+btn23('forget','Quitar',i)+'</p>').join('')+'</details>'
 }
 function person23(k){
  const x=x23(),c=cast[k],a=state.battle?.team.find(u=>u.name===c.name),v=x.voices?.[k];
  return '<p>'+esc(journal().flags[k]||'')+(a?' · '+a.hp+'/'+a.max+' PG · CA '+(a.ca||'?'):'')+'</p>'+(track23(v)?btn23('play','▶ Voz de referencia',v):'')+'<details><summary>Gestos, vínculos y secretos</summary><textarea id="persona23" placeholder="Qué sabe, qué desconoce, gestos y relaciones…">'+esc(x.people?.[k]||({ISARA:'Toma apuntes incluso al hablar. Pareja de Darian. Ha visto el relieve, nunca el interior de la tumba.',DARIAN:'Atento a los ruidos de la puerta. Se enamoró de Isara en el refugio. Quiere salir a buscar a quienes oye por las noches.',EDRIC:'Pasa el pulgar por la estrella de la campana. Conoce el desfase del tiempo. Nunca vio a Bimbo en el claro.',BIMBO:'Una ceja levantada y media sonrisa. Amigo de Graakh y Aerendyl. No desveles la historia real del apodo.',DÓRUM:'Al despertar mira primero las camas. Compañero de Edric en el rescate.'}[k]||''))+'</textarea>'+pick23('voice23',opt23(),v)+btn23('person','Guardar ficha',k)+'</details>'
 }
 function helpers23(){
- return '<h3>Dirección</h3><div class="grid11">'+[['cue','Este párrafo'],['auto','Teleprónter'],['ref','Reglas y dados'],['improv','Improvisar'],['break','Descanso'],['summary','Sesión'],['safe','Copias y control']].map(([a,b])=>btn23(a,b)).join('')+'</div>'
+ return '<h3>Dirección</h3><div class="grid11">'+[['cue','Este párrafo'],['auto','Teleprónter'],['ref','Reglas y dados'],['improv','Improvisar'],['break',x23().break31?(x23().break31>Date.now()?'Descanso en curso':'Fin del descanso'):'Descanso'],['summary','Sesión'],['safe','Copias y control']].map(([a,b])=>btn23(a,b)).join('')+'</div>'
+}
+function clock31(){
+ clearInterval(interval23);
+ const tick=()=>{const left=Math.max(0,Math.ceil(((x23().break31||0)-Date.now())/1000));const el=$('#clock23');if(el)el.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Fin del descanso';if(!left)clearInterval(interval23)};
+ if(x23().break31){interval23=setInterval(tick,500);tick()}
 }
 function pause23(){
- pop23('Descanso','<div class="pause23"><h2>'+esc(campaign.title)+'</h2><output id="clock23">Pausa libre</output><p>'+[5,10,15,30].map(n=>btn23('minutes',n+' min',n)).join('')+'</p>'+btn23('play','♫ Bosque','fx0')+btn23('close','Continuar partida')+'</div>')
+ pop23('Descanso','<div class="pause23"><h2>'+esc(campaign.title)+'</h2><output id="clock23">Pausa libre</output><p>'+[5,10,15,30].map(n=>btn23('minutes',n+' min',n)).join('')+'</p>'+btn23('play','♫ Bosque','fx0')+btn23('continue31','Continuar partida')+'</div>')
+
+ clock31()
 }
 function summary23(){
  pop23('Sesión de juego',btn23('newsession','Nueva sesión')+btn23('copy','Copiar resumen')+btn23('end','Cerrar sesión')+'<textarea id="chron23" readonly>'+esc(session23())+'</textarea>'+(x23().past||[]).map(s=>'<details><summary>'+esc(s.name)+'</summary><pre>'+esc(s.body)+'</pre></details>').join(''))
@@ -1751,15 +1778,16 @@ async function action23(a,id,b){
  switch(a){
  case 'close':return close();
   case 'options30':$('#fPrefs').hidden=true;return options30();
- case 'atril30':case 'guard30':{let prop=a==='atril30'?'atril':'guard30';x[prop]=!x[prop];book.querySelectorAll('.seen30').forEach(e=>e.classList.remove('seen30'));appearance30();if(!x.atril)$('#peek30').textContent='';else $('#peek30').textContent='Atril activo';book.recenter();scheduleSave();return options30()}
+ case 'atril30':case 'guard30':{let prop=a==='atril30'?'atril':'guard30';x[prop]=!x[prop];book.querySelectorAll('.seen30').forEach(e=>e.classList.remove('seen30'));appearance30();book.preview31();book.recenter();scheduleSave();return options30()}
  case 'night30':close();$('#fTone').value='negro';$('#fTone').dispatchEvent(new Event('input'));return;
  case 'hide30':$('#fPrefs').hidden=true;book.querySelectorAll('.seen30').forEach(e=>e.classList.remove('seen30'));pop23('Turám',btn23('close','Volver a la partida'));modal23.style.cssText='max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;border-radius:0;background:#101320;padding-top:env(safe-area-inset-top)';modal23.addEventListener('close',()=>modal23.removeAttribute('style'),{once:true});return;
  case 'memory30':return memory30();
  case 'add30':{let t=$('#fact30').value.trim();if(!t)return;let n=$('#when30').value;(x.mem30??={})[n+' · '+Date.now()]=t;log23('Recordar en escena '+n+' · '+t);return memory30()}
  case 'del30':delete x.mem30[id];scheduleSave();return memory30();
  case 'back30':return book.return30(x.pause30);
- case 'duck30':duck30=!duck30;balance6();refresh6();book.querySelectorAll('[data-do23=duck30]').forEach(e=>e.textContent=duck30?'Subir':'Narrar');return;
+ case 'duck30':duck30=!duck30;balance6();refresh6();return;
  case 'scene30':{const m=mix30();if(!m.ids.length)return msg23('Activa música o ambiente antes de guardar');(x.music30??={})[state.active]=m;$('#mix30-'+state.active).innerHTML=btn23('play30','▶ Mezcla de escena',state.active);scheduleSave();book.tools('sound');return msg23('Mezcla guardada · Escena '+state.active)}
+ case 'clearMix31':delete x.music30[state.active];$('#mix30-'+state.active).replaceChildren();book.tools('sound');msg23('Mezcla desvinculada · Se conservan las pistas');break;
  case 'play30':return restore30(x.music30?.[id||state.active]);
  case 'check30':return pop23('Prueba · CD '+id,input23('mod30','Modificador','0')+btn23('save30','Tirar d20',id));
  case 'save30':{const d=die7(20),n=d+(parseInt($('#mod30').value)||0);const result='d20 · '+d+' → '+n+(id?(n>=+id?' · Éxito':' · Fallo'):' · '+f.team[target12??f.pos].name);log23(result);return msg23(result)}
@@ -1779,9 +1807,10 @@ async function action23(a,id,b){
  if(!confirm(a==='end'?'¿Archivar el resumen y guardar un punto de control?':'¿Empezar un nuevo registro? Se conserva el progreso.'))return;
  if(!await backup23('Sesión'))return alert('No hay espacio para el punto de control');
  if(!x.closed&&(a==='end'||x.start||x.events?.length))x.past=[{name:x.start||new Date().toLocaleString('es'),body:session23()},...(x.past||[])].slice(0,12);
- x.closed=a==='end';x.start=x.closed?'Sesión cerrada':new Date().toLocaleString('es');x.visits=[state.active];x.met30=[];x.events=[];scheduleSave();return summary23()}
+ delete x.break31;x.closed=a==='end';x.start=x.closed?'Sesión cerrada':new Date().toLocaleString('es');x.visits=[state.active];x.met30=[];x.events=[];scheduleSave();return summary23()}
  case 'break':return pause23();
- case 'minutes':{clearInterval(interval23);const end=Date.now()+60000*(+id);const tick=()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));if($('#clock23'))$('#clock23').textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Fin del descanso'};tick();interval23=setInterval(tick,500);return}
+ case 'minutes':x.break31=Date.now()+60000*(+id);clock31();break;
+ case 'continue31':delete x.break31;close();book.shut();break;
  case 'improv':return improv23();
  case 'gen':return improv23(+id);
  case 'keep':{const s='Esc. '+state.active+' · '+random23;x.saved=[s,...(x.saved||[])];log23(s);random23='';return improv23()}
@@ -1821,7 +1850,7 @@ async function action23(a,id,b){
  case 'use':{
  const o=kit().items[id];if(!o?.held)return close();let m=o.name+' consumido';
  if(o.heal&&!f)m+=' · Curación: '+die7(o.heal)+' PG';else if(o.heal){let u=f.team[+$('#patient23').value];if(u.hp>=u.max)return alert('Ya tiene todos los PG');const n=die7(+o.heal);before23();Object.assign(undo23[0],{index:+id,item:{held:o.held,qty:o.qty}});const prev=u.hp;hit7(u,-n);m+=' · '+u.name+' +'+(u.hp-prev)+' → '+u.hp+' PG';record23(m)}
- if(o.qty>1)o.qty--;else o.held=false;refresh23();close();edit12=null;book.tools('bag');msg23(m);log23(m);break}
+ if(o.qty>1)o.qty--;else o.held=false;if(o.heal&&f)undo23[0].after31=JSON.stringify(o);refresh23();close();edit12=null;book.tools('bag');msg23(m);log23(m);break}
  case 'strike':{
  const u=f.team[f.pos],t=f.team[+$('#victim23').value],m=$('#attack23').value;
  let attack=m==='1'?attacks23[f.id]:null,expr=attack?'1d'+attack[2]+'+'+attack[3]:m==='2'?'2d6':$('#damage23').value;
@@ -1833,7 +1862,7 @@ async function action23(a,id,b){
  const result=u.name+' → '+t.name+' · '+(m==='2'?'Onda':roll===20?'Crítico':'Ataque '+(roll+mod))+' · '+(miss?'Fallo':Math.max(n,0)+' de daño');
  record23(result);$('#result23').innerHTML=esc(result)+(miss||n<=0?'':btn23('apply','Aplicar '+n,f.team.indexOf(t)+','+n));return}
  case 'apply':{const [i,n]=id.split(',').map(Number);before23();hit7(f.team[i],n);target12=i;record23(f.team[i].name+' −'+n);render7();return}
- case 'undo':if(!undo23.length)return msg23('Sin más cambios en esta sesión');const undo=undo23.shift();state.battle=undo.f;if(undo.item)Object.assign(kit().items[undo.index],undo.item);target12=undo12=null;refresh23();render7();return
+ case 'undo':if(!undo23.length)return msg23('Sin más cambios en esta sesión');const undo=undo23[0];if(undo.item&&undo.after31!==JSON.stringify(kit().items[undo.index]))return msg23('Este objeto cambió después de la curación. Revisa el inventario antes de deshacer.');undo23.shift();state.battle=undo.f;if(undo.item){Object.assign(kit().items[undo.index],undo.item);log23('Curación anulada · Se devuelve '+kit().items[undo.index].name)}target12=undo12=null;refresh23();render7();return
  }
  scheduleSave()
 }
