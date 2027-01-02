@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v1.4</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101320"><meta name="apple-mobile-web-app-capable" content="yes"><title>Turám · v2.3</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root{color-scheme:dark;--bg:#101320;--side:#191c18;--panel:#20231e;--line:#34382e;--text:#e9e4d7;--muted:#a19f90;--gold:#c7aa72;--gold2:#e8c98e;--reader-size:17px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}button{border:1px solid var(--line);background:#252923;border-radius:8px;padding:9px 13px}button:hover{background:#30362a}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--gold);color:#171a14;border-color:var(--gold);font-weight:700}button.primary:hover{background:#ddbd80}button.ghost{background:transparent;border-color:transparent}.subtle{font-size:12px;color:var(--muted)}.overline{font-size:11px;letter-spacing:1.75px;text-transform:uppercase;font-weight:650;color:var(--gold)}.serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:37px;line-height:1.15;margin:7px 0 10px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted)}a{color:var(--gold)}
@@ -379,9 +379,40 @@ header #backupTop{font-size:12px;padding:6px}
 #folio.split14 #fDrawer .dcontent{overflow-wrap:anywhere}
 #folio.split14 #fDrawer .dhead strong{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){#folio.split14 #fDrawer:not([hidden]){animation:panel14 .18s ease-out}@keyframes panel14{from{opacity:.3;transform:translateX(15px)}}}
+</style><style>#pop23{background:#141c2c;color:#f8efdf;border:1px solid #536078;border-radius:20px;max-height:84dvh;width:min(460px,94vw);padding:0;box-shadow:0 12px 80px #000b;overscroll-behavior:contain;color-scheme:dark;font:16px/1.5 system-ui}
+#pop23::backdrop{background:#050915b8;backdrop-filter:blur(4px)}
+#pop23 section{padding:16px 18px 22px}
+#pop23 .head23{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;height:auto;color:#ffcf88;background:#20283b;gap:8px;position:sticky;top:0}
+#pop23 :is(button,input,select,textarea),#folio [data-do23]{min-height:44px;background:#232f48;color:#f4efe4;border:1px solid #56647a;border-radius:11px;padding:8px 11px;font:500 15px system-ui;margin:3px;max-width:98%;overflow-wrap:anywhere}
+#pop23 :is(input,textarea,select){width:98%;font-size:16px}
+#pop23 textarea{height:45dvh;line-height:1.55}
+#pop23 summary{cursor:pointer;padding:12px 0;color:#ffcf88}
+#pop23 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#pop23 blockquote{margin:18px 4px;color:#ffdfab;font:22px/1.5 Georgia}
+#pop23 .pause23{text-align:center;background:radial-gradient(ellipse at top,#75594588,transparent),linear-gradient(#11182677,#111826dd),var(--art23);background-size:cover;border-radius:16px;padding:40px 10px}
+#clock23{display:block;font:42px Georgia}
+#folio .cue23{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+#folio .cue23 button{font-size:14px;color:#ffdb9d;margin:0}
+#folio #msg23,#folio #mini23{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(79px + env(safe-area-inset-bottom));background:var(--bar);color:var(--ink);border:1px solid #bca57777;border-radius:14px;max-width:93%;padding:5px 10px;font:14px system-ui;z-index:2;box-shadow:0 3px 20px #0004}
+#folio #msg23{pointer-events:none;z-index:6;padding:14px;width:max-content}
+#folio #mini23{width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#folio #mini23:empty{display:none}
+#folio #mini23 button{margin:0 4px;padding:5px 8px;font-size:13px}
+#folio .auto23 .verse:not(.current){opacity:.63}
+#folio .auto23 .verse.current{outline:2px solid var(--accent)}
+#folio .verse{-webkit-touch-callout:none;touch-action:pan-y}
+#folio .unit7 .portrait23{display:grid;place-items:center;position:relative}
+#folio .unit7 .portrait23 .pf{width:34px;height:34px;font-size:13px}
+#folio .portrait23 b{position:absolute;right:-5px;bottom:-6px;background:var(--bar);color:var(--ink);font-size:11px;padding:2px;border-radius:5px}
+#folio .hint23{border-left:3px solid var(--accent);padding:9px 12px;font:15px/1.5 system-ui;color:var(--accent);background:var(--bar)}
+#folio .detail .pf{background-size:900% auto}
+#folio #fDrawer .grid11 [data-do23]{background:var(--bar);color:var(--ink);margin:0}
+#folio #fDrawer #persona23{height:130px}
+#fPrefs{z-index:4}
+#folio #page14:has(#fPrefs:not([hidden])) #mini23{display:none}
 </style></head>
 <body>
-<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v1.4</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
+<header><div class="brand"><button class="desktop-menu" id="menuToggle" aria-label="Abrir navegación">☰</button><div class="crest" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1L22 8 18 21H6L2 8zM2 8l10 9L22 8H2m4 13 6-20 6 20-6-4z"/></svg></div><div><div class="brand-title" id="brandName">CUADERNO DEL DIRECTOR</div><small>Cuaderno del director · v2.3</small></div></div><div class="header-actions"><div class="status" id="saveStatus">Preparando datos</div><button id="backupTop" title="Copias de seguridad">Ajustes</button><button id="exitFocus" class="focus-button" data-action="exit-focus" aria-label="Salir de pantalla completa" title="Salir de pantalla completa (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M8 21v-5H3m13 5v-5h5"/></svg>Salir de pantalla completa</button></div></header>
 <div class="overlay" id="overlay"></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="nav-main" id="navMain"></div><div class="sidebar-label">Exploración del acto</div><div class="search"><input id="search" type="search" placeholder="Buscar una escena…" aria-label="Buscar escenas"></div><details class="index11" id="index11"><summary>Índice de escenas</summary><nav id="sceneNav"></nav></details></aside><main id="main" tabindex="-1"></main><aside class="rail" id="rail"></aside></div>
 <input type="file" id="importInput" accept=".json,application/json" hidden><input type="file" id="imageInput" accept="image/*" multiple hidden><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
@@ -444,7 +475,7 @@ async function load10(id,c=null,s=null){reset12();
  await commit10([...writes,['active10',id]]);location.reload()
  }catch{toast('No se pudo abrir el acto. Comprueba el espacio disponible.');changing10=false}
 }
-function editor10(){
+function editor10(){if(x23().locked)return '';
  return '<details class="world10"><summary>＋ Escribir en este acto</summary><form id="write10"><label>Destino<select name="dest"><option value="block">Añadir bloque a esta escena</option><option value="scene">Nueva escena en esta parte</option><option value="chapter">Nueva parte con escena</option><option value="director">Cuaderno del director</option></select></label><label>Parte nueva<input name="part" placeholder="Solo al crear una parte"></label><label>Escena nueva<input name="scene" placeholder="Solo al crear una escena"></label><label>Tipo<select name="kind">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')+'</select></label><label>Etiqueta o personaje<input name="label"></label><textarea name="body" placeholder="Texto del bloque" required></textarea><button class="primary">Guardar texto</button></form></details>'
 }
 function append10(c,id,v){
@@ -496,7 +527,7 @@ function desk11(){
  const group=(title,body)=>'<h3>'+title+'</h3><div class="grid11">'+body+'</div>';
  const tab=(id,name,icon)=>'<button data-tab="'+id+'">'+ico11(icon)+name+'</button>';
  const tools=keys=>keys.map(k=>'<button data-tool="'+k+'">'+ico11(shapes11[k]?k:'more')+toolNames[k]+'</button>').join('');
- return group('En la mesa',tools(['battle','bag','sound'])+tab('images','Imágenes','gallery'))+group('Consulta',tab('guide','Guía','scene')+tab('notes','Notas','director')+tools(['find','pins'])+(custom10()?'':tab('people','Personajes','dialogue')+'<button data-section="scene">Decisiones</button>'))+(custom10()?'':group('Delmos',tools(['map','time','goals'])))+'<button data-begin11="1">Ir al inicio de la escena</button>'
+ return group('En la mesa',tools(['battle','bag','sound'])+tab('images','Imágenes','gallery'))+group('Consulta',tab('guide','Guía','scene')+tab('notes','Notas','director')+tools(['find','pins'])+(custom10()?'':tab('people','Personajes','dialogue')+'<button data-section="scene">Decisiones</button>'))+(custom10()?'':group('Delmos',tools(['map','time','goals'])))+helpers23()+'<button data-begin11="1">Ir al inicio de la escena</button>'
 }
 function private11(b){return b.type==='secret'||/PRIVADO|SOLO (GRAAKH|AERENDYL)/i.test(b.label)||(!custom10()&&b.textId==='s3b8')}
 function heading11(b){
@@ -527,7 +558,9 @@ function getScene(id){allScenes();return by10.get(Number(id))}
 function validCampaign(c){return c&&c.version===1&&typeof c.title==='string'&&Array.isArray(c.chapters)&&c.chapters.length>0&&c.chapters.every(ch=>Number.isInteger(ch.id)&&typeof ch.title==='string'&&Array.isArray(ch.scenes)&&ch.scenes.every(s=>Number.isInteger(s.id)&&typeof s.title==='string'&&Array.isArray(s.blocks)&&s.blocks.every(b=>typeof b.body==='string'&&typeof b.label==='string'&&TYPES[b.type])))}
 function safe11(src){return typeof src==='string'&&/^\.\/assets\/ref\d+-[a-f0-9]+\.jpg$/.test(src)}
 function normalizeCampaign(c){if(!validCampaign(c))throw Error('El archivo no contiene una campaña válida.');c.images=Array.isArray(c.images)?c.images.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&(safe11(x.data)||/^data:image\/(jpeg|png|webp|gif|avif);base64,/i.test(x.data||''))).map(x=>({...x,sceneIds:Array.isArray(x.sceneIds)?x.sceneIds.filter(Number.isInteger):[]})):[];c.overview=Array.isArray(c.overview)?c.overview.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];c.director=Array.isArray(c.director)?c.director.filter(b=>typeof b.body==='string'&&TYPES[b.type]):[];return c}
-function normalizeState(s){let a=DEFAULT();if(!s||typeof s!=='object')return a;a.active=getScene(s.active)?.id||allScenes()[0]?.id||1;a.done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>getScene(i)))]:[];a.notes={};for(let id of allScenes().map(s=>s.id)){if(typeof s.notes?.[id]==='string')a.notes[id]=s.notes[id]}a.font=Math.max(15,Math.min(25,Number(s.font)||17));a.filter=['all','read','narration','dialogue','director','secret','rules'].includes(s.filter)?s.filter:'all';a.expanded=Array.isArray(s.expanded)?s.expanded.filter(Number.isInteger):[1];a.view=['home','scene','gallery','director','settings'].includes(s.view)?s.view:'home';a.battle=valid7(s.battle);a.kit=cleanKit(s.kit);a.story=chronicle(s.story);a.folio=readingPrefs(s);a.focus=a.view==='scene'&&s.focus===true;return a}
+function normalizeState(s){let a=DEFAULT();if(!s||typeof s!=='object')return a;a.active=getScene(s.active)?.id||allScenes()[0]?.id||1;a.done=Array.isArray(s.done)?[...new Set(s.done.filter(i=>getScene(i)))]:[];a.notes={};for(let id of allScenes().map(s=>s.id)){if(typeof s.notes?.[id]==='string')a.notes[id]=s.notes[id]}a.font=Math.max(15,Math.min(25,Number(s.font)||17));a.filter=['all','read','narration','dialogue','director','secret','rules'].includes(s.filter)?s.filter:'all';a.expanded=Array.isArray(s.expanded)?s.expanded.filter(Number.isInteger):[1];a.view=['home','scene','gallery','director','settings'].includes(s.view)?s.view:'home';a.director23=s.director23&&typeof s.director23==='object'&&!Array.isArray(s.director23)?s.director23:{};
+ for(const n of ['fav','sets','visits','saved','events','past'])if(!Array.isArray(a.director23[n]))a.director23[n]=[];
+ a.director23.sets=a.director23.sets.filter(i=>i&&Array.isArray(i.ids)&&Array.isArray(i.vol));a.director23.past=a.director23.past.filter(i=>i&&typeof i.body==='string');a.battle=valid7(s.battle);a.kit=cleanKit(s.kit);a.story=chronicle(s.story);a.folio=readingPrefs(s);a.focus=a.view==='scene'&&s.focus===true;return a}
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('turam-private-v01',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function readDB(key){return new Promise((resolve,reject)=>{let r=db.transaction('kv').objectStore('kv').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function putDB(key,value){return new Promise((resolve,reject)=>{let t=db.transaction('kv','readwrite');t.objectStore('kv').put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
@@ -565,7 +598,7 @@ function carryChanges(next,old){
  return next
 }
 let editing=null,savingText=false;
-function editText(key){
+function editText(key){if(x23().locked)return toast('Edición bloqueada · Mesa → Copias y control');
  const item=textMap(campaign).get(key);if(!item)return;
  editing={key,item,owner:campaign};
  const title=typeof item.body!=='string';
@@ -681,10 +714,10 @@ function chronicle(src={}){
  x.all=src.all===true;return x
 }
 function journal(){return state.story??=chronicle()}
-function logPath(msg){const l=journal().log;l.unshift('Esc. '+state.active+' · '+msg);l.length=Math.min(150,l.length);scheduleSave()}
+function logPath(msg){log23('Esc. '+state.active+' · '+msg);const l=journal().log;l.unshift('Esc. '+state.active+' · '+msg);l.length=Math.min(150,l.length);scheduleSave()}
 function choose(k,v){
  if(!Object.hasOwn(pathFlags,k))return;
- const f=journal().flags,old=f[k]||'';
+ const f=journal().flags,old=f[k]||'';if(!custom10()&&[...stones,'staff'].includes(k))for(const item of kit().items)if(rewards23[item.origin]?.[1]===k)item.held=v==='Sí';
  if(old===v)return;
  if(v)f[k]=v;else delete f[k];
  logPath(pathFlags[k][0]+' · '+(old||'Sin registrar')+' → '+(v||'Sin registrar'))
@@ -843,6 +876,7 @@ function tracks6(c){return [...naturalSounds,...library6].filter(t=>t.c===c&&(!t
 function slider6(i,name){return '<label class="volume6">'+name+'<input type="range" min="0" max="'+(i===5?6:100)+'" data-vol="'+i+'" value="'+(i===5?mix6.fade:mix6.vol[i])+'"><output>'+(i===5?mix6.fade+' s':mix6.vol[i]+'%')+'</output></label>'}
 function message6(s){const el=$('#msg6');if(el)el.textContent=s;else toast(s)}
 function refresh6(){
+ const mini=$('#mini23');if(mini)mini.innerHTML=(voices6.some(v=>!v.out)?btn23('cut','■ Fundir')+esc(voices6.filter(v=>!v.out).map(v=>v.t.name).join(' · ').slice(0,21)):'')+(book?.running23?btn23('stop','Ⅱ Pausa'):'');
  const b=$('[data-tool="sound"]');if(b)b.textContent=voices6.length?'♫ Sonando':'♫ Audio';
  channels.forEach((_,c)=>{
  const el=$('#live6'+c);if(!el)return;
@@ -954,7 +988,7 @@ function battle7(){
  if(!f&&custom10())return picker7();if(!f)return '<h3>Preparar combate</h3>'+picker7()+'<p>Graakh y Aerendyl empiezan con los PG máximos de nivel 3. Ajusta PG, CA, EC e iniciativa antes de comenzar. Los valores desconocidos parten de cero.</p>';
  const u=f.team[target12??f.pos]||f.team[f.pos],s=getScene(f.id);
  const num=(key,label,min=0)=>'<label>'+label+'<input type="number" min="'+min+'" max="9999" data-stat="'+key+'" value="'+u[key]+'"></label>';
- return '<div class="war7">'+(f.id===22&&(f.round>=3||f.team.some(p=>p.name==='Thalir'&&p.hp<=25))?'<p>Revisa la caída del pilar y los despertares si aún no han ocurrido.</p>':'')+arena12(f)+'<details><summary>Ficha · '+esc(u.name)+'</summary>'+
+ return '<div class="war7">'+(f.id===22&&(f.round>=3||f.team.some(p=>p.name==='Thalir'&&p.hp<=25))?'<p>Revisa la caída del pilar y los despertares si aún no han ocurrido.</p>':'')+arena12(f)+tactics23(f)+'<details><summary>Ficha · '+esc(u.name)+'</summary>'+
  '<div class="grid7">'+'<label>Nombre<input data-stat="name" value="'+esc(u.name)+'"></label>'+num('hp','PG')+num('max','Máximo',1)+num('temp','Temporal')+num('ca','CA')+num('ec','EC')+num('mod','Mod. ini.',-99)+num('init','Iniciativa',-99)+'</div>'+
  '<label>Estados<input data-stat="status" value="'+esc(u.status)+'" placeholder="Apresado, tumbado…"></label><label>Habilidad o recurso<input data-stat="ability" value="'+esc(u.ability)+'"></label><label><input type="checkbox" data-stat="used" '+(u.used?'checked':'')+'> Gastado</label>'+
  '</details><details><summary>Iniciativa y participantes</summary><div class="tools"><button data-war="roll">Tirar iniciativa de todos</button><button data-war="sort">Ordenar iniciativa</button></div>'+
@@ -968,9 +1002,10 @@ function render7(top=false){
 function war7(a,i){
  const f=state.battle,u=f?.team[target12??f.pos]||f?.team[f.pos];
  const before=f?.team.map(p=>p.hp/p.max);
+ if(f&&['damage','heal','prev','next','roll','sort','remove'].includes(a))before23();
  if(a!=='select')target12=null;
- if(a==='new'){if(f&&!confirm('¿Sustituir el combate guardado?'))return;undo12=null;state.battle=fresh7(+$('#enc7').value)}
- else if(a==='finish'){if(confirm('¿Borrar el combate y regresar a la lectura?')){state.battle=null;scheduleSave();book.shut();return}if(!book.classList.contains('split14')||$('#fDrawer').contains(e.target))return}
+ if(a==='new'){if(f&&!confirm('¿Sustituir el combate guardado?'))return;undo12=null;undo23=[];state.battle=fresh7(+$('#enc7').value);log23('Inicio de combate · '+state.battle.team.map(u=>u.name).join(', '))}
+ else if(a==='finish'){if(confirm('¿Borrar el combate y regresar a la lectura?')){log23('Fin de combate · '+f.round+' rondas · A 0 PG: '+(f.team.filter(u=>!u.hp).map(u=>u.name).join(', ')||'nadie'));state.battle=null;undo23=[];scheduleSave();book.shut()}return}
  else if(a==='select')target12=i;
  else if(a==='remove'){if(f.team.length===1||!confirm('¿Retirar a '+u.name+'?'))return;const old=f.team[f.pos];f.team.splice(f.team.indexOf(u),1);f.pos=old===u?f.pos%f.team.length:f.team.indexOf(old);undo12=null}
  else if(a==='next'||a==='prev')move7(f,a==='next'?1:-1);
@@ -986,6 +1021,7 @@ function war7(a,i){
  const n=Math.floor(+$('#amount7').value);target12=f.team.indexOf(u);if(n<1||!Number.isFinite(n))return;
  undo12={u,f,hp:u.hp,temp:u.temp};hit7(u,a==='damage'?n:-n)
  }
+ if(f&&!['new','select'].includes(a))record23(({next:'Turno',prev:'Turno anterior',roll:'Iniciativa',sort:'Orden',remove:'Retirada',damage:'Daño',heal:'Curación',undo:'Deshacer'})[a]+' · '+(a==='next'||a==='prev'?f.team[f.pos].name:u.name+' · '+u.hp+' PG'));
  render7(['new','roll','sort','remove','prev','next'].includes(a));
  if(['damage','heal','undo'].includes(a)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.bar12 i').forEach((el,k)=>{if(before[k]!==f.team[k].hp/f.team[k].max)el.animate([{width:before[k]*100+'%'},{width:el.style.width}],{duration:320,easing:'ease-out'})})
 }
@@ -1007,13 +1043,13 @@ function script12(list,s){
 const kinds12=['Arma','Armadura','Consumible','Tesoro','Objeto de misión','Equipo','Otro'];
 const owner12=o=>o.owner||'Grupo';
 let person12='',query12='',edit12=null,history12=false,channel12=1,target12=null,undo12=null;
-function reset12(){person12=query12='';edit12=target12=undo12=null;history12=false}
+function reset12(){undo23=[];random23='';person12=query12='';edit12=target12=undo12=null;history12=false}
 function bag12(){
  const all=kit().items,f=journal().flags;
  const owners=[...new Set(['Grupo',...(custom10()?[]:['Graakh','Aerendyl','Bimbo','Isara','Darian','Dórum']),...all.map(owner12)])];
  if(edit12!==null){
  const o=all[edit12]||{name:'',held:true,owner:person12||'Grupo'};
- return '<form id="gear12" class="box12"><h3>'+(edit12<0?'Añadir objeto':'Editar objeto')+'</h3><label>Nombre<input name="title12" required maxlength="100" value="'+esc(o.name)+'" placeholder="Ej. Espada corta"></label><label>Portador<input name="owner" required maxlength="60" list="owners12" value="'+esc(owner12(o))+'"></label><datalist id="owners12">'+owners.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><div class="row12"><label>Tipo<select name="kind">'+kinds12.map(k=>'<option '+((o.kind||'Equipo')===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Unidades<input name="qty" type="number" min="1" max="99999" required value="'+(+o.qty||1)+'"></label></div><label>Detalles<textarea name="memo" placeholder="Daño, efecto o dónde lo encontraron…">'+esc(o.memo||'')+'</textarea></label><label><input name="worn" type="checkbox" '+(o.worn?'checked':'')+'> Equipado</label><div class="row12"><button class="primary">Guardar</button><button type="button" data-gear="cancel">Cancelar</button></div>'+(edit12>=0?'<button type="button" data-gear="archive">'+(o.held?'Archivar objeto':'Recuperar objeto')+'</button>':'')+'</form>'
+ return '<form id="gear12" class="box12"><h3>'+(edit12<0?'Añadir objeto':'Editar objeto')+'</h3><label>Nombre<input name="title12" required maxlength="100" value="'+esc(o.name)+'" placeholder="Ej. Espada corta"></label><label>Portador<input name="owner" required maxlength="60" list="owners12" value="'+esc(owner12(o))+'"></label><datalist id="owners12">'+owners.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><div class="row12"><label>Tipo<select name="kind">'+kinds12.map(k=>'<option '+((o.kind||'Equipo')===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Unidades<input name="qty" type="number" min="1" max="99999" required value="'+(+o.qty||1)+'"></label></div><label>Curación al usar'+pick23('healing23',[[0,'Ninguna'],...[4,6,8,10,12].map(i=>[i,'1d'+i])],o.heal||0).replace('<select ','<select name="heal" ')+'</label>'+(o.held&&edit12>=0&&o.kind==='Consumible'?btn23('consume','Usar una unidad'):'')+'<label>Detalles<textarea name="memo"  placeholder="Daño, efecto o dónde lo encontraron…">'+esc(o.memo||'')+'</textarea></label><label><input name="worn" type="checkbox" '+(o.worn?'checked':'')+'> Equipado</label><div class="row12"><button class="primary">Guardar</button><button type="button" data-gear="cancel">Cancelar</button></div>'+(edit12>=0?'<button type="button" data-gear="archive">'+(o.held?'Archivar objeto':'Recuperar objeto')+'</button>':'')+'</form>'
  }
  return '<div class="row12"><select id="person12" aria-label="Portador"><option value="">Toda la compañía</option>'+owners.map(x=>'<option '+(x===person12?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select><button class="primary" data-gear="add">＋ Añadir</button></div><input id="query12" type="search" value="'+esc(query12)+'" placeholder="Buscar objeto, tipo o portador…" aria-label="Buscar objeto"><div id="items12">'+list12()+'</div><button data-gear="archiveView">'+(history12?'Volver al inventario':'Archivo · '+all.filter(o=>!o.held).length)+'</button>'+(custom10()?'':'<details><summary>Runas · '+stones.filter(k=>f[k]==='Sí').length+'/5 y objetos de la historia</summary>'+[...stones,'staff','toy','mask'].map(field).join('')+'</details>')
 }
@@ -1034,24 +1070,25 @@ function gear12(a,i){
  else o.qty=Math.min(99999,q);
  scheduleSave();$('#items12').innerHTML=list12();if(q)return
  }
- if(a==='archive'){const x=kit().items[edit12];x.held=!x.held;history12=!x.held;scheduleSave()}
+ if(a==='archive'){const x=kit().items[edit12];x.held=!x.held;if(x.held&&rewards23[x.origin]?.[1])choose(rewards23[x.origin][1],'Sí');if(x.held&&rewards23[x.origin]?.[1])choose(rewards23[x.origin][1],'Sí');history12=!x.held;scheduleSave()}
+ if(a==='archive'||a==='minus'){const item=kit().items[a==='archive'?edit12:i];const flag=rewards23[item?.origin]?.[1];if(flag&&!item.held)choose(flag,'No')}
  if(a==='archiveView')history12=!history12;
  edit12=a==='add'?-1:a==='edit'?i:null;book.tools('bag')
 }
 function save12(form){
  const v=Object.fromEntries(new FormData(form)),items=kit().items;
  if(!v.title12.trim()||!v.owner.trim())return;
- const o={name:v.title12.trim(),owner:v.owner.trim(),qty:+v.qty,kind:v.kind,memo:v.memo,worn:!!v.worn,held:items[edit12]?.held??true};
- if(edit12<0)items.push(o);else items[edit12]=o;
+ const o={origin:items[edit12]?.origin,heal:+v.heal||0,name:v.title12.trim(),owner:v.owner.trim(),qty:+v.qty,kind:v.kind,memo:v.memo,worn:!!v.worn,held:items[edit12]?.held??true};
+ if(edit12<0){items.push(o);log23(o.owner+' recibe '+o.name+' ×'+o.qty)}else items[edit12]=o;
  history12=!o.held;if(person12)person12=o.owner;query12='';edit12=null;scheduleSave();book.tools('bag')
 }
 function audio12(){
  const c=channel12;
- return '<div class="desk6"><div class="box12">'+slider6(0,'General')+'<div class="row12"><button data-audio="cut">Silencio inmediato</button><button data-audio="fade">Fundir todo</button></div></div><p id="msg6" role="status"></p>'+channels.map((_,i)=>'<div id="live6'+i+'" class="player12"></div>').join('')+'<div class="tabs12">'+['Música','Ambiente','Efectos','Voz'].map((x,i)=>'<button data-chan="'+i+'" aria-pressed="'+(c===i)+'">'+x+'</button>').join('')+'</div>'+slider6(c+1,'Canal')+'<div class="songs12">'+(tracks6(c).map(t=>'<button data-track="'+esc(t.id)+'"><span>▶</span>'+esc(t.name)+'</button>').join('')||'<p class="empty12">No hay pistas para esta escena.</p>')+'</div><details><summary>＋ Importar y organizar audios</summary><select aria-label="Canal" id="channel6">'+channels.map((n,i)=>'<option value="'+i+'" '+(i===c?'selected':'')+'>'+n+'</option>').join('')+'</select><select id="scope6" aria-label="Disponibilidad"><option value="here">Escena '+state.active+'</option><option value="all">Todo el acto</option></select><p><input id="import6" aria-label="Importar audio" type="file" multiple accept="audio/*,.mp3,.m4a,.wav"></p><small>Los archivos se guardan en este dispositivo y quedan fuera de la copia.</small>'+library6.map(t=>'<p>'+esc(t.name)+' · '+(t.scene?'Esc. '+t.scene:'Todo el acto')+' <button data-remove6="'+esc(t.id)+'">Eliminar</button></p>').join('')+'</details><details><summary>Transiciones</summary>'+slider6(5,'Fundido')+'La música y el ambiente se repiten y bajan al hablar una voz.</details></div>'
+ return '<div class="desk6"><div class="box12">'+slider6(0,'General')+'<div class="row12"><button data-audio="cut">Silencio inmediato</button><button data-audio="fade">Fundir todo</button></div></div><p id="msg6" role="status"></p>'+channels.map((_,i)=>'<div id="live6'+i+'" class="player12"></div>').join('')+'<div class="tabs12">'+['Música','Ambiente','Efectos','Voz'].map((x,i)=>'<button data-chan="'+i+'" aria-pressed="'+(c===i)+'">'+x+'</button>').join('')+'</div>'+slider6(c+1,'Canal')+'<div class="songs12">'+(tracks6(c).map(t=>'<button data-track="'+esc(t.id)+'"><span>▶</span>'+esc(t.name)+'</button>').join('')||'<p class="empty12">No hay pistas para esta escena.</p>')+'</div>'+music23()+'<details><summary>＋ Importar y organizar audios</summary><select aria-label="Canal" id="channel6">'+channels.map((n,i)=>'<option value="'+i+'" '+(i===c?'selected':'')+'>'+n+'</option>').join('')+'</select><select id="scope6" aria-label="Disponibilidad"><option value="here">Escena '+state.active+'</option><option value="all">Todo el acto</option></select><p><input id="import6" aria-label="Importar audio" type="file" multiple accept="audio/*,.mp3,.m4a,.wav"></p><small>Los archivos se guardan en este dispositivo y quedan fuera de la copia.</small>'+library6.map(t=>'<p>'+esc(t.name)+' · '+(t.scene?'Esc. '+t.scene:'Todo el acto')+' <button data-remove6="'+esc(t.id)+'">Eliminar</button></p>').join('')+'</details><details><summary>Transiciones</summary>'+slider6(5,'Fundido')+'La música y el ambiente se repiten y bajan al hablar una voz.</details></div>'
 }
 function arena12(f){
  const i=target12??f.pos,u=f.team[i]||f.team[f.pos];
- return '<section id="arena12"><div class="box12"><div class="round12">RONDA '+f.round+' · TURNO DE</div><h2>'+esc(f.team[f.pos].name)+'</h2><div class="row12"><button data-war="prev" aria-label="Turno anterior">←</button><button class="primary" data-war="next">Turno siguiente →</button></div></div><h4>Elige a quién aplicar el cambio</h4>'+f.team.map((p,j)=>'<button class="unit7" data-war="select" data-i="'+j+'" aria-pressed="'+(i===j)+'"><span class="rank12">'+p.init+'</span><span class="unitName">'+(f.pos===j?'◆ ':'')+esc(p.name)+'<small>'+esc([p.ca?'CA '+p.ca:'',p.ec?'EC '+p.ec:'',p.hp?p.status:'A 0 PG'].filter(Boolean).join(' · '))+'</small></span><b>'+p.hp+'/'+p.max+(p.temp?' +'+p.temp:'')+'</b><span class="bar12"><i style="width:'+Math.min(100,p.hp*100/p.max)+'%;background:'+(p.hp/p.max<.35?'#ff8b89':'#69dfbc')+'"></i></span></button>').join('')+'<div class="change12"><label for="amount7">'+esc(u.name)+' · PG</label><div class="row12"><input type="number" aria-label="Cantidad" id="amount7" min="1" value="1"><button data-war="damage">Daño</button><button data-war="heal">Curar</button></div><div id="undo12">'+(undo12?.f===f?'<button data-war="undo">Deshacer · '+esc(undo12.u.name)+'</button>':'')+'</div></div></section>'
+ return '<section id="arena12"><div class="box12"><div class="round12">RONDA '+f.round+' · TURNO DE</div><h2>'+esc(f.team[f.pos].name)+'</h2><div class="row12"><button data-war="prev" aria-label="Turno anterior">←</button><button class="primary" data-war="next">Turno siguiente →</button></div></div><h4>Elige a quién aplicar el cambio</h4>'+f.team.map((p,j)=>'<button class="unit7" data-war="select" data-i="'+j+'" aria-pressed="'+(i===j)+'"><span class="portrait23">'+badge(p.name.toUpperCase())+'<b>'+p.init+'</b></span><span class="unitName">'+(f.pos===j?'◆ ':'')+esc(p.name)+'<small>'+esc([p.ca?'CA '+p.ca:'',p.ec?'EC '+p.ec:'',p.hp?p.status:'A 0 PG'].filter(Boolean).join(' · '))+'</small></span><b>'+p.hp+'/'+p.max+(p.temp?' +'+p.temp:'')+'</b><span class="bar12"><i style="width:'+Math.min(100,p.hp*100/p.max)+'%;background:'+(p.hp/p.max<.35?'#ff8b89':'#69dfbc')+'"></i></span></button>').join('')+'<div class="change12"><label for="amount7">'+esc(u.name)+' · PG</label><div class="row12"><input type="number" aria-label="Cantidad" id="amount7" min="1" value="1"><button data-war="damage">Daño</button><button data-war="heal">Curar</button></div><div id="undo12">'+(undo12?.f===f?'<button data-war="undo">Deshacer · '+esc(undo12.u.name)+'</button>':'')+'</div></div></section>'
 }
 const toolNames={battle:'Combate',sound:'Audio',map:'Mapa',time:'Reloj',bag:'Inventario',goals:'Objetivos',pins:'Marcadores',find:'Buscar'};
 function toolbox(tab,r){
@@ -1073,7 +1110,7 @@ function toolbox(tab,r){
 }
 function places(i){return allScenes().filter(s=>zone(s.id)[0]===i).map(s=>'<button class="hit" data-read="'+s.id+'">'+s.id+' · '+esc(s.title)+'</button>').join('')}
 function openBook(id,begin=false){
- if(book)book.origin13=null;
+ book?.pause23?.();if(book)book.origin13=null;
  const scene=getScene(id);if(!scene||editing)return;
  closeMenu();state.view='scene';state.active=scene.id;
  const prefs=state.folio??=readingPrefs();prefs.open=true;
@@ -1085,6 +1122,12 @@ function openBook(id,begin=false){
  let rows=[],html='';const story=journal();
  for(const part of scene.chapter.scenes){
  html+='<h2>✧ &nbsp; '+part.id+' · '+esc(part.title)+'</h2>';
+ if(!custom10()&&part.id>3){
+ const flags=story.flags,notes=companions.filter(k=>!available(k,flags)).map(k=>cast[k].name+' · '+flags[k]);
+ if(part.id>=25&&stones.some(k=>flags[k]!=='Sí'))notes.push('Comprueba las runas pendientes antes de abrir la tumba');
+ if(flags.staff==='No'&&part.id>=19)notes.push('El badajo quedó en el refugio');
+ if(notes.length)html+='<div class="hint23">Solo dirección · '+esc(notes.join(' · '))+'</div>'
+ }
  const start=rows.length;let prev12=null,skip12=false;
  if(!custom10()&&part.id===28&&['Pacto','Pasaron sin luchar'].includes(story.flags.guard)&&!story.all&&(story.flags.powerG!=='Sí'||story.flags.powerA!=='Sí')){
  html+='<details class="turn"><summary>Despertares pendientes · Primera ronda</summary>'+(getScene(23)?.blocks||[]).filter(b=>allowed(b,23)).map(b=>'<p>'+esc(b.label)+'</p>'+renderBody(b.body)).join('')+'</details>'
@@ -1098,6 +1141,8 @@ function openBook(id,begin=false){
  if(j&&folded(b))return;
  rows.push({id:part.id,key:(b.textId||'block'+k)+':'+j,k});
  let item=promptRow(b,j,p,priv,label);
+ const ref=rows.at(-1).key;
+ item=item.slice(0,-6)+'<div data-ref23="'+esc(ref)+'">'+cues23(ref)+'</div></div>';
  if(skip12===excluded&&join12(prev12,b))item=item.replace('class="verse ','class="verse more12 ');
  prev12=b;skip12=excluded;
  html+=excluded?item.replace('class="verse ','class="verse skipped '):item
@@ -1113,11 +1158,12 @@ function openBook(id,begin=false){
  book.innerHTML='<div id="roll" tabindex="-1"><article>'+html+'<div id="fEnd">✦ Fin de la parte ✦<br><button data-section="road">Elegir ruta según la partida</button><br>'+campaign.chapters.filter(c=>c.id!==scene.chapter.id&&c.scenes.length).map(c=>'<button data-trip="'+c.scenes[0].id+'">'+esc(c.title)+'</button>').join('')+'<button data-f="exit">Volver a la partida</button></div></article></div>'+
  '<div id="fTop"><button data-f="exit">‹ Volver</button><button data-f="return13" hidden>↶ Retomar</button><select id="fIndex" aria-label="Ir a escena">'+allScenes().map(s=>'<option value="'+s.id+'">'+s.id+' · '+esc(s.title)+'</option>').join('')+'</select><button data-section="scene">Decisiones</button><button data-f="hide">Reducir</button></div>'+
  '<div id="fBottom" role="navigation" aria-label="Controles de lectura"><button data-f="exit">‹ Volver</button><button data-f="restore">Menú</button><button data-f="back" aria-label="Párrafo anterior">←</button><span id="fCount"></span><button data-f="next" aria-label="Párrafo siguiente">→</button><button data-tab="notes">Notas</button><button data-tool="sound">♫ Audio</button><button data-tab="desk">Mesa</button><button data-f="prefs" aria-label="Ajustes de lectura" aria-expanded="false">Aa</button></div>'+
- '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>En horizontal, abre Mesa para usar una herramienta al lado del guion. Cerrar recupera todo el ancho. Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para desplegar el menú reducido. Desliza para leer. En Mesa puedes ir al inicio de la escena. Tras saltar a otra escena, pulsa Retomar para regresar al párrafo anterior.</p><button data-f="hide">Reducir barras</button></div><progress aria-label="Avance en la parte"></progress>';
+ '<aside id="fDrawer" aria-label="Consulta rápida" hidden></aside><div id="fPrefs" hidden><label>Letra <output id="fSize"></output><input aria-label="Letra" id="fScale" type="range" min="17" max="38"></label><label>Interlineado<input aria-label="Interlineado" id="fSpace" type="range" min="1.3" max="2.2" step=".05"></label><label>Fondo<select id="fTone"><option value="oscuro">Pergamino oscuro</option><option value="negro">Negro</option><option value="sepia">Sepia</option></select></label><label>Mantener pantalla encendida<input type="checkbox" id="fWake"></label><p>En horizontal, abre Mesa para usar una herramienta al lado del guion. Cerrar recupera todo el ancho. Toca un nombre para abrir su ficha y los triángulos para desplegar respuestas y reglas. Toca a la derecha para avanzar, a la izquierda para volver y en el centro para desplegar el menú reducido. Desliza para leer. En Mesa puedes ir al inicio de la escena. Tras saltar a otra escena, pulsa Retomar para regresar al párrafo anterior.</p><button data-f="hide">Reducir barras</button><button data-do23="auto">Teleprónter</button></div><progress aria-label="Avance en la parte"></progress>';
  book.classList.remove('split14');
  const page14=document.createElement('div');page14.id='page14';
  const drawer=$('#fDrawer');book.prepend(page14);
  for(const child of [...book.children])if(child!==page14&&child!==drawer)page14.append(child);
+ page14.insertAdjacentHTML('beforeend','<div id="mini23"></div><div id="msg23" hidden role="status"></div>');
  const wide14=matchMedia('(min-width:960px) and (orientation:landscape)');
  let tab14='',key14,active14,anchor14;
  const roll=$('#roll'),lines=[...roll.querySelectorAll('.verse')],panel=$('#fPrefs'),index=$('#fIndex');
@@ -1143,6 +1189,8 @@ function openBook(id,begin=false){
  if(n===pos)return;
  lines[pos]?.classList.remove('current');pos=n;lines[n].classList.add('current');
  let r=rows[pos];prefs.marks[r.id]=r.key;state.active=prefs.last=r.id;
+ const xp=x23();if(!xp.start){xp.start=new Date().toLocaleString('es');backup23('Inicio automático')}
+ (xp.visits??=[]);if(!xp.visits.includes(r.id))xp.visits.push(r.id);
  index.value=r.id;$('#fCount').textContent=(n+1)+' / '+rows.length;
  book.querySelector('progress').value=(n+1)/rows.length;follow14();
  scheduleSave()
@@ -1236,7 +1284,7 @@ let section='scene';
  book.onchange=e=>{
  const n=e.target;
  if(n.id==='person12'){person12=n.value;$('#items12').innerHTML=list12();return}
- if(n.dataset.stat){
+ if(n.dataset.stat){before23();
  const f=state.battle,u=f.team[target12??f.pos],key=n.dataset.stat;undo12=null;
  u[key]=n.type==='checkbox'?n.checked:n.type==='number'?Math.max(+n.min,Math.min(9999,Math.trunc(+n.value))):n.value;
  u.hp=Math.min(u.hp,u.max);if(n.type==='number'){n.value=u[key];drawer.querySelector('[data-stat=hp]').value=u.hp}
@@ -1256,7 +1304,7 @@ let section='scene';
  };
  book.onsubmit=e=>{
  if(e.target.id==='gear12'){e.preventDefault();return save12(e.target)}
- if(e.target.id==='add7'){e.preventDefault();const x=e.target.elements;if(x.who.value.trim()){target12=null;state.battle.team.push(unit7(x.who.value.trim(),+x.life.value));render7(true)}return}
+ if(e.target.id==='add7'){e.preventDefault();const x=e.target.elements;if(x.who.value.trim()){before23();target12=null;state.battle.team.push(unit7(x.who.value.trim(),+x.life.value));render7(true)}return}
  if(['item5','goal5','travel'].includes(e.target.id)){
  e.preventDefault();const el=e.target.elements,name=el.what.value.trim();if(!name)return;
  if(e.target.id==='travel')passTime(name,+el.hours.value);
@@ -1276,7 +1324,7 @@ let section='scene';
  book.notes13=()=>showTab('notes');
  book.at13=k=>{const i=rows.findIndex(r=>r.id===scene.id&&r.k>=k);if(i>=0)center(i)};
  book.shut=shut;book.desk=()=>showTab('desk');
- function showTab(tab,key,following=false){
+ function showTab(tab,key,following=false){if(!following)book.pause23?.();
  tab14=tab;key14=key;active14=state.active;anchor14=rows[pos];
  prefs13(false);drawer.hidden=false;layout14();
  const id=state.active,part=getScene(id),content=[];
@@ -1289,7 +1337,7 @@ let section='scene';
  }else if(tab==='person'){
  const c=cast[key];if(!c)return shut();
  title='Ficha privada';
- content.push('<div class="detail">'+badge(key)+'<h2>'+esc(c.name)+'</h2>'+esc(c.role)+'</div><h3>Interpretación</h3>'+esc(c.voice)+'<h3>Lo que debes recordar</h3>'+esc(c.info)+'<p><button data-tab="people">Todos los personajes</button></p>')
+ content.push('<div class="detail">'+badge(key)+'<h2>'+esc(c.name)+'</h2>'+esc(c.role)+'</div><h3>Interpretación</h3>'+esc(c.voice)+'<h3>Lo que debes recordar</h3>'+esc(c.info)+person23(key)+'<p><button data-tab="people">Todos los personajes</button></p>')
  }else if(tab==='guide'){
  title='Ayuda del director';
  const help=list=>list.map(b=>'<details><summary>'+esc(b.label)+'</summary>'+renderBody(b.body)+'</details>').join('');
@@ -1350,10 +1398,15 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  if(!roll.contains(e.target)||!getSelection().isCollapsed)return;
  if(!panel.hidden){prefs13(false);return}
  const x=(e.clientX-roll.getBoundingClientRect().left)/roll.clientWidth;
- if(x<.33)step(-1);else if(x>.67)step(1);else controls(true)
+ book.tap23(e,()=>{if(x<.33)step(-1);else if(x>.67)step(1);else controls(true)})
  };
  book.jumpTo=key=>{const idx=rows.findIndex(r=>r.key===key+':0');if(idx>=0)center(idx)};
  book.step=step;book.recenter=()=>{layout14();if(!page14.inert)center(pos)};book.showTools=()=>controls(!bar);book.key13=()=>rows[pos].key;book.blockIndex=()=>rows[pos].k;
+ auto23wrap(roll,lines,rows,()=>pos,center,()=>{auto=false;manual()});
+ book.onpointerdown=e=>{if(!roll.contains(e.target)&&!e.target.closest('#mini23'))book.pause23()};
+ roll.addEventListener('click',book.onclickCapture23,true);
+ const art=campaign.images.find(im=>im.id==='ref4')?.data||campaign.images[0]?.data;
+ document.documentElement.style.setProperty('--art23',art?.startsWith('./assets/')&&safe11(art)?'url("'+art+'")':'linear-gradient(#343f59,#172133)');
  let n=begin?-1:rows.findIndex(r=>r.id===scene.id&&(r.key===prefs.marks[scene.id]||(folded(scene.blocks[r.k])&&r.key.split(':')[0]===String(prefs.marks[scene.id]).split(':')[0])));
  if(n<0&&!begin&&prefs.marks[scene.id]){
  const old=scene.blocks.findIndex(b=>b.textId===prefs.marks[scene.id].split(':')[0]);
@@ -1363,7 +1416,7 @@ if(btn?.dataset.section)return decisions(btn.dataset.section);
  prefs.hint=true
  screenLight();if(voices6.length)refresh6()
 }
-function exitBook(){jump13=null;edit12=null;voices6.forEach(v=>end6(v));
+function exitBook(){clearTimeout(hold23);book?.pause23?.();jump13=null;edit12=null;voices6.forEach(v=>end6(v));
  if(!book)return;
  const origin=book.origin13,bookKey13=book.key13();const k=book.blockIndex?.()||0;book.remove();book=null;state.folio.open=false;
  document.documentElement.classList.remove('immersed');for(const el of document.querySelectorAll('header,.layout'))el.inert=false;
@@ -1376,14 +1429,14 @@ function exitBook(){jump13=null;edit12=null;voices6.forEach(v=>end6(v));
  document.querySelectorAll('#main .scene-block')[k]?.scrollIntoView({block:'center'})
 }
 document.addEventListener('keydown',e=>{
- if(!book||e.key==='Tab')return;
+ if(!book||modal23.open||e.key==='Tab')return;book.pause23?.();
  if(!$('#fDrawer').hidden){if(e.key==='Escape'){e.stopImmediatePropagation();book.shut()}return}
  if(e.key==='Escape'){e.stopImmediatePropagation();if(!book.expand13())exitBook();return}
  if(e.target.closest('select,input,button,summary,textarea'))return;
  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown',' '].includes(e.key)){e.preventDefault();book.step(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)}
 },true);
 window.addEventListener('resize',()=>book?.recenter());
-document.addEventListener('visibilitychange',()=>{if(book){if(document.hidden)persist();screenLight()}});
+document.addEventListener('visibilitychange',()=>{if(book){if(document.hidden)book.pause23?.();if(document.hidden)persist();screenLight()}});
 window.addEventListener('pagehide',()=>{if(book)persist()});
 
 function reader(){let s=getScene(state.active);if(!s)return home();let seq=allScenes(),ix=seq.findIndex(x=>x.id===s.id),done=state.done.includes(s.id),blocks=s.blocks.filter(b=>state.filter==='all'||state.filter==='read'&&!private11(b)&&['narration','dialogue'].includes(b.type)||state.filter==='secret'&&private11(b)||b.type===state.filter);return '<nav id="dock13" aria-label="Atajos de escena"><button data-view="home">Inicio</button><button data-action="exit-focus">‹ Volver</button><button class="primary" data-action="book">Leer</button><button data-action="kit">Mesa</button><button data-action="notes13">Notas</button><button data-action="audio13" aria-label="Audio">♫</button></nav><div class="reader-header"><div class="reader-top"><div class="breadcrumb">'+esc(campaign.act)+' / '+esc(s.chapter.title)+' <button class="small-btn" data-edit="chapter-'+s.chapter.id+'">Editar parte</button></div><div class="reader-actions"><button class="small-btn" data-action="decide">Decisiones</button><button class="primary small-btn" data-action="book">Leer</button><button data-action="kit" class="small-btn">Mesa</button><button class="focus-button small-btn" data-action="focus" aria-label="Pantalla completa" title="Ocultar los paneles laterales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m12 6V3h-6M3 15v6h6m12-6v6h-6"/></svg></button><button class="small-btn '+(done?'':'primary')+'" data-action="done">'+(done?'✓ Completada':'Completar')+'</button></div></div><div class="overline" style="margin-top:16px">Escena '+String(s.id).padStart(2,'0')+' / '+seq.length+'</div><h1>'+esc(s.title)+'</h1><div class="scene-meta"><button class="small-btn" data-edit="title-'+s.id+'">Editar título</button><span class="progress-state '+(done?'completed':'')+'">'+(done?'Completada':'Pendiente')+'</span><span class="dot"></span><span>'+s.blocks.length+' bloques</span></div></div><div class="read-controls"><select id="filter11" aria-label="Mostrar bloques">'+[['all','Todo'],['read','Leer al grupo'],['narration','Narración'],['dialogue','Diálogo'],['director','Dirección'],['secret','Privados y secretos'],['rules','Reglas']].map(([k,l])=>'<option value="'+k+'" '+(state.filter===k?'selected':'')+'>'+l+'</option>').join('')+'</select><button id="edit11">Editar</button><div class="font-controls"><button data-action="font-minus" aria-label="Reducir texto">A−</button><button data-action="font-plus" aria-label="Aumentar texto">A+</button></div></div>'+(custom10()?editor10():'')+(blocks.length?script12(blocks,s):'<div class="empty">No hay bloques de este tipo en la escena.</div>')+'<div class="reader-bottom"><button data-scene="'+(seq[ix-1]?.id||s.id)+'" '+(ix===0?'disabled':'')+'>← Anterior</button><button class="primary" data-action="done-next">'+(done?'Continuar':'Completar y avanzar')+'</button><button data-scene="'+(seq[ix+1]?.id||s.id)+'" '+(ix===seq.length-1?'disabled':'')+'>Siguiente →</button></div><details style="margin-top:20px"><summary class="muted">Notas de esta parte, no leer a jugadores</summary><div style="margin-top:10px">'+s.chapter.notes.map(block).join('')+'</div></details><div class="rail-mobile">'+railContent()+'</div>'}
@@ -1419,11 +1472,245 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
  if(b.dataset.action==='audio13')book?.tools('sound');
  return}case'resume':return openBook(state.folio?.last||state.active);case'focus':setFocus(true);break;case'exit-focus':setFocus(false);break;case'done':toggleDone();break;case'done-next':toggleDone(true);break;case'font-minus':case'font-plus':state.font=Math.min(25,Math.max(15,state.font+(b.dataset.action==='font-plus'?1:-1)));document.documentElement.style.setProperty('--reader-size',state.font+'px');scheduleSave();break;case'import':$('#importInput').click();break;case'export':exportBackup();break;case'add-image':pickImages();break;case'close-modal':closeModal();break;case'reset':if(confirm('¿Borrar todo el progreso y las notas?')){let keep=state.font;state=DEFAULT();state.font=keep;go('home');toast('Progreso restablecido')}break;}});
 document.addEventListener('change',e=>{if(e.target.id==='filter11'){state.filter=e.target.value;render();scheduleSave()}});
-document.addEventListener('click',e=>{if(e.target.id==='edit11'){e.target.textContent=$('#main').classList.toggle('edit11')?'Terminar edición':'Editar'}});
+document.addEventListener('click',e=>{if(e.target.id==='edit11'){if(x23().locked)return toast('Edición bloqueada · Mesa → Copias y control');e.target.textContent=$('#main').classList.toggle('edit11')?'Terminar edición':'Editar'}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){$('#index11').open=!!e.target.value.trim();nav();return}if(e.target.dataset.note){state.notes[e.target.dataset.note]=e.target.value;scheduleSave()}});
-$('#menuToggle').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=closeMenu;$('#backupTop').onclick=()=>go('settings');$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(editing)return;if(!$('#modal').hidden){closeModal();return}if(state.focus&&state.view==='scene'){setFocus(false);return}closeMenu()}});
+$('#menuToggle').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=closeMenu;$('#backupTop').onclick=()=>go('settings');$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal23.open)return;if(editing)return;if(!$('#modal').hidden){closeModal();return}if(state.focus&&state.view==='scene'){setFocus(false);return}closeMenu()}});
 $('#importInput').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>150*1024*1024)throw Error('Archivo demasiado grande.');let raw=JSON.parse(await f.text());let newC=normalizeCampaign(raw.format==='turam-backup-v1'?raw.campaign:raw);if(newC.chapters.some(p=>!p.scenes.length||p.scenes.some(x=>!x.blocks.length)))throw Error('Hay partes o escenas vacías.');for(const p of newC.chapters)p.notes??=[];await load10(null,newC,raw.format==='turam-backup-v1'?raw.state:DEFAULT())}catch(err){toast(err.message||'No se pudo importar el archivo')}};
 $('#imageInput').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(!campaign||!files.length)return;let added=0;for(let f of files){try{if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(f.type)||f.size>15*1024*1024)continue;let data=await fileData(f);campaign.images.push({id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:f.name.replace(/\.[^.]+$/,''),data,sceneIds:uploadScene?[uploadScene]:[]});added++}catch{}}render();await persist(true);toast(added+' imágenes añadidas'+(added<files.length?' · Algunos archivos no son compatibles':''))};
+const rewards23={s2b14:['Pan con miel','',3],s3b2:['Mapa de Delmos'],s3b16:['Runa de Valor','valor'],s3b25:['Badajo de hierro','staff'],s7b10:['Runa de Esperanza','hope'],s13b8:['Runa de Sabiduría','wisdom'],s18b6:['Runa de Compasión','mercy'],s24b5:['Runa de Voluntad','will']};
+const fights23={s6b4:6,s13b7:13,s14b6:14,s17b12:17,s20b4:20,s22b4:22,s28b4:28};
+const sounds23={s1b5:'fx3',s3b27:'fx3',s4b1:'fx0',s14b1:'fx0',s20b1:'fx1',s28b3:'fx2'};
+const tracks23=()=>[...naturalSounds,...library6],track23=id=>tracks23().find(t=>t.id===id);
+const x23=()=>state.director23??={};
+const btn23=(a,n,id='')=>'<button type="button" data-do23="'+a+'" data-arg="'+esc(id)+'">'+esc(n)+'</button>';
+const input23=(id,t='',v='')=>'<label>'+esc(t)+'<input id="'+id+'" maxlength="100" value="'+esc(v)+'"></label>';
+const pick23=(id,list,v)=>'<select aria-label="Selección" id="'+id+'">'+list.map(([k,n])=>'<option value="'+esc(k)+'" '+(k===v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
+const all23=()=>tracks23().map(t=>[t.id,t.name]);
+const opt23=()=>[['','Sin audio'],...all23()];
+let hold23,interval23,random23,undo23=[],timer23;
+const modal23=document.createElement('dialog');modal23.id='pop23';document.body.append(modal23);
+modal23.onclose=()=>clearInterval(interval23);
+function pop23(title,content){
+ book?.pause23?.();clearInterval(interval23);
+ modal23.innerHTML='<header class="head23"><strong>'+esc(title)+'</strong>'+btn23('close','Cerrar')+'</header><section>'+content+'</section>';
+ if(!modal23.open)modal23.showModal();modal23.scrollTop=0
+}
+function msg23(s){
+ let el=$('#msg23');if(modal23.open){let m=modal23.querySelector('.notice23');if(!m){m=document.createElement('p');m.className='notice23';modal23.querySelector('section').prepend(m)}m.textContent=s;return}if(!el)return;el.textContent=s;el.hidden=false;clearTimeout(timer23);timer23=setTimeout(()=>el.hidden=true,3200)
+}
+function log23(s){
+ const x=x23();if(x.closed){x.closed=false;x.start=new Date().toLocaleString('es')}x.events=[s,...(x.events||[])].slice(0,500);scheduleSave()
+}
+function cues23(k){
+ const ref=k;k=k.replace(/:0$/,'');const a=custom10()?null:rewards23[k],f=!custom10()&&fights23[k],id=x23().cues?.[ref]??(!custom10()?sounds23[k]:'');
+ const t=track23(id);
+ const body=(t?btn23('play','▶ '+t.name,t.id):id?btn23('cue','Audio pendiente',ref):'')+(a?btn23('give',(kit().items.some(o=>o.origin===k)?'✓ ':'＋ ')+a[0],k):'')+(f?btn23('fight','⚔ '+foes7[f][0]+' · Encuentro',f):'');
+ return body?'<div class="cue23">'+body+'</div>':''
+}
+function refresh23(){
+ if(!book)return;
+ book.querySelectorAll('[data-ref23]').forEach(el=>{el.innerHTML=cues23(el.dataset.ref23)});
+}
+function showCue23(k){
+ const x=x23(),id=x.cues?.[k]??(!custom10()?sounds23[k.replace(/:0$/,'')]:'');
+ pop23('Este párrafo','<p>'+esc(book.row23().textContent.slice(0,115))+'</p><label>Sonido al pulsar'+pick23('cue23',opt23(),id)+'</label>'+btn23('link','Guardar sonido',k)+btn23('pin','Marcar y anotar')+btn23('auto','Lectura automática')+'<p>Importa tus archivos desde Mesa → Audio. Mantén pulsado otro párrafo para configurarlo.</p>')
+}
+function session23(){
+ const x=x23(),j=journal(),v=kit(),s=getScene(state.active);
+ const section=(title,lines)=>lines.length?'\n'+title+'\n'+lines.join('\n')+'\n':'';
+ return 'Crónica · '+campaign.title+'\n'+(x.start||'Desde el primer registro')+'\nContinuar en '+s.id+' · '+s.title+'\n'+(book?.row23()?.innerText||'').slice(0,110)+'…\n'+
+ section('Recorrido',[...new Set(x.visits||[])].map(i=>i+' · '+getScene(i)?.title))+
+ section('Escenas completadas',state.done.map(i=>i+' · '+getScene(i)?.title))+
+ section('Actividad de la sesión',[...(x.events||[])].reverse())+
+ section('Últimas decisiones del acto',j.log.slice(0,18))+
+ section('Equipo actual',v.items.filter(o=>o.held).map(o=>owner12(o)+' · '+o.name+' ×'+(o.qty||1)))+
+ section('Pendiente',j.tasks.filter(t=>!t.done).map(t=>t.name))+
+ section('Notas de las escenas visitadas',[...new Set(x.visits||[])].filter(i=>state.notes[i]).map(i=>i+' · '+state.notes[i]))+
+ (custom10()?'':'\nTiempo registrado del acto · Delmos '+hours(v.time.reduce((a,t)=>a+t.h,0))+' / Exterior '+hours(v.time.reduce((a,t)=>a+t.h*t.x,0)))
+}
+async function backup23(label){
+ if(!storageOK||!campaign)return false;
+ const k=path10('snap23'),data={label:label+' · '+new Date().toLocaleString('es'),state:structuredClone(state),campaign:structuredClone(campaign)};
+ try{let old=await readDB(k)||[];await putDB(k,[data,...old].slice(0,4));return true}catch{return false}
+}
+async function safety23(){
+ const list=await readDB(path10('snap23')).catch(()=>[])||[];
+ const miss=Object.values(x23().cues||{}).concat(Object.values(x23().voices||{}),...(x23().sets||[]).map(a=>a.ids),x23().fav||[]).filter(id=>id&&!track23(id));
+ let offline=false,images=0;
+ try{const c=await caches.open('turam-dm-v230-mesa');offline=(await Promise.all(['./index.html','./campaign.json'].map(k=>c.match(k)))).every(Boolean);
+ for(const im of campaign.images)if(im.data.startsWith('data:image/')||await c.match(im.data))images++}catch{}
+ pop23('Antes de dirigir','<p>Guardado local · '+(storageOK?'activo':'no disponible')+'<br>Guion sin conexión · '+(offline?'preparado':'sin confirmar')+'<br>Imágenes disponibles · '+images+'/'+campaign.images.length+'<br>Audios vinculados sin archivo · '+new Set(miss).size+'</p>'+btn23('lock',x23().locked?'Desbloquear edición':'Bloquear edición del guion')+btn23('backup','Guardar punto de control')+btn23('export','Exportar copia')+'<h3>Restaurar acto y progreso</h3>'+list.map((a,i)=>btn23('restore',a.label,i)).join('')+'<p>Se conservan cuatro puntos en este dispositivo. Los archivos de audio se guardan aparte.</p>')
+}
+const refs23=[
+ ['Dificultad','Muy fácil 5 · Fácil 10 · Media 15 · Difícil 20 · Muy difícil 25 · Casi imposible 30.'],
+ ['Turno','Movimiento, acción y, si una aptitud lo permite, acción adicional. Una reacción hasta el comienzo de tu siguiente turno. Acciones habituales: atacar, ayudar, correr, destrabarse, esquivar, esconderse, buscar o preparar una acción.'],
+ ['Estados','Envenenado: desventaja en ataques y pruebas de característica. Agarrado: velocidad 0. Tumbado: levantarse cuesta medio movimiento. Apresado: velocidad 0, desventaja en ataques y salvaciones de Destreza, ventaja al atacarle. Consulta la duración en el efecto de origen.'],
+ ['Heridas','A 0 PG, salva contra muerte con d20 al inicio del turno. 10 o más es éxito. Tres éxitos estabilizan, tres fallos matan. Un 1 suma dos fallos, un 20 recupera 1 PG. Descanso corto de una hora: gastar dados de golpe. Largo: normalmente ocho horas.'],
+ ['Viajes y precios orientativos','En Delmos, un trayecto dura un día. Siguiendo el río, Supervivencia CD 13 lo reduce a medio día. Referencias de mesa ajustables: pan 2 pc, raciones 5 pp al día, daga 2 po, espada corta 10 po, alojamiento modesto 5 pp.']];
+const tables23=[
+ ['Personaje','Iria|Aldren|Mirel|Soren|Elda|Beron','cordelero|vigía|herborista|artesano|guía','Evita mencionar el río.|Cuenta las salidas al entrar.|Guarda cartas de otra persona.|Reconoce a alguien de la compañía.','Busca a su aprendiz.|Necesita sal antes de la noche.|Ofrece un secreto a cambio de compañía.'],
+ ['Objeto','Una llave de cobre|Un medallón de hueso|Un guante de malla|Un silbato de barro','marcado con iniciales|cubierto de hollín|envuelto en lino','bajo una raíz.|entre las piedras del camino.|en un bolsillo cosido.'],
+ ['Rumor','Dicen que el último barquero|Un cazador asegura que el molinero|Se cuenta que el viejo vigía','oyó su propia voz|vio encenderse tres hogueras|encontró una tumba abierta','en la ribera.|al caer la noche.|junto al camino viejo.'],
+ ['Recompensa','Un pase firmado|Una bolsa con 8 pp|Un mapa hecho a mano|Una noche bajo techo','y un favor pendiente.|a cambio de discreción.|y provisiones para mañana.'],
+ ['Encuentro','Dos viajeros|Tres guardias|Dos hermanos','arrastran una barca|buscan un animal herido|discuten sobre un juramento','junto a una cruz de piedra.|en mitad del sendero.|frente a un puente roto.'],
+ ['Lugar','Vado|Alto|Paso|Torre','de las Hilanderas|del Mirlo|de la Niebla|de los Tres Sauces'],
+ ['Ambiente','Entre los árboles|Desde una grieta|Al otro lado del agua','llega olor a cera caliente.|suena una campanilla.|alguien tararea una canción de cuna.']];
+function improv23(i){
+ if(i!=null)random23=tables23[i].slice(1).map(s=>{let a=s.split('|');return a[die7(a.length)-1]}).join(' ');
+ pop23('Improvisar',tables23.map(([n],i)=>btn23('gen',n,i)).join('')+(random23?'<blockquote>'+esc(random23)+'</blockquote>'+btn23('keep','Guardar en esta escena'):'')+'<h3>Guardados del acto</h3>'+(x23().saved||[]).map(s=>'<p>'+esc(s)+'</p>').join(''))
+}
+const attacks23={6:['Mordisco',4,6,2],14:['Arma',4,6,2],17:['Hacha',5,10,3],20:['Espada',4,6,2],22:['Espada',5,8,3]};
+function tactics23(f){
+ const a=f.team[f.pos],spec=foes7[f.id],atk=spec&&a.name.startsWith(spec[0])&&attacks23[f.id];
+ return '<details><summary>Atacar · '+esc(a.name)+'</summary>'+pick23('victim23',f.team.map((p,i)=>[i,p.name]),target12??(f.pos?0:1))+'<label>Acción'+pick23('attack23',[...(atk?[[1,atk[0]+' +'+atk[1]+' · 1d'+atk[2]+'+'+atk[3]]]:[]),...(f.id===22&&a.name==='Thalir'?[[2,'Onda · 2d6 antes de salvación']]:[]),[0,'Personalizada']],atk?1:0)+'</label><details><summary>Valores personalizados</summary>'+input23('bonus23','Ataque +',a.bonus23||0)+input23('damage23','Daño',a.damage23||'1d6')+'</details>'+btn23('strike','Tirar ataque y daño')+'<p id="result23" role="status"></p></details><details><summary>Historial y deshacer</summary>'+btn23('undo','Deshacer última acción')+(f.record||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>'
+}
+function before23(){
+ const f=state.battle;if(!f)return;
+ undo23.unshift({f:structuredClone(f)});undo23.length=Math.min(25,undo23.length)
+}
+function record23(text){
+ const f=state.battle;if(!f)return;
+ f.record=['R'+f.round+' · '+text,...(f.record||[])].slice(0,45);scheduleSave()
+}
+function auto23wrap(roll,lines,rows,position,center,manual){
+ let swipe;
+ const drawer=$('#fDrawer');
+ drawer.ontouchstart=e=>{swipe=e.touches.length===1&&!e.target.closest('button,input,textarea,select,summary')?e.touches[0]:null};
+ drawer.ontouchend=e=>{if(!swipe)return;const t=e.changedTouches[0];if(t.clientX-swipe.clientX>95&&Math.abs(t.clientY-swipe.clientY)<40)book.shut();swipe=null};
+ let frame=0,stamp=0,y=0,wait=0,gesture,skip=0;
+ const stop=()=>{cancelAnimationFrame(frame);frame=0;roll.classList.remove('auto23');if(book?.running23){book.running23=false;refresh6()}};
+ const run=now=>{
+ if(!roll.isConnected||document.hidden||pageHidden()){stop();return}
+ y+=Math.min(70,now-stamp)*(x23().speed||32)/1000;stamp=now;roll.scrollTop=y;manual();
+ const i=position(),next=lines[i+1],h=roll.clientHeight;
+ const barrier=next&&(rows[i].id!==rows[i+1].id||next.dataset.kind!=='narration'||next.querySelector('details,.cue23')||next.classList.contains('private'));
+ if((barrier&&next.getBoundingClientRect().top<=h*.44)||(!next&&lines[i].getBoundingClientRect().bottom<h*.64)||roll.scrollTop+h>=roll.scrollHeight-1){stop();msg23('Lectura en pausa');return}
+ frame=requestAnimationFrame(run)
+ };
+ const pageHidden=()=>roll.closest('[inert]');
+ book.pause23=stop;book.row23=()=>lines[position()];
+ book.start23=()=>{stop();clearTimeout(wait);wait=0;roll.dispatchEvent(new Event('wheel'));stamp=performance.now();y=roll.scrollTop;roll.classList.add('auto23');book.running23=true;refresh6();frame=requestAnimationFrame(run)};
+ book.select23=i=>center(i);
+ book.onclickCapture23=e=>{if(frame&&roll.contains(e.target)){stop();e.stopImmediatePropagation();e.preventDefault();return}if(e.target.closest('button,summary,input,select,textarea'))return;
+ if(Date.now()<skip){e.stopImmediatePropagation();return}
+ const l=e.target.closest('.verse');if(!l)return;
+ const i=lines.indexOf(l);
+ if((wait&&gesture===i)||e.detail===2){getSelection().removeAllRanges();clearTimeout(wait);wait=0;center(i);pinStar23();e.stopImmediatePropagation();return}
+ };
+ function pinStar23(){const r=rows[position()],k=r.id+':'+r.key;kit().pins[k]={...kit().pins[k],note:kit().pins[k]?.note||'',star:true};scheduleSave();msg23('Párrafo marcado · Mesa → Marcadores')}
+ book.tap23=(e,fn)=>{if(!e.target.closest('.verse'))return fn();clearTimeout(wait);gesture=lines.indexOf(e.target.closest('.verse'));wait=setTimeout(()=>{wait=0;if(roll.isConnected)fn()},280)};
+ let touch,dist=0,size=0;
+ roll.onpointerdown23=e=>{
+ if(frame)return;const l=e.target.closest('.verse');if(!l||e.target.closest('button,summary'))return;
+ clearTimeout(hold23);touch=[e.clientX,e.clientY];hold23=setTimeout(()=>{if(!roll.isConnected)return;skip=Date.now()+650;getSelection().removeAllRanges();center(lines.indexOf(l));showCue23(rows[position()].key)},550)
+ };
+ roll.addEventListener('pointerdown',roll.onpointerdown23);
+ roll.onpointermove=e=>{if(touch&&Math.hypot(e.clientX-touch[0],e.clientY-touch[1])>9)clearTimeout(hold23)};
+ roll.onpointerup=roll.onpointercancel=()=>clearTimeout(hold23);
+ const distance=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ roll.addEventListener('touchstart',e=>{if(e.touches.length===2){clearTimeout(hold23);stop();dist=distance(e);size=state.folio.size}},{passive:true});
+ roll.addEventListener('touchmove',e=>{if(dist&&e.touches.length===2){e.preventDefault();$('#fScale').value=Math.round(size*distance(e)/dist);$('#fScale').dispatchEvent(new Event('input'))}},{passive:false});
+ roll.ontouchend=()=>dist=0;
+ roll.addEventListener('wheel',stop);
+ roll.addEventListener('touchmove',()=>{if(frame)stop()},{passive:true});
+}
+function music23(){
+ const x=x23();
+ return '<details><summary>Favoritos y mezclas</summary>'+pick23('fav23',all23())+btn23('fav','★ Añadir o quitar')+'<p>'+(x.fav||[]).filter(track23).map(id=>btn23('play','★ '+track23(id).name,id)).join('')+'</p>'+btn23('mix','Guardar música y ambiente actuales')+(x.sets||[]).map((s,i)=>'<p>'+btn23('recall','▶ '+s.name,i)+btn23('forget','Quitar',i)+'</p>').join('')+'</details>'
+}
+function person23(k){
+ const x=x23(),c=cast[k],a=state.battle?.team.find(u=>u.name===c.name),v=x.voices?.[k];
+ return '<p>'+esc(journal().flags[k]||'')+(a?' · '+a.hp+'/'+a.max+' PG · CA '+(a.ca||'?'):'')+'</p>'+(track23(v)?btn23('play','▶ Voz de referencia',v):'')+'<details><summary>Gestos, vínculos y secretos</summary><textarea id="persona23" placeholder="Qué sabe, qué desconoce, gestos y relaciones…">'+esc(x.people?.[k]||({ISARA:'Toma apuntes incluso al hablar. Pareja de Darian. Ha visto el relieve, nunca el interior de la tumba.',DARIAN:'Atento a los ruidos de la puerta. Se enamoró de Isara en el refugio. Quiere salir a buscar a quienes oye por las noches.',EDRIC:'Pasa el pulgar por la estrella de la campana. Conoce el desfase del tiempo. Nunca vio a Bimbo en el claro.',BIMBO:'Una ceja levantada y media sonrisa. Amigo de Graakh y Aerendyl. No desveles la historia real del apodo.',DÓRUM:'Al despertar mira primero las camas. Compañero de Edric en el rescate.'}[k]||''))+'</textarea>'+pick23('voice23',opt23(),v)+btn23('person','Guardar ficha',k)+'</details>'
+}
+function helpers23(){
+ return '<h3>Dirección</h3><div class="grid11">'+[['cue','Este párrafo'],['auto','Teleprónter'],['ref','Reglas y dados'],['improv','Improvisar'],['break','Descanso'],['summary','Sesión'],['safe','Copias y control']].map(([a,b])=>btn23(a,b)).join('')+'</div>'
+}
+function pause23(){
+ pop23('Descanso','<div class="pause23"><h2>'+esc(campaign.title)+'</h2><output id="clock23">Pausa libre</output><p>'+[5,10,15,30].map(n=>btn23('minutes',n+' min',n)).join('')+'</p>'+btn23('play','♫ Bosque','fx0')+btn23('close','Continuar partida')+'</div>')
+}
+function summary23(){
+ pop23('Sesión de juego',btn23('newsession','Nueva sesión')+btn23('copy','Copiar resumen')+btn23('end','Cerrar sesión')+'<textarea id="chron23" readonly>'+esc(session23())+'</textarea>'+(x23().past||[]).map(s=>'<details><summary>'+esc(s.name)+'</summary><pre>'+esc(s.body)+'</pre></details>').join(''))
+}
+async function action23(a,id,b){
+ const x=x23(),f=state.battle,r=book.key13(),k=id||r;
+ const close=()=>modal23.close();
+ switch(a){
+ case 'close':return close();
+ case 'safe':return safety23();
+ case 'export':return exportBackup();
+ case 'lock':x.locked=!x.locked;scheduleSave();return safety23();
+ case 'backup':if(!await backup23('Manual'))return alert('No se pudo guardar la copia');return safety23();
+ case 'restore':{
+ const t=(await readDB(path10('snap23')))[+id];if(!t||!confirm('¿Recuperar '+t.label+'? Se guardará antes el estado actual.'))return;
+ if(!await backup23('Antes de restaurar'))return alert('No se pudo proteger el estado actual');
+ close();exitBook();reset12();campaign=normalizeCampaign(t.campaign);state=normalizeState(t.state);render();await persist(true);return}
+ case 'summary':return summary23();
+ case 'copy':try{await navigator.clipboard.writeText($('#chron23').value);b.textContent='Copiado'}catch{$('#chron23').select();b.textContent='Seleccionado para copiar'}return;
+ case 'end':case 'newsession':{
+ if(!confirm(a==='end'?'¿Archivar el resumen y guardar un punto de control?':'¿Empezar un nuevo registro? Se conserva el progreso.'))return;
+ if(!await backup23('Sesión'))return alert('No hay espacio para el punto de control');
+ if(!x.closed&&(a==='end'||x.start||x.events?.length))x.past=[{name:x.start||new Date().toLocaleString('es'),body:session23()},...(x.past||[])].slice(0,12);
+ x.closed=a==='end';x.start=x.closed?'Sesión cerrada':new Date().toLocaleString('es');x.visits=[state.active];x.events=[];scheduleSave();return summary23()}
+ case 'break':return pause23();
+ case 'minutes':{clearInterval(interval23);const end=Date.now()+60000*(+id);const tick=()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));if($('#clock23'))$('#clock23').textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Fin del descanso'};tick();interval23=setInterval(tick,500);return}
+ case 'improv':return improv23();
+ case 'gen':return improv23(+id);
+ case 'keep':{const s='Esc. '+state.active+' · '+random23;x.saved=[s,...(x.saved||[])];log23(s);random23='';return improv23()}
+ case 'ref':return pop23('Consulta rápida','<div>'+[4,6,8,10,12,20,100].map(n=>btn23('roll','d'+n,n)).join('')+'</div><h2 id="die23">—</h2>'+refs23.map(([n,s])=>'<details><summary>'+n+'</summary><p>'+s+'</p></details>').join(''));
+ case 'roll':$('#die23').textContent='d'+id+' · '+die7(+id);return;
+ case 'cue':return showCue23(k);
+ case 'link':(x.cues??={})[k]=$('#cue23').value;refresh23();close();break;
+ case 'pin':close();kit().pins[state.active+':'+r]={...kit().pins[state.active+':'+r],note:kit().pins[state.active+':'+r]?.note||'',star:true};scheduleSave();book.tools('pins');return;
+ case 'person':(x.people??={})[id]=$('#persona23').value;(x.voices??={})[id]=$('#voice23').value;book.tab14('person',id);break;
+ case 'play':audioAction6({track:id});return;
+ case 'cut':audioAction6({audio:'fade'});return;
+ case 'fav':{const v=$('#fav23').value;if(!v)return;const set=new Set(x.fav||[]);if(set.has(v))set.delete(v);else set.add(v);x.fav=[...set];book.tools('sound');$('#fav23').parentElement.open=true;break}
+ case 'mix':{const ids=voices6.filter(v=>!v.out&&v.t.c<2).map(v=>v.t.id);if(!ids.length)return msg23('Reproduce música o ambiente primero');let name=prompt('Nombre de la mezcla');if(!name)return;(x.sets??=[]).push({name,ids,vol:mix6.vol.slice(1,3)});book.tools('sound');$('#fav23').parentElement.open=true;break}
+ case 'forget':x.sets.splice(+id,1);book.tools('sound');break;
+ case 'recall':{let s=x.sets[id];if(!s.ids.every(track23))return msg23('Falta un archivo de la mezcla');voices6.filter(v=>v.t.c<2).forEach(v=>stop6(v,mix6.fade));mix6.vol.splice(1,2,...s.vol);s.ids.forEach(i=>play6(track23(i)));book.tools('sound');return}
+ case 'auto':return pop23('Teleprónter','<label>Velocidad de lectura<input type="range" min="10" max="90" id="speed23" value="'+(x.speed||32)+'"></label><p>Toca el texto para pausar. Se detiene antes de diálogos, decisiones, indicaciones privadas y cambios de escena.</p>'+btn23('run','▶ Empezar')+'<p>Doble toque para marcar. Mantén pulsado para anotar o vincular audio. Pellizca para ajustar la letra.</p>');
+ case 'run':x.speed=+$('#speed23').value;close();book.shut();book.start23();break;
+ case 'stop':book.pause23();return;
+ case 'fight':{
+ if(f){book.tools('battle');return msg23('Combate en curso. Finalízalo antes de cambiar.')}
+ state.battle=fresh7(+id);target12=null;undo23=[];log23('Encuentro · '+foes7[id][0]);book.tools('battle');break}
+ case 'give':{
+ const [name]=rewards23[id];if(kit().items.some(o=>o.origin===id))return book.tools('bag');
+ return pop23(name,'<p>¿Quién lo guarda?</p>'+['Grupo','Graakh','Aerendyl',...companions.filter(k=>journal().flags[k]==='En la compañía').map(k=>cast[k].name)].map(n=>btn23('take',n,id)).join(''))}
+ case 'take':{
+ const [name,flag,qty]=rewards23[id],owner=b.textContent;
+ if(kit().items.some(o=>o.origin===id))return close();
+ kit().items.push({name,owner,origin:id,held:true,qty:qty||1,kind:qty?'Consumible':'Objeto de misión',memo:qty?'1d4 PG · una acción':'Escena '+state.active,heal:qty?4:0});
+ if(flag)choose(flag,'Sí');log23(owner+' recibe '+name);close();refresh23();msg23(name+' · '+owner);if($('#items12'))book.tools('bag');break}
+ case 'consume':{
+ const o=kit().items[edit12];if(!o?.held)return;
+ const list=f?.team||[];
+ if(!list.length&&o.heal)return pop23(o.name,'<p>Sin combate activo. Tira la curación y anota los PG en la ficha.</p>'+btn23('use','Consumir y tirar 1d'+o.heal,edit12));
+ return pop23('Usar '+o.name,(o.heal?pick23('patient23',list.map((p,i)=>[i,p.name]),list.findIndex(p=>p.name===o.owner)):'')+btn23('use',o.heal?'Curar 1d'+o.heal:'Consumir una unidad',edit12))}
+ case 'use':{
+ const o=kit().items[id];if(!o?.held)return close();let m=o.name+' consumido';
+ if(o.heal&&!f)m+=' · Curación: '+die7(o.heal)+' PG';else if(o.heal){let u=f.team[+$('#patient23').value];if(u.hp>=u.max)return alert('Ya tiene todos los PG');const n=die7(+o.heal);before23();Object.assign(undo23[0],{index:+id,item:{held:o.held,qty:o.qty}});const prev=u.hp;hit7(u,-n);m+=' · '+u.name+' +'+(u.hp-prev)+' → '+u.hp+' PG';record23(m)}
+ if(o.qty>1)o.qty--;else o.held=false;close();edit12=null;book.tools('bag');msg23(m);log23(m);break}
+ case 'strike':{
+ const u=f.team[f.pos],t=f.team[+$('#victim23').value],m=$('#attack23').value;
+ let attack=m==='1'?attacks23[f.id]:null,expr=attack?'1d'+attack[2]+'+'+attack[3]:m==='2'?'2d6':$('#damage23').value;
+ const parts=/^(\d{1,2})d(\d{1,3})([+-]\d{1,3})?$/.exec(expr.trim()),mod=attack?attack[1]:parseInt($('#bonus23').value);
+ if(!parts||+parts[1]<1||+parts[1]>30||+parts[2]<2||!Number.isFinite(mod))return msg23('Usa 1d6+2 y un modificador numérico');
+ if(m==='0'){u.damage23=expr;u.bonus23=mod}
+ let roll=die7(20),n=+(parts[3]||0);for(let i=0;i<+parts[1]*(roll===20&&m!=='2'?2:1);i++)n+=die7(+parts[2]);
+ const miss=m!=='2'&&(roll===1||(roll!==20&&t.ca&&roll+mod<t.ca));
+ const result=u.name+' → '+t.name+' · '+(m==='2'?'Onda':roll===20?'Crítico':'Ataque '+(roll+mod))+' · '+(miss?'Fallo':Math.max(n,0)+' de daño');
+ record23(result);$('#result23').innerHTML=esc(result)+(miss||n<=0?'':btn23('apply','Aplicar '+n,f.team.indexOf(t)+','+n));return}
+ case 'apply':{const [i,n]=id.split(',').map(Number);before23();hit7(f.team[i],n);target12=i;record23(f.team[i].name+' −'+n);render7();return}
+ case 'undo':if(!undo23.length)return msg23('Sin más cambios en esta sesión');const undo=undo23.shift();state.battle=undo.f;if(undo.item)Object.assign(kit().items[undo.index],undo.item);target12=undo12=null;render7();return
+ }
+ scheduleSave()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do23]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();book?.pause23?.();action23(b.dataset.do23,b.dataset.arg,b).catch(()=>msg23('Revisa los datos de esta acción'))
+},true)
+
 async function mergeBundle(bundle,old){
  if(!validCampaign(bundle)||bundle.bundleId!=='turam-act2'||!bundle.bundleRevision)throw Error('Campaña publicada no válida');
  if(old&&old.bundleRevision===bundle.bundleRevision)return null;
