@@ -1,10 +1,23 @@
-const CACHE='turam-dm-v100-mundos';
-const FILES=["./", "./index.html", "./manifest.webmanifest", "./icon.png", "./campaign.json", "./assets/ref1-bdc4a13b06.jpg", "./assets/ref2-04b6315982.jpg", "./assets/ref3-9121b84ad4.jpg", "./assets/ref4-e56cd11fa6.jpg", "./assets/ref5-615466d478.jpg", "./assets/ref6-ea66b8ee16.jpg"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&(k.startsWith('turam-dm-')||k.startsWith('turam-shell-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const CACHE='turam-dm-v110-mesa';
+const core=['./','./index.html','./manifest.webmanifest','./icon.png','./campaign.json'];
+const assets=['./assets/ref1-bdc4a13b06.jpg','./assets/ref2-04b6315982.jpg','./assets/ref3-9121b84ad4.jpg','./assets/ref4-e56cd11fa6.jpg','./assets/ref5-615466d478.jpg','./assets/ref6-ea66b8ee16.jpg'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(CACHE);
+ await c.addAll(core.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting()
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith('turam-dm-')&&k!==CACHE).map(k=>caches.delete(k)));
+ await self.clients.claim();const c=await caches.open(CACHE);
+ for(const url of assets)try{await c.add(url)}catch{}
+})()));
 self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url),scope=new URL(self.registration.scope);
- if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
- e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||(e.request.mode==='navigate'?c.match('./index.html'):Response.error())))));
+ const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope)||u.href.startsWith(self.registration.scope+'beta/'))return;
+ e.respondWith((async()=>{
+ const c=await caches.open(CACHE);
+ if(u.pathname.includes('/assets/')){const hit=await c.match(r);if(hit)return hit}
+ try{const x=await fetch(r,r.mode==='navigate'?{cache:'no-cache'}:{});if(x.ok&&(r.mode==='navigate'||u.pathname.endsWith('/campaign.json')||u.pathname.includes('/assets/')))await c.put(r.mode==='navigate'?'./index.html':r,x.clone()).catch(()=>{});return x}
+ catch{return await c.match(r.mode==='navigate'?'./index.html':r)||Response.error()}
+ })())
 });
-
